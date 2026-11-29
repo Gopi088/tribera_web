@@ -1,6 +1,7 @@
 ---
 import SocialShare from '~/components/common/SocialShare.astro';
 import V9Layout from '~/layouts/V9Layout.astro';
+import NotificationForm from '~/components/v9/NotificationForm.astro';
 import Content from '~/components/v9/content/Content.astro';
 import { publicLinks } from '~/data/v9/preview-links';
 import { fetchPosts } from '~/utils/blog';
@@ -159,54 +160,8 @@ const shareUrl = new URL(Astro.url.pathname, 'https://www.tribera.ai').href;
       </div>
     </section>
 
-    <section class="trust band" id="cta">
-      <div class="wrap">
-        <div class="sub" style="text-align:center;display:flex;flex-direction:column;align-items:center">
-          <p class="sub__k">Newsletter in preparation</p>
-          <p class="sub__h">Get notified when it is ready.</p>
-          <p class="sub__s">Leave your email and we will send one note when the field notes newsletter opens.</p>
-          <form
-            class="apply__form"
-            data-newsletter-form
-            action="/.netlify/functions/site-inquiry"
-            method="post"
-            enctype="multipart/form-data"
-            style="display:flex;justify-content:center;width:fit-content;margin-inline:auto"
-          >
-            <input type="hidden" name="form_type" value="newsletter" /><input
-              type="hidden"
-              name="form_loaded_at"
-            /><input
-              type="text"
-              name="botcheck"
-              tabindex="-1"
-              autocomplete="off"
-              aria-hidden="true"
-              style="position:absolute;left:-9999px"
-            />
-            <div class="apply__row apply__row--2">
-              <input
-                class="apply__mail"
-                type="email"
-                name="email"
-                required
-                placeholder="your@email.com"
-                aria-label="Your email address"
-              />
-              <button class="apply__go" type="submit" disabled>Notify me<span class="apply__ar">→</span></button>
-            </div>
-          </form>
-          <noscript
-            ><p class="apply__fine">
-              For updates, email <a href="mailto:hello@tribera.ai?subject=Field%20notes%20notifications"
-                >hello@tribera.ai</a
-              >.
-            </p></noscript
-          ><p class="apply__fine" data-newsletter-status aria-live="polite">We never share the list.</p><script
-            src="/scripts/newsletter-signup.js"
-            defer></script>
-        </div>
-      </div>
+    <section class="trust band" id="cta" style="background:#131313">
+      <div class="wrap"><NotificationForm dark id="article-note" /></div>
     </section>
 
     <section class="band band--w close" id="contact">

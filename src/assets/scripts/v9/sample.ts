@@ -1,3 +1,4 @@
+import { validateFields } from '../../../scripts/v9/form-validation';
 /** Private sample request: server-issued identity, explicit delivery confirmation. */
 const form = document.querySelector<HTMLFormElement>('[data-sample-form]');
 if (form) {
@@ -14,6 +15,8 @@ if (form) {
   let stopped = false;
   button.disabled = false;
   status.textContent = '';
+  native.hidden = true;
+  document.querySelector('.sw-mobile-request')?.setAttribute('href', '#sample-name');
 
   function showError(message: string) {
     error.textContent = message;
@@ -35,7 +38,7 @@ if (form) {
         !result.form_loaded_at
       ) {
         throw new Error(
-          result.message || 'The request form is unavailable. Please try again or use the email request form below.'
+          result.message || 'The request form is unavailable. Please try again or use the alternative form below.'
         );
       }
       credentials = {
@@ -61,27 +64,15 @@ if (form) {
     if (busy || stopped) return;
     error.hidden = true;
     if (!snapshot) {
-      let invalid: HTMLInputElement | undefined;
       fields.forEach((field) => {
         field.value = field.value.trim();
-        const message = !field.value
-          ? `Please enter your ${field.name === 'email' ? 'work email' : field.name}.`
-          : !field.validity.valid
-            ? 'Please check this value.'
-            : '';
-        const fieldError = document.getElementById(`sample-${field.name}-error`)!;
-        fieldError.textContent = message;
-        fieldError.hidden = !message;
-        field.setAttribute('aria-invalid', String(Boolean(message)));
-        if (message && !invalid) invalid = field;
       });
-      if (invalid) {
-        invalid.focus();
-        return;
-      }
+      if (!validateFields(form, fields, form.querySelector<HTMLElement>('[data-sample-summary]')!)) return;
     }
+
     busy = true;
     button.disabled = true;
+    button.textContent = 'Sending…';
     form.setAttribute('aria-busy', 'true');
     status.textContent = 'Preparing your request…';
     try {
@@ -110,6 +101,7 @@ if (form) {
       }
       if (response.ok && result.success === true) {
         form.hidden = true;
+        document.querySelector<HTMLElement>('[data-sample-header]')!.hidden = true;
         done.hidden = false;
         done.focus();
         stopped = true;

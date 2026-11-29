@@ -1,3 +1,4 @@
+import { validateFields } from '../../../scripts/v9/form-validation';
 import './candidate-motion';
 import demo from '../../../data/v9/candidate-demo.json';
 import { candidateScore } from './candidate-score.mjs';
@@ -286,6 +287,8 @@ if (root) {
   loaded.value = String(Date.now());
   const submit = form.querySelector<HTMLButtonElement>('[type="submit"]')!;
   submit.disabled = false;
+  const alternative = root.querySelector<HTMLElement>('.candidate-upload-alternative')!;
+  alternative.hidden = true;
   const file = form.elements.namedItem('cv') as HTMLInputElement;
   const status = form.querySelector<HTMLElement>('[data-upload-status]')!;
   const title = form.querySelector<HTMLElement>('[data-file-title]')!;
@@ -324,12 +327,24 @@ if (root) {
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (busy) return;
-    if (!validateFile() || !form.reportValidity()) return;
+    validateFile();
+    if (
+      !validateFields(
+        form,
+        [file, form.elements.namedItem('phone') as HTMLInputElement],
+        form.querySelector<HTMLElement>('[data-upload-summary]')!
+      )
+    )
+      return;
     busy = true;
     submit.disabled = true;
+    submit.textContent = 'Sending…';
     form.setAttribute('aria-busy', 'true');
+    status.classList.remove('tf-alert');
     status.textContent = 'Sending your CV…';
     try {
+      const remaining = 1500 - (Date.now() - Number(loaded.value));
+      if (remaining > 0) await new Promise((resolve) => setTimeout(resolve, remaining));
       const response = await fetch(form.action, {
         method: 'POST',
         headers: { Accept: 'application/json' },
@@ -343,6 +358,8 @@ if (root) {
       loaded.value = String(Date.now());
       title.textContent = 'Drop your CV here';
     } catch (error) {
+      alternative.hidden = false;
+      status.classList.add('tf-alert');
       status.textContent =
         error instanceof Error
           ? error.message
@@ -350,6 +367,7 @@ if (root) {
     } finally {
       busy = false;
       submit.disabled = false;
+      submit.textContent = 'Send my CV';
       form.removeAttribute('aria-busy');
     }
   });

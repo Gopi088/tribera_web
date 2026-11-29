@@ -9,6 +9,6 @@ export const clientNames = [
   'Motherson',
   'Publicis Sapient',
   'Publicis Resources',
-  'Evident Microscopy',
+  'Evident Scientific',
   'Antz',
 ] as const;

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import { handler as contactGet } from '../netlify/functions/contact-form-v9.mjs';
 import { handler as contactPost } from '../netlify/functions/contact-send-v9.mjs';
 import { handler as sampleGet } from '../netlify/functions/sample-form-v9.mjs';
@@ -144,6 +145,13 @@ test('contact hiring only sends active fields and validated context to configure
   assert.match(calls[0].body.text, /service: iaas/);
   assert.doesNotMatch(calls[0].body.text, /IGNORE|attacker/);
 });
+test('contact hiring accepts the optional role shown in the supplied design', async () => {
+  const fields = hiring(await handshake('contact'));
+  delete fields.role;
+  assert.equal((await contactPost(await event(fields))).statusCode, 200);
+  assert.equal(calls.length, 1);
+  assert.deepEqual(calls[0].body.to, ['hiring@example.com']);
+});
 test('looking CV validates bytes and routes only active candidate details', async () => {
   const f = { ...hiring(await handshake('contact')), side: 'looking', note: 'Candidate note', role: 'IGNORE' };
   assert.equal((await contactPost(await event(f, { bytes: 'fake pdf' }))).statusCode, 400);
@@ -160,7 +168,7 @@ test('origin, forged token, changed timestamp, expired, missing active fields an
     { request_token: f.request_token + 'x' },
     { form_loaded_at: '1' },
     { side: 'other' },
-    { role: '' },
+    { company: '' },
     { email: 'bad' },
     { sector: 'forged' },
   ])
@@ -187,9 +195,10 @@ test('sample email attaches only private PDF, records lead, and exact retries de
   assert.equal(seen.size, 2);
   assert.deepEqual(calls[0].body.to, ['person@example.com']);
   assert.deepEqual(calls[1].body.to, ['leads@example.com']);
-  assert.deepEqual(
-    Buffer.from(calls[0].body.attachments[0].content, 'base64'),
-    fs.readFileSync('sample_data/tribera-web-handoff-v9/docs/email-assets/tribera-sample-candidate-write-up.pdf')
+  const approved = JSON.parse(fs.readFileSync('src/data/v9/sample-report-assets.json', 'utf8'));
+  assert.equal(
+    createHash('sha256').update(Buffer.from(calls[0].body.attachments[0].content, 'base64')).digest('hex'),
+    approved.pdfSha256
   );
   assert.ok(calls.every((c) => !JSON.stringify(c.body).includes('audience_id')));
 });

@@ -182,7 +182,7 @@ const formHtml = (kind, f, notice = '') => {
       : looking
         ? '<p><label>CV (PDF, DOC or DOCX, up to 10 MiB) <input name="cv" type="file" accept=".pdf,.doc,.docx" required></label></p><p>When retrying, select the same original CV again.</p>' +
           `<p><label>Note <textarea name="note" maxlength="4000">${escapeHtml(f.note || '')}</textarea></label></p>`
-        : input('role', 'Role to hire', f.role, true) +
+        : input('role', 'Role to hire (optional)', f.role, false) +
           input('company', 'Company', f.company, true) +
           `<p><label>Message <textarea name="message" maxlength="4000">${escapeHtml(f.message || '')}</textarea></label></p>`;
   const chooser =
@@ -286,7 +286,7 @@ export const createSubmissionHandler = (kind) => async (event) => {
         ? ['name', 'email', 'company']
         : context.side === 'looking'
           ? ['name', 'email']
-          : ['name', 'email', 'role', 'company'];
+          : ['name', 'email', 'company'];
     if (required.some((key) => !data[key]) || !isValidEmail(data.email))
       throw new Failure('Complete all required fields with a valid email.');
     const attachments = [];

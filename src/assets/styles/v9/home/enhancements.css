@@ -5,6 +5,42 @@
 .v9-home [hidden] {
   display: none !important;
 }
+/* The hiring-bar heading belongs to its copy column, so it must wrap there. */
+.v9-home .thesis-copy {
+  min-width: 0;
+}
+.v9-home .thesis-copy h2 {
+  white-space: normal;
+}
+/* Allow the question-set headline to fit its existing section width. */
+.v9-home .experts h2 {
+  max-width: 1040px;
+  white-space: normal;
+}
+/* Keep title-to-copy spacing consistent; component spacing remains separate. */
+.v9-home .proof-head .lead,
+.v9-home .funnel .dek {
+  margin-top: 1.5rem;
+}
+.v9-home .faq-aside h2 {
+  margin-top: 0;
+}
+/* Let the case-study headline lead; keep its summary metric secondary. */
+.v9-home .funnel .op-n {
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.v9-home .funnel .op-n b {
+  font-size: clamp(2rem, 3vw, 3rem);
+  line-height: 1;
+  color: var(--pw);
+}
+.v9-home .funnel .op-n span {
+  font-size: 1rem;
+  padding-bottom: 0;
+  color: var(--pw2);
+}
 .v9-home .v9-client-strip {
   background: var(--white);
   padding-block: 18px;
@@ -18,20 +54,60 @@
 .v9-home .v9-client-window {
   flex: 1;
 }
+.v9-home .proof .verd-tiles {
+  gap: 6px;
+  margin-top: 6px;
+}
+.v9-home .proof .lt {
+  min-height: 40px;
+  padding: 0.55rem 0.625rem;
+  gap: 8px;
+}
+.v9-home .proof .lt i {
+  flex: 1;
+  font-size: 0.78125rem;
+  text-align: left;
+}
+.v9-home .proof .lt b {
+  flex-shrink: 0;
+}
+.v9-home .proof .row {
+  padding-block: 0.45rem;
+}
+.v9-home .proof .row .rn {
+  font-size: 0.85rem;
+}
+@media (min-width: 1600px) {
+  .v9-home {
+    --wrap: 1440px;
+  }
+  .v9-home .thesis .body {
+    max-width: 34rem;
+  }
+}
 @media (min-width: 1024px) {
-  .v9-home .hero-c {
+  .v9-home[data-v9-home] .hero-c {
     /* Original offset 131px + the nav's 14px increase (62px to 76px). */
     min-height: calc(100svh - 145px);
   }
-  .v9-home .hero-two {
+  .v9-home .hero-c .hero-two {
     max-width: 1440px;
     grid-template-columns: minmax(0, 1fr) minmax(356px, 420px);
     column-gap: clamp(48px, 5vw, 96px);
+    /* Override the handoff's forced top alignment for this two-column hero. */
+    align-items: center !important;
   }
-  .v9-home .hero-two h1 {
+  .v9-home .hero-c .hero-two > aside {
+    align-self: center !important;
+  }
+  .v9-home .hero-c .hero-two h1 {
     font-size: min(3.4rem, 8.1cqi);
   }
-  .v9-home .hero-field {
+  .v9-home .hero-c .hero-two .lead {
+    max-width: 35.5rem;
+    text-wrap: balance;
+  }
+  .v9-home .hero-c .hero-field {
     width: min(1360px, 96vw);
   }
 }
@@ -46,6 +122,24 @@
 }
 .v9-home .v9-client-strip .v9-client-track li {
   font-family: var(--display);
+}
+.v9-home .hero-c :is(.hero-field, .hero-band) svg {
+  opacity: 0.9;
+}
+.v9-home .hero-c .ink-stamp {
+  right: 20px;
+}
+.v9-home .hero-c .hc-val {
+  font-family: var(--body);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'zero' 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .v9-home .v9-client-strip[data-ready] .v9-client-window {
+    padding-inline: 24px;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+  }
 }
 .v9-home .lt {
   font: inherit;

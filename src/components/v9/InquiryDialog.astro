@@ -1,0 +1,270 @@
+---
+interface Props {
+  kind?: 'question' | 'hiring' | 'demo';
+}
+const { kind = 'question' } = Astro.props;
+const hiring = kind === 'hiring';
+const demo = kind === 'demo';
+const business = hiring || demo;
+const prefix = hiring ? 'vh' : demo ? 'vd' : 'vq';
+---
+
+<dialog
+  class="vq-dialog tf tf-card"
+  data-inquiry-dialog={kind}
+  data-question-dialog={!business || undefined}
+  data-hiring-dialog={hiring || undefined}
+  data-demo-dialog={demo || undefined}
+  aria-labelledby={`${prefix}-title`}
+>
+  <div class="tf-head" data-inquiry-header>
+    <div>
+      <p class="tf-eyebrow">{business ? 'For hiring teams' : 'Questions'}</p>
+      <h2 class="tf-title" id={`${prefix}-title`}>
+        {hiring ? 'Start with one role' : demo ? 'Book a walkthrough' : 'Ask us anything'}
+      </h2>
+      <p class="tf-intro">
+        {
+          hiring
+            ? 'We’ll reply within 4 hours to set up a 30‑minute call.'
+            : demo
+              ? 'We’ll reply within 4 hours to arrange your demo.'
+              : 'We reply within 4 hours.'
+        }
+      </p>
+    </div>
+    <button
+      class="tf-close"
+      type="button"
+      data-inquiry-close
+      data-question-close={!business || undefined}
+      aria-label={hiring ? 'Close hiring form' : demo ? 'Close demo form' : 'Close question form'}
+      ><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"
+        ><path d="m4 4 10 10M14 4 4 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg
+      ></button
+    >
+  </div>
+  <form
+    action={business ? '/.netlify/functions/site-inquiry' : '/.netlify/functions/question-form'}
+    method="post"
+    enctype="multipart/form-data"
+    novalidate
+    data-inquiry-form
+    data-question-form={!business || undefined}
+  >
+    <input type="hidden" name="form_type" value={hiring ? 'sales' : demo ? 'demo' : 'question'} />
+    {hiring && <input type="hidden" name="form_intent" value="start-role" />}
+    <input type="hidden" name="submission_id" value="" /><input type="hidden" name="form_loaded_at" value="" />
+    <div class="tf-trap" aria-hidden="true">
+      <label>Leave this empty<input name="botcheck" tabindex="-1" autocomplete="off" /></label>
+    </div>
+    <p class="tf-alert" data-inquiry-errors role="alert" hidden></p>
+    <fieldset class="tf-stack" data-inquiry-fields data-question-fields={!business || undefined}>
+      {
+        hiring && (
+          <div class="tf-row">
+            <div class="tf-field">
+              <>
+                <label for="vh-role">Role</label>
+                <input id="vh-role" name="role" maxlength="200" required aria-describedby="vh-role-error" />
+                <p class="tf-error" id="vh-role-error" hidden />
+              </>
+            </div>
+            <div class="tf-field">
+              <>
+                <label for="vh-company">Company</label>
+                <input
+                  id="vh-company"
+                  name="company"
+                  autocomplete="organization"
+                  maxlength="120"
+                  required
+                  aria-describedby="vh-company-error"
+                />
+                <p class="tf-error" id="vh-company-error" hidden />
+              </>
+            </div>
+          </div>
+        )
+      }
+      {
+        demo && (
+          <div class="tf-field">
+            <>
+              <label for="vd-company">
+                Company <span class="tf-optional">(optional)</span>
+              </label>
+              <input
+                id="vd-company"
+                name="company"
+                autocomplete="organization"
+                maxlength="120"
+                aria-describedby="vd-company-error"
+              />
+              <p class="tf-error" id="vd-company-error" hidden />
+            </>
+          </div>
+        )
+      }
+      <div class="tf-field">
+        <label for={`${prefix}-message`}
+          >{
+            hiring ? (
+              <>
+                About the role <span class="tf-optional">(optional)</span>
+              </>
+            ) : demo ? (
+              <>
+                What would you like to see? <span class="tf-optional">(optional)</span>
+              </>
+            ) : (
+              'Your question'
+            )
+          }</label
+        >
+        <textarea
+          id={`${prefix}-message`}
+          name="message"
+          rows="2"
+          maxlength="4000"
+          required={!business}
+          aria-describedby={`${prefix}-message-error${hiring ? ' vh-message-help' : ''}`}></textarea>
+        {
+          hiring && (
+            <p class="tf-help" id="vh-message-help">
+              You can paste a link to the job description.
+            </p>
+          )
+        }
+        <p class="tf-error" id={`${prefix}-message-error`} hidden></p>
+      </div>
+      <div class="tf-row">
+        <div class="tf-field">
+          <label for={`${prefix}-name`}>Your name</label><input
+            id={`${prefix}-name`}
+            name="name"
+            autocomplete="name"
+            maxlength="120"
+            required
+            aria-describedby={`${prefix}-name-error`}
+          /><p class="tf-error" id={`${prefix}-name-error`} hidden></p>
+        </div>
+        <div class="tf-field">
+          <label for={`${prefix}-email`}>{business ? 'Work email' : 'Email'}</label><input
+            id={`${prefix}-email`}
+            name="email"
+            type="email"
+            autocomplete="email"
+            maxlength="254"
+            required
+            aria-describedby={`${prefix}-email-error`}
+          /><p class="tf-error" id={`${prefix}-email-error`} hidden></p>
+        </div>
+      </div>
+      {
+        business && (
+          <div class="tf-field tf-half">
+            <>
+              <label for={`${prefix}-phone`}>
+                Phone <span class="tf-optional">(optional)</span>
+              </label>
+              <input
+                id={`${prefix}-phone`}
+                name="phone"
+                type="tel"
+                autocomplete="tel"
+                maxlength="32"
+                aria-describedby={`${prefix}-phone-help ${prefix}-phone-error`}
+              />
+              <p class="tf-help" id={`${prefix}-phone-help`}>
+                For a call or WhatsApp, if you prefer.
+              </p>
+              <p class="tf-error" id={`${prefix}-phone-error`} hidden />
+            </>
+          </div>
+        )
+      }
+      <div class="tf-footer tf-footer-inline">
+        <p class="tf-privacy">We’ll use these details only to reply to you. <a href="/privacy">Privacy policy</a></p>
+        <div class="tf-actions tf-actions-end">
+          <button class="tf-button vq-send" type="submit"
+            >{hiring ? 'Send role' : demo ? 'Request a demo' : 'Send question'}</button
+          >
+        </div>
+      </div>
+    </fieldset>
+    <p
+      class="tf-help vq-status"
+      data-inquiry-status
+      data-question-status={!business || undefined}
+      role="status"
+      aria-live="polite"
+      tabindex="-1"
+    >
+    </p>
+  </form>
+  <div class="tf-success" data-inquiry-success hidden tabindex="-1" role="status">
+    <div class="tf-head">
+      <div class="tf-gridmark" aria-hidden="true">{Array.from({ length: 24 }, () => <i />)}</div><button
+        class="tf-close"
+        type="button"
+        data-inquiry-close
+        aria-label="Close confirmation"
+        ><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"
+          ><path d="m4 4 10 10M14 4 4 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg
+        ></button
+      >
+    </div>
+    <div>
+      <p class="tf-eyebrow">Sent</p><h2 class="tf-title">
+        {hiring ? 'Role received' : demo ? 'Demo request received' : 'Question received'}
+      </h2><p class="tf-intro" data-inquiry-receipt></p>
+    </div>
+    <div class="tf-next"><p class="tf-next-label">Next step</p><p class="tf-intro" data-inquiry-next></p></div>
+    <div class="tf-actions tf-actions-end">
+      <button class="tf-button tf-secondary" type="button" data-inquiry-another
+        >{hiring ? 'Send another role' : demo ? 'Request another demo' : 'Ask another question'}</button
+      >
+    </div>
+  </div>
+</dialog>
+<style>
+  .vq-dialog.tf.tf.tf {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(640px, calc(100% - 32px));
+    max-width: calc(100% - 32px);
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    border: 0;
+    box-shadow: 0 30px 80px rgb(19 19 19 / 28%);
+  }
+  .vq-dialog::backdrop {
+    /* Keep the originating page visible; the reference artboard is not a backdrop. */
+    background: rgb(19 19 19 / 52%);
+  }
+  .vq-status:empty {
+    display: none;
+  }
+  .vq-status:not(:empty) {
+    margin-top: 20px;
+  }
+  @media (max-width: 600px) {
+    .vq-dialog.tf.tf.tf {
+      inset: auto 0 0;
+      margin: 0;
+      width: 100vw;
+      max-width: 100vw;
+      max-height: calc(100dvh - 56px);
+      padding: 24px 20px 28px;
+      border-radius: 24px 24px 0 0;
+    }
+    .vq-dialog[data-hiring-dialog] {
+      height: calc(100dvh - 56px);
+    }
+  }
+</style>
+<script>
+  import '../../scripts/v9/inquiry-dialog';
+</script>

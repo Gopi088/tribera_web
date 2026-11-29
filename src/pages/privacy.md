@@ -8,7 +8,7 @@ robots:
   follow: true
 ---
 
-This Privacy Policy explains how tribera.ai ("tribera", "we", "us", or "our") collects, uses, and discloses your personal information when you access our website at [https://www.tribera.ai](https://www.tribera.ai) or use our services. Please read it carefully.
+This Privacy Policy explains how tribera.ai ("tribera™", "we", "us", or "our") collects, uses, and discloses your personal information when you access our website at [https://www.tribera.ai](https://www.tribera.ai) or use our services. Please read it carefully.
 
 By using our Platform, you agree to the terms of this Privacy Policy.
 

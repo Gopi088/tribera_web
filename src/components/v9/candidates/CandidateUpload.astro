@@ -1,73 +1,92 @@
-<section class="g-white" id="apply">
+<section class="g-paper" id="apply">
   <div class="wrap">
-    <div class="eyebrow" data-v9-reveal><span class="tick">\</span> 07 · Start here</div><h2
-      data-v9-reveal
-      style="--d:60ms"
-    >
-      Send your CV. We'll call you.
-    </h2><p class="lead" style="--d:120ms" data-v9-reveal>
-      If you're open to a move, drop your CV. We take your details from it, and a Tribera recruiter calls to talk it
-      through and set up your interview when you're ready.
-    </p>
-    <p class="candidate-preview-notice">
-      Private migration preview. Submitting this form sends your CV to the Tribera team.
-    </p>
     <form
-      class="drop-grid"
+      class="tf tf-card"
       data-candidate-upload
       action="/.netlify/functions/candidate-profile-v9"
       method="post"
       enctype="multipart/form-data"
+      novalidate
+      style="margin-inline:auto"
     >
-      <input type="hidden" name="form_loaded_at" value="" /><div class="candidate-trap" aria-hidden="true">
+      <div class="tf-head">
+        <div>
+          <p class="tf-eyebrow">For candidates</p><h2 class="tf-title">Send us your CV</h2><p class="tf-intro">
+            We reply within 4 hours. Your details aren’t shared with any company until you agree.
+          </p>
+        </div>
+      </div>
+      <input type="hidden" name="form_loaded_at" value="" /><div class="candidate-trap tf-trap" aria-hidden="true">
         <label>Leave this blank<input name="botcheck" type="text" tabindex="-1" autocomplete="off" /></label>
       </div>
-      <div class="drop" style="--d:150ms" data-v9-reveal>
-        <label class="drop-zone" for="candidate-cv" data-drop-zone
-          ><span class="drop-cell" aria-hidden="true"></span><b data-file-title>Drop your CV here</b><span
-            >PDF or Word, or <u>choose a file</u></span
-          ><input
-            id="candidate-cv"
-            name="cv"
-            type="file"
-            accept=".pdf,.doc,.docx"
-            required
-            aria-describedby="candidate-upload-help"
-          /></label
-        ><p class="drop-priv" id="candidate-upload-help">
-          PDF, DOC or DOCX. We keep your CV so we can call you about roles. Ask us at any time and we delete it.
-        </p>
-      </div>
-      <div class="qs" style="--d:200ms" data-v9-reveal>
-        <span class="pf-k">One question</span><fieldset class="fld fld--opt">
-          <legend>Where are you?</legend><label
-            ><input type="radio" name="intent" value="active" checked required /><span>Actively looking</span></label
-          ><label><input type="radio" name="intent" value="open" /><span>Open to the right role</span></label>
-        </fieldset><div class="fld">
-          <label for="candidate-phone">Best number <i class="fld-opt">optional</i></label><input
+      <p class="tf-alert" data-upload-summary role="alert" hidden></p>
+      <div class="tf-stack">
+        <div class="tf-field">
+          <label class="tf-label" for="candidate-cv">Your CV</label><label
+            class="tf-upload"
+            for="candidate-cv"
+            data-drop-zone
+            ><span class="tf-upload-icon" aria-hidden="true"
+              ><svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"><path d="M12 16V5M7.5 9.5L12 5l4.5 4.5M5 19h14"></path></svg
+              ></span
+            ><span class="tf-upload-caption"><b data-file-title>Drop your CV here</b><span>PDF or Word</span></span
+            ><span class="tf-button tf-secondary">Choose a file</span><input
+              id="candidate-cv"
+              name="cv"
+              type="file"
+              accept=".pdf,.doc,.docx"
+              required
+              aria-describedby="candidate-upload-help candidate-cv-error"
+            /></label
+          ><p class="tf-help" id="candidate-upload-help">
+            We keep your CV to contact you about roles. You can ask us to delete it at any time.
+          </p><p class="tf-error" id="candidate-cv-error" hidden></p>
+        </div>
+        <fieldset class="tf-stack" style="gap:10px">
+          <legend class="tf-label" style="margin-bottom:10px">Are you looking now?</legend><label class="tf-choice"
+            ><input type="radio" name="intent" value="active" checked required />Actively looking</label
+          ><label class="tf-choice"><input type="radio" name="intent" value="open" />Open to the right role</label>
+        </fieldset>
+        <div class="tf-field tf-half">
+          <label for="candidate-phone">Best number <span class="tf-optional">(optional)</span></label><input
             id="candidate-phone"
             name="phone"
             type="tel"
             maxlength="32"
             autocomplete="tel"
-            placeholder="Only if it isn’t the one on your CV"
-          />
-        </div><button class="btn btn-primary qs-go" type="submit" disabled>Send my CV</button><span class="qs-note"
-          >A reply within a day either way. Anonymous until you choose a team.</span
-        ><p data-upload-status role="status" aria-live="polite"></p>
+            aria-describedby="candidate-phone-help candidate-phone-error"
+          /><p class="tf-help" id="candidate-phone-help">Only if it’s different from the one on your CV.</p><p
+            class="tf-error"
+            id="candidate-phone-error"
+            hidden
+          >
+          </p>
+        </div>
+        <div class="tf-footer">
+          <div class="tf-actions">
+            <p class="tf-email">Free for candidates.</p><button class="tf-button" type="submit" disabled
+              >Send my CV</button
+            >
+          </div>
+        </div>
+        <p class="tf-help" data-upload-status role="status" aria-live="polite" tabindex="-1"></p>
       </div>
+      <noscript
+        ><p class="tf-help">
+          <a href="/.netlify/functions/candidate-form-v9">Open the CV submission form</a> to submit without JavaScript.
+        </p></noscript
+      >
+      <p class="candidate-upload-alternative tf-help">
+        Having trouble? <a href="/.netlify/functions/candidate-form-v9">Use the simple CV submission form</a>.
+      </p>
     </form>
-    <noscript
-      ><p>
-        <a href="/.netlify/functions/candidate-form-v9">Open the CV submission form</a> to submit without JavaScript, or <a
-          href="mailto:careers@tribera.ai">email your CV to careers@tribera.ai</a
-        >.
-      </p></noscript
-    >
-    <p class="candidate-upload-alternative">
-      Having trouble? <a href="/.netlify/functions/candidate-form-v9">Use the simple CV submission form</a> or <a
-        href="mailto:careers@tribera.ai">email your CV</a
-      >.
-    </p>
   </div>
 </section>

@@ -1,16 +1,29 @@
 // Shared v9 handoff grid sweep and pointer parallax. No content depends on this effect.
-export function initializeFieldMotion(field, hero, card, motion, settle = () => {}) {
+export function initializeFieldMotion(
+  field,
+  hero,
+  card,
+  motion,
+  settle = () => {},
+  { highlightStrength = 1, highlightRedCells = false } = {}
+) {
   if (!field || !hero) return;
   const svg = field.querySelector('svg');
   if (!svg) return;
   const finePointer = matchMedia('(hover:hover) and (pointer:fine)');
   const cells = [...(svg?.querySelectorAll('rect') || [])]
-    .filter((cell) => cell.getAttribute('fill')?.toLowerCase() === '#131313')
+    .filter(
+      (cell) =>
+        cell.getAttribute('fill')?.toLowerCase() === '#131313' ||
+        (highlightRedCells && cell.matches('.fm-d[fill="#DA0007"]'))
+    )
     .map((element) => ({
       element,
       x: +element.getAttribute('x') + 7,
       base: +(element.getAttribute('fill-opacity') || 0.03),
       original: element.getAttribute('fill-opacity'),
+      originalFill: element.getAttribute('fill'),
+      accent: highlightRedCells && element.matches('.fm-d'),
       value: +(element.getAttribute('fill-opacity') || 0.03),
       lit: 0,
       red: false,
@@ -45,10 +58,10 @@ export function initializeFieldMotion(field, hero, card, motion, settle = () => 
     const beam = time < 7600 ? -80 + ((width + 160) * time) / 7600 : -9999;
     if (pass !== lastPass) {
       lastPass = pass;
-      const pool = cells.filter(({ element }) => +element.getAttribute('y') >= 130);
+      const pool = cells.filter(({ element, accent }) => !accent && +element.getAttribute('y') >= 130);
       for (let index = 0; index < 7; index++) {
         const cell = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
-        if (cell) cell.mark = index === 0 && pass % 2 === 0 ? 'red' : true;
+        if (cell) cell.mark = !highlightRedCells && index === 0 && pass % 2 === 0 ? 'red' : true;
       }
     }
     for (const cell of cells) {
@@ -66,7 +79,10 @@ export function initializeFieldMotion(field, hero, card, motion, settle = () => 
         cell.red = false;
         cell.element.setAttribute('fill', '#131313');
       }
-      const value = cell.base + 0.05 * glow + (cell.red ? 0.42 : 0.24) * Math.pow(cell.lit, 1.4);
+      const value =
+        cell.base +
+        highlightStrength *
+          (cell.accent ? 0.42 * glow : 0.05 * glow + (cell.red ? 0.42 : 0.24) * Math.pow(cell.lit, 1.4));
       if (Math.abs(value - cell.value) > 0.002) {
         cell.value = value;
         cell.element.setAttribute('fill-opacity', value.toFixed(3));
@@ -84,7 +100,7 @@ export function initializeFieldMotion(field, hero, card, motion, settle = () => 
       elapsed = 0;
       lastPass = -1;
       for (const cell of cells) {
-        cell.element.setAttribute('fill', '#131313');
+        cell.element.setAttribute('fill', cell.originalFill || '#131313');
         cell.element.setAttribute('fill-opacity', cell.original ?? String(cell.base));
         cell.value = cell.base;
         cell.lit = 0;

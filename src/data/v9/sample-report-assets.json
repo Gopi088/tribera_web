@@ -1,0 +1,23 @@
+{
+  "copySpecSha256": "08d2172cd8b61ef13c48da22dcd0b2d481bfc38a94b4cf0230d29853b2ec681e",
+  "sourcePdfSha256": "9f5bcd2c4417b805b4f2d136934800b4999a0c3a81c4cb2b7de6d7689da9507f",
+  "pdfSha256": "0697e7e17b13fbeafe8404de1c2ac2e556e916e92f8d08d637b8f73e0a14d168",
+  "originalPreviewSha256": "d449395b37d5af1774ba2d138e53a2cd9b72865c66a770694fbbd10a679f189c",
+  "overlaySha256": "4292a674238d847f9ead999561a833866da286e956592c5319054c9b97225efd",
+  "previewEditedAreas": [
+    [
+      855.9535030587339,
+      767.8828567124428,
+      1136.9826865975422,
+      808.0011514412372
+    ],
+    [
+      360.42177207959435,
+      803.1005740749775,
+      668.2990259423859,
+      843.218868803772
+    ]
+  ],
+  "pages": 2,
+  "visualCheck": "No changes outside approved text areas; untouched pages identical"
+}

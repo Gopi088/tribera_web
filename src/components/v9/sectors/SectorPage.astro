@@ -1,5 +1,6 @@
 ---
 import { v9Href } from '~/data/v9/routes';
+import { hasBrandMention, markFirstBrandMention } from '~/utils/brand';
 import { sectors, skills, sectorValues } from '../../../data/v9/sectors';
 import type { Sector } from '../../../data/v9/sectors';
 import '../../../assets/styles/v9/editorial/bfsi.css';
@@ -9,6 +10,7 @@ interface Props {
   sector: Sector;
 }
 const { sector } = Astro.props;
+const firstBrandFaq = sector.faq.findIndex((faq) => hasBrandMention(faq.q) || hasBrandMention(faq.a));
 const values = sectorValues(sector);
 const top = values.indexOf(Math.max(...values));
 const comparison = sectors.find((s) => s.slug === sector.copy.comparisonSlug)!;
@@ -1107,7 +1109,9 @@ const contact = v9Href(`/__v9/contact?sector=${sector.slug}`, Astro.url.pathname
           <h2 data-v9-reveal="" style="--d:60ms">What teams ask first.</h2>
           <div class="faq-ask" data-v9-reveal="" style="--d:180ms">
             <p class="faq-ask-q">Didn’t see yours?</p>
-            <a href={contact}>Ask us anything <span aria-hidden="true" class="ar">→</span></a>
+            <a href="/.netlify/functions/question-form" data-question-open
+              >Ask us anything <span aria-hidden="true" class="ar">→</span></a
+            >
           </div>
         </div>
         <div class="faq-list" data-v9-reveal="" style="--d:120ms">
@@ -1117,13 +1121,13 @@ const contact = v9Href(`/__v9/contact?sector=${sector.slug}`, Astro.url.pathname
                 <>
                   <summary class="faq-q">
                     <>
-                      <span>{faq.q}</span>
+                      <span>{i === firstBrandFaq ? markFirstBrandMention(faq.q) : faq.q}</span>
                       <span class="faq-ic" aria-hidden="true" />
                     </>
                   </summary>
                   <div class="faq-a">
                     <div>
-                      <p>{faq.a}</p>
+                      <p>{i === firstBrandFaq && !hasBrandMention(faq.q) ? markFirstBrandMention(faq.a) : faq.a}</p>
                     </div>
                   </div>
                 </>

@@ -1,0 +1,8 @@
+---
+import handoffStyles from '../../../assets/styles/v9/sample/handoff.css?url';
+import formStyles from '../../../assets/styles/v9/sample/form.css?url';
+---
+
+<!-- Load the same styles before first paint, independently of development HMR scripts. -->
+<link rel="stylesheet" href={handoffStyles} />
+<link rel="stylesheet" href={formStyles} />

@@ -30,7 +30,7 @@ export const timeline = {
   hiring: [
     ['Same day', 'A person reads it', 'Abhishek, usually within a few hours.'],
     ['Within a day', 'A real reply', 'A time to talk, or a straight no with a reason.'],
-    ['45 minutes', 'The intake call', 'The role, the manager, and the bar.'],
+    ['30 minutes', 'The intake call', 'The role, the manager, and the bar.'],
     ['About 36 hours', 'Three scored names', 'Scored against the bar we set with you, with the reasons.'],
   ],
   looking: [

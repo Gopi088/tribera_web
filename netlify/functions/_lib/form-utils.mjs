@@ -512,12 +512,23 @@ export const getResendConfig = () => {
   return { resendApiKey, from };
 };
 
-export const sendResendEmail = async ({ to, from, resendApiKey, subject, text, html, replyTo, attachments = [] }) => {
+export const sendResendEmail = async ({
+  to,
+  from,
+  resendApiKey,
+  subject,
+  text,
+  html,
+  replyTo,
+  attachments = [],
+  idempotencyKey,
+}) => {
   const resendResponse = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${resendApiKey}`,
       'Content-Type': 'application/json',
+      ...(idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : {}),
     },
     body: JSON.stringify({
       from,
@@ -537,11 +548,11 @@ export const sendResendEmail = async ({ to, from, resendApiKey, subject, text, h
   if (!resendResponse.ok) {
     const resendError = await resendResponse.json().catch(() => null);
     const message = resendError?.message || 'Failed to send email via Resend.';
-    throw new Error(message);
+    throw Object.assign(new Error(message), { statusCode: resendResponse.status });
   }
 };
 
-export const deliverFormEmail = async ({ to, replyTo, subject, text, html, attachments = [] }) => {
+export const deliverFormEmail = async ({ to, replyTo, subject, text, html, attachments = [], idempotencyKey }) => {
   const { resendApiKey, from } = getResendConfig();
 
   await sendResendEmail({
@@ -553,5 +564,6 @@ export const deliverFormEmail = async ({ to, replyTo, subject, text, html, attac
     text,
     html,
     attachments,
+    idempotencyKey,
   });
 };

@@ -2139,6 +2139,7 @@
 @media (min-width: 900px) {
   .v9-home .lab-grid {
     grid-template-columns: 1.04fr 0.96fr;
+    column-gap: 44px;
     align-items: start;
   }
   .v9-home .lab-grid .verd,
@@ -5172,12 +5173,10 @@
   }
 }
 
-/* one-line section headings */
+/* Section headings wrap within their layout column. */
 .v9-home section h2 {
+  white-space: normal;
   text-wrap: balance;
-}
-.v9-home .thesis .sec-head {
-  grid-column: 1/-1;
 }
 .v9-home .thesis .wrap {
   row-gap: clamp(8px, 1.2vw, 16px);
@@ -5214,7 +5213,7 @@
   .v9-home .experts h2,
   .v9-home .proc h2 {
     max-width: none;
-    white-space: nowrap;
+    white-space: normal;
   }
 }
 .v9-home .h1-br {
@@ -6115,10 +6114,11 @@
 
 /* ═══ v179 · THE 36-HOUR CLOCK ═══ */
 .v9-home .clk {
+  --clk-gap: clamp(28px, 4vw, 64px);
   margin-top: clamp(40px, 5vw, 72px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(220px, 22vw, 280px);
-  gap: clamp(28px, 4vw, 64px);
+  gap: var(--clk-gap);
   align-items: start;
   --p: 1;
 }
@@ -6277,6 +6277,7 @@
   color: var(--ink-2);
 }
 .v9-home .clk-out {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -6303,11 +6304,11 @@
   width: 16px;
   height: 16px;
   border-radius: 4px;
-  background: var(--ink);
-  opacity: 0;
-  transform: translateY(-10px) scale(0.6);
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px rgba(19, 19, 19, 0.22);
   transition:
-    opacity 0.3s ease,
+    background 0.45s ease,
+    box-shadow 0.45s ease,
     transform 0.6s cubic-bezier(0.34, 1.5, 0.64, 1);
 }
 .v9-home .clk-three i {
@@ -6324,8 +6325,9 @@
   display: block;
 }
 .v9-home .clk.done .clk-three span {
-  opacity: 1;
-  transform: none;
+  background: var(--ink);
+  box-shadow: none;
+  transform: translateY(-2px);
 }
 .v9-home .clk.done .clk-three span:nth-child(2) {
   transition-delay: 0.09s;
@@ -6535,22 +6537,6 @@
   font-family: var(--display);
   font-weight: 400;
   font-size: clamp(1.05rem, 1.4vw, 1.2rem);
-}
-/* hour 36: three empty cells wait, then fill */
-.v9-home .clk-three span {
-  opacity: 1;
-  transform: none;
-  background: transparent;
-  box-shadow: inset 0 0 0 1.5px rgba(19, 19, 19, 0.22);
-  transition:
-    background 0.45s ease,
-    box-shadow 0.45s ease,
-    transform 0.6s cubic-bezier(0.34, 1.5, 0.64, 1);
-}
-.v9-home .clk.done .clk-three span {
-  background: var(--ink);
-  box-shadow: none;
-  transform: translateY(-2px);
 }
 /* small screens */
 @media (max-width: 700px) {
@@ -7840,11 +7826,11 @@
   .v9-home .tm-drift {
     width: 100vw;
     margin-left: calc(50% - 50vw);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 32px), transparent);
   }
   .v9-home .tm-drift .tm-track {
-    padding-left: max(16px, calc(50vw - 600px));
+    padding-left: 16px;
   }
 }
 .v9-home .tm-drift .tm-card:hover {

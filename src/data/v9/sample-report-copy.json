@@ -1,0 +1,46 @@
+{
+  "sourcePdf": "sample_data/tribera-web-handoff-v9/docs/email-assets/tribera-sample-candidate-write-up.pdf",
+  "sourcePreviewHtml": "sample_data/tribera-web-handoff-v9/sample-write-up.html",
+  "edits": [
+    {
+      "page": 1,
+      "old": "Worth a final round on how he hands over.",
+      "newLines": ["Handover practices", "remain an area to clarify."]
+    },
+    {
+      "page": 2,
+      "old": "SAMPLE \u00b7 THE CANDIDATE, CLIENT AND FIGURES ARE INVENTED TO SHOW THE FORMAT",
+      "newLines": ["ILLUSTRATIVE SAMPLE"]
+    },
+    {
+      "page": 2,
+      "old": "Open questions for your final round",
+      "newLines": ["Areas to clarify"]
+    },
+    {
+      "page": 2,
+      "old": "Ask him to write the handover for a system he owns. Read it before you meet him.",
+      "newLines": ["Handover: what is documented, and who can maintain the system without him."]
+    },
+    {
+      "page": 2,
+      "old": "Give him a fresh retry problem. Check that idempotency comes up without a prompt.",
+      "newLines": ["Retries: whether he identifies the need for idempotency without a prompt."]
+    },
+    {
+      "page": 2,
+      "old": "He said he wants to manage and to stay hands-on. Ask which, in eighteen months.",
+      "newLines": ["Career plans: how he wants to balance management and hands-on work."]
+    },
+    {
+      "page": 2,
+      "old": "Test it again on a fresh problem.",
+      "newLines": ["Unprompted", "use remains untested."]
+    },
+    {
+      "page": 2,
+      "old": "One, at final round",
+      "newLines": ["One other process"]
+    }
+  ]
+}

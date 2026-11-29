@@ -970,3 +970,9 @@
     navigation: none;
   }
 }
+
+@media (min-width: 1600px) {
+  .v9-industries > section:not(.start) > .wrap {
+    max-width: 1440px;
+  }
+}

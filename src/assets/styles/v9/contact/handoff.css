@@ -1195,12 +1195,12 @@
 }
 :where(.v9-contact) .ct-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  grid-template-columns: 640px minmax(0, 1fr);
   gap: clamp(20px, 3.4vw, 52px);
   margin-top: clamp(30px, 4vw, 48px);
   align-items: start;
 }
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   :where(.v9-contact) .ct-grid {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -1,7 +1,3 @@
----
-import { v9Href } from '~/data/v9/routes';
----
-
 <section class="start g-white" id="start">
   <div class="start-field" aria-hidden="true">
     <svg viewBox="0 0 740 146"
@@ -1636,8 +1632,8 @@ import { v9Href } from '~/data/v9/routes';
       about 36 hours.
     </p>
     <div class="cta-row" data-home-reveal style="--d:180ms">
-      <a class="btn btn-primary" href={v9Href('/__v9/contact', Astro.url.pathname)}>Start with one role</a>
-      <a class="link" href="mailto:hello@tribera.ai?subject=Walkthrough">Book a walkthrough ›</a>
+      <a class="btn btn-primary" href="/.netlify/functions/hiring-form" data-hiring-open>Start with one role</a>
+      <a class="link" href="/.netlify/functions/demo-form" data-demo-open>Book a walkthrough ›</a>
     </div>
     <p class="start-note" data-home-reveal style="--d:220ms">
       If none of the three fit, we search again at no extra cost.

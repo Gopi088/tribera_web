@@ -206,6 +206,26 @@
   font-size: 0.9rem;
   padding: 0.58em 1.25em;
 }
+.v9-nav .v9-nav-cta-role {
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+.v9-nav .v9-nav-cta-role:is(:hover, :focus-visible) {
+  background-color: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+.v9-nav .v9-nav-cta-role:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .v9-nav .v9-nav-cta-role {
+    transition: none;
+  }
+}
 .v9-menu {
   display: none;
   margin-left: auto;

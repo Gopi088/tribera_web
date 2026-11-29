@@ -1,9 +1,11 @@
 ---
 import V9Layout from '~/layouts/V9Layout.astro';
+import NotificationForm from '~/components/v9/NotificationForm.astro';
 import Content from '~/components/v9/content/Content.astro';
 import { publicLinks } from '~/data/v9/preview-links';
 import FieldNotesList from '~/components/blog/FieldNotesList.astro';
 import { fetchPosts } from '../../utils/blog';
+import { hasBrandMention, markFirstBrandMention } from '~/utils/brand';
 
 const posts = await fetchPosts();
 const featuredPost = posts[0];
@@ -54,8 +56,14 @@ const featuredPost = posts[0];
                   }</time
                 ><span>{featuredPost.category?.title}</span></span
               >
-              <span class="feat__t">{featuredPost.title}</span>
-              <span class="feat__x">{featuredPost.excerpt}</span>
+              <span class="feat__t">{markFirstBrandMention(featuredPost.title)}</span>
+              <span class="feat__x"
+                >{
+                  hasBrandMention(featuredPost.title)
+                    ? featuredPost.excerpt
+                    : markFirstBrandMention(featuredPost.excerpt)
+                }</span
+              >
               <span class="feat__ft"
                 ><span class="feat__min">{featuredPost.readingTime} read</span>
                 <span class="feat__go">Read it <i>→</i></span></span
@@ -80,65 +88,14 @@ const featuredPost = posts[0];
           </p>
         </div>
 
-        <FieldNotesList posts={posts} />
+        <FieldNotesList
+          posts={posts}
+          brandMentionMarked={hasBrandMention(featuredPost.title) || hasBrandMention(featuredPost.excerpt)}
+        />
       </div>
     </section>
 
-    <section class="trust band" id="sub">
-      <div class="wrap">
-        <div class="sub" style="text-align:center;display:flex;flex-direction:column;align-items:center">
-          <p class="sub__k">Newsletter in preparation</p>
-          <p class="sub__h">Get notified when it is ready.</p>
-          <p class="sub__s">
-            Leave your email and we will send one note when the field notes newsletter opens. No sequence, no webinar
-            invitations.
-          </p>
-          <form
-            class="apply__form"
-            id="subscribeForm"
-            data-newsletter-form
-            action="/.netlify/functions/site-inquiry"
-            method="post"
-            enctype="multipart/form-data"
-            style="display:flex;justify-content:center;width:fit-content;margin-inline:auto"
-          >
-            <input type="hidden" name="form_type" value="newsletter" />
-            <input type="hidden" name="form_loaded_at" id="subscribeLoadedAt" />
-            <input
-              type="text"
-              name="botcheck"
-              tabindex="-1"
-              autocomplete="off"
-              aria-hidden="true"
-              style="position:absolute;left:-9999px"
-            />
-            <div class="apply__row apply__row--2">
-              <input
-                class="apply__mail"
-                type="email"
-                name="email"
-                required
-                placeholder="your@email.com"
-                aria-label="Your email address"
-              />
-              <button class="apply__go" type="submit" disabled>Notify me<span class="apply__ar">→</span></button>
-            </div>
-          </form>
-          <noscript
-            ><p class="apply__fine">
-              For updates, email <a href="mailto:hello@tribera.ai?subject=Field%20notes%20notifications"
-                >hello@tribera.ai</a
-              >.
-            </p></noscript
-          >
-          <p class="apply__fine" id="subscribeStatus" data-newsletter-status aria-live="polite">
-            We never share the list.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <script src="/scripts/newsletter-signup.js" defer is:inline></script>
+    <section class="trust band" id="sub"><div class="wrap"><NotificationForm id="blog-note" /></div></section>
 
     <section class="band band--w close" id="contact">
       <div class="wrap">

@@ -81,7 +81,7 @@ export const presets = {
 export const notes = {
   brief: 'As briefed, his production detection work carries him to a Select. AI security is where we’d probe next.',
   detect:
-    'With detection weighted highest, his production work carries the verdict. We’d still probe AI security in your round.',
+    'With detection weighted highest, his production work carries the verdict. AI security remains an area to clarify.',
   llm: 'With LLM security weighted highest, he drops to Grey. He named the risks but couldn’t point to a control he had tested in production.',
   own: 'With ownership weighted highest, he stays a Select. He built, shipped and ran the detection platform himself.',
 };

@@ -3,6 +3,7 @@ import V9Layout from '~/layouts/V9Layout.astro';
 import Content from '~/components/v9/content/Content.astro';
 import { publicLinks } from '~/data/v9/preview-links';
 import { CAREER_ROLES, CAREER_DIMENSIONS } from '../../data/careers';
+import { markFirstBrandMention } from '~/utils/brand';
 
 export const getStaticPaths = (() => {
   return CAREER_ROLES.map((r) => ({ params: { slug: r.slug }, props: { role: r } }));
@@ -78,7 +79,7 @@ const metaDesc = `${role.blurb} ${role.loc}, ${role.mode.toLowerCase()}, ${role.
           </div>
           <div>
             <p class="jd__k">Why this role matters</p>
-            <p class="jd__p">{role.why}</p>
+            <p class="jd__p">{markFirstBrandMention(role.why)}</p>
           </div>
         </div>
       </div>

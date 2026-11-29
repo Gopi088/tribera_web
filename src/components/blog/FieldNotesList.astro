@@ -1,10 +1,15 @@
 ---
 import type { Post } from '~/types';
+import { hasBrandMention, markFirstBrandMention } from '~/utils/brand';
 interface Props {
   posts: Post[];
   showFilters?: boolean;
+  brandMentionMarked?: boolean;
 }
-const { posts, showFilters = true } = Astro.props;
+const { posts, showFilters = true, brandMentionMarked = false } = Astro.props;
+const firstBrandPost = brandMentionMarked
+  ? -1
+  : posts.findIndex((post) => hasBrandMention(post.title) || hasBrandMention(post.excerpt));
 const categories = ['All', ...new Set(posts.map((post) => post.category?.title || 'Field notes'))];
 ---
 
@@ -32,7 +37,7 @@ const categories = ['All', ...new Set(posts.map((post) => post.category?.title |
 }
 <div class="posts" id="posts">
   {
-    posts.map((post) => (
+    posts.map((post, index) => (
       <a class="post" href={`/${post.permalink}`} data-c={post.category?.title || 'Field notes'}>
         <span class="post__meta">
           <>
@@ -49,8 +54,12 @@ const categories = ['All', ...new Set(posts.map((post) => post.category?.title |
         </span>
         <span class="post__body">
           <>
-            <span class="post__t">{post.title}</span>
-            <span class="post__x">{post.excerpt}</span>
+            <span class="post__t">{index === firstBrandPost ? markFirstBrandMention(post.title) : post.title}</span>
+            <span class="post__x">
+              {index === firstBrandPost && !hasBrandMention(post.title)
+                ? markFirstBrandMention(post.excerpt)
+                : post.excerpt}
+            </span>
           </>
         </span>
         <span class="post__min">

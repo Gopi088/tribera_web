@@ -69,3 +69,10 @@
 .v9-services svg.hd-ink {
   clip-path: inset(-20% -4% -20% 0);
 }
+
+/* Give service grids the home page's wide-screen alignment. */
+@media (min-width: 1600px) {
+  .v9-services > section:not(.start) > .wrap {
+    max-width: 1440px;
+  }
+}

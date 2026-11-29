@@ -10,7 +10,7 @@ robots:
 
 ## Request data-processing terms
 
-If your organisation needs a data processing agreement for work with Tribera, [contact our team](/contact?topic=data-processing) and tell us the service you are considering and the agreement or information you need.
+If your organisation needs a data processing agreement for work with Tribera™, [contact our team](/contact?topic=data-processing) and tell us the service you are considering and the agreement or information you need.
 
 You can also email [hello@tribera.ai](mailto:hello@tribera.ai?subject=Data%20processing%20agreement).
 

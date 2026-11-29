@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { setTimeout as delay } from 'node:timers/promises';
+import { waitForFonts } from '../scripts/v9-browser-readiness.mjs';
 
 export async function verifyHeroMotion(browser, base) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'no-preference' });
@@ -29,6 +30,12 @@ export async function verifyHeroMotion(browser, base) {
     assert.ok(animations.some((entry) => entry.className.includes('ink-stamp') && entry.options.delay === 1100));
     assert.ok(animations.some((entry) => entry.className.includes('hd-ink') && entry.options.duration === 850));
     const field = page.locator('.hero-field');
+    await waitForFonts(page);
+    // Let finite arrivals finish so only the grid can change these pixels.
+    await delay(1500);
+    const bounds = await field.boundingBox();
+    const clip = { x: bounds.x + 32, y: bounds.y + bounds.height - 36, width: 560, height: 24 };
+    const renderedBefore = await page.screenshot({ clip });
     const snapshot = () =>
       field
         .locator('rect')
@@ -38,12 +45,22 @@ export async function verifyHeroMotion(browser, base) {
     const before = await snapshot();
     await delay(1800);
     assert.notEqual(await snapshot(), before, 'Handoff sweep must move through the grid');
+    assert.notDeepEqual(
+      await page.screenshot({ clip }),
+      renderedBefore,
+      'Grid motion must change visible pixels, not run entirely behind the mask'
+    );
     const hero = await page.locator('.hero-c').boundingBox();
     const finePointer = await page.evaluate(() => matchMedia('(hover:hover) and (pointer:fine)').matches);
     await page.mouse.move(hero.x + hero.width * 0.8, hero.y + hero.height * 0.3);
     if (finePointer) {
       await page.waitForFunction(
         () => document.querySelector('.hero-field').style.getPropertyValue('--fx') === '-4.2px'
+      );
+      await page.waitForFunction(() =>
+        ['.hero-field', '.hero-field svg'].some(
+          (selector) => Math.abs(parseFloat(getComputedStyle(document.querySelector(selector)).translate) || 0) > 0.1
+        )
       );
       assert.equal(await page.locator('.hero-clock').evaluate((el) => el.style.getPropertyValue('--cx')), '2.1px');
       await page.mouse.move(0, 0);

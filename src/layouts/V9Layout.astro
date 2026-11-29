@@ -1,15 +1,19 @@
 ---
 import '../assets/styles/v9/foundation.css';
+import '../assets/styles/v9/forms.css';
 import HeadAssets from '../components/v9/HeadAssets.astro';
 import Header from '../components/v9/Header.astro';
 import Footer from '../components/v9/Footer.astro';
+import QuestionDialog from '../components/v9/QuestionDialog.astro';
+import InquiryDialog from '../components/v9/InquiryDialog.astro';
 import { findImage } from '../utils/images';
 interface Props {
+  hiringDialog?: boolean;
   title: string;
   description: string;
   audience?: 'hiring' | 'candidate';
   activeRoute?: string;
-  cta?: { label: string; href: string };
+  cta?: { label: string; href: string; dialog?: 'hiring' };
   canonicalPath?: string;
   noindex?: boolean;
   robotsFollow?: boolean;
@@ -19,6 +23,7 @@ interface Props {
   image?: string;
 }
 const {
+  hiringDialog = false,
   title,
   description,
   audience = 'hiring',
@@ -55,6 +60,51 @@ const socialImage = new URL(imageSrc || '/og-image.png', canonical.origin).href;
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#ffffff" />
     <HeadAssets />
+    <script is:inline>
+      // Preserve popup clicks made before the enhanced form module finishes loading.
+      // With JavaScript disabled, the links still provide their native form fallback.
+      (() => {
+        let pendingLink;
+        let fallbackAllowed = false;
+        const replay = () => {
+          const link = pendingLink;
+          pendingLink = null;
+          if (link?.isConnected) link.click();
+        };
+        document.addEventListener('click', (event) => {
+          if (
+            fallbackAllowed ||
+            document.documentElement.dataset.inquiriesReady === 'true' ||
+            event.defaultPrevented ||
+            event.button !== 0 ||
+            event.ctrlKey ||
+            event.metaKey ||
+            event.shiftKey ||
+            event.altKey
+          )
+            return;
+          const link =
+            event.target instanceof Element
+              ? event.target.closest('a[data-question-open], a[data-hiring-open], a[data-demo-open]')
+              : null;
+          if (!link) return;
+          event.preventDefault();
+          pendingLink = link;
+        });
+        document.addEventListener('tribera:inquiries-ready', replay, { once: true });
+        // Load waits for module scripts. A failed module must not leave dead links.
+        window.addEventListener(
+          'load',
+          () => {
+            if (document.documentElement.dataset.inquiriesReady !== 'true') {
+              fallbackAllowed = true;
+              replay();
+            }
+          },
+          { once: true }
+        );
+      })();
+    </script>
     <slot name="head" />
   </head>
   <body class="v9" id="top">
@@ -62,6 +112,9 @@ const socialImage = new URL(imageSrc || '/og-image.png', canonical.origin).href;
     <Header {audience} {activeRoute} {cta} linkOverrides={headerLinkOverrides} />
     <main id="main" tabindex="-1"><slot /></main>
     <Footer linkOverrides={footerLinkOverrides} />
+    <QuestionDialog />
+    {hiringDialog && <InquiryDialog kind="hiring" />}
+    {hiringDialog && <InquiryDialog kind="demo" />}
     <script>
       import '../scripts/v9/foundation';
     </script>

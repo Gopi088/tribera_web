@@ -40,7 +40,12 @@ export function initializeHero(root, motion) {
     easing: 'cubic-bezier(.62,.04,.2,1)',
   });
 
-  initializeFieldMotion(hero.querySelector('.hero-field'), hero, hero.querySelector('.hero-two > aside'), motion, () =>
-    arrivals.forEach((animation) => animation.finish())
+  initializeFieldMotion(
+    hero.querySelector('.hero-field'),
+    hero,
+    hero.querySelector('.hero-two > aside'),
+    motion,
+    () => arrivals.forEach((animation) => animation.finish()),
+    { highlightStrength: 0.9, highlightRedCells: true }
   );
 }

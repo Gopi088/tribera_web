@@ -225,7 +225,7 @@ import { isHeavy } from './lab-model';
       brief:
         'On this brief, his production detection work carries the weight; the AI-security answers are where we’d probe next.',
       detect:
-        'Detection becomes decisive. The production threat-detection work carries the verdict; the AI-security detail remains the next-round probe.',
+        'Detection becomes decisive. The production threat-detection work carries the verdict; the AI-security detail remains an area to clarify.',
       llm: 'LLM security becomes decisive. He names the risks, but the transcript does not establish a specific control tested in production — the verdict moves to Grey.',
       own: 'Production ownership rewards the deployed system, iteration and operating context. The verdict stays above the select threshold.',
     };

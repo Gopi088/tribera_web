@@ -1,27 +1,42 @@
----
-import { v9Href } from '~/data/v9/routes';
----
-
+<div class="tf-head" data-sample-header>
+  <div>
+    <p class="tf-eyebrow">Sample write-up</p><h2 class="tf-title">Get the full sample</h2><p class="tf-intro">
+      We’ll email you the PDF. No follow-up unless you ask.
+    </p>
+  </div>
+</div>
 <form
-  class="sw-form"
+  class="sw-form tf-stack"
   id="swForm"
   action="/.netlify/functions/sample-request-v9"
   method="post"
   novalidate
   data-sample-form
 >
-  <p class="ql">Get the full sample</p>
-  <label for="sample-name"
-    ><span>Name</span><input
-      id="sample-name"
-      name="name"
-      autocomplete="name"
-      required
-      maxlength="120"
-      aria-describedby="sample-name-error"
-    /><span class="sw-field-error" id="sample-name-error" hidden></span></label
-  >
-  <label for="sample-email"
+  <p class="tf-alert" data-sample-summary role="alert" hidden></p>
+  <div class="tf-row">
+    <label class="tf-field" for="sample-name"
+      ><span>Your name</span><input
+        id="sample-name"
+        name="name"
+        autocomplete="name"
+        required
+        maxlength="120"
+        aria-describedby="sample-name-error"
+      /><span class="tf-error" id="sample-name-error" hidden></span></label
+    >
+    <label class="tf-field" for="sample-company"
+      ><span>Company</span><input
+        id="sample-company"
+        name="company"
+        autocomplete="organization"
+        required
+        maxlength="160"
+        aria-describedby="sample-company-error"
+      /><span class="tf-error" id="sample-company-error" hidden></span></label
+    >
+  </div>
+  <label class="tf-field" for="sample-email"
     ><span>Work email</span><input
       id="sample-email"
       name="email"
@@ -29,48 +44,43 @@ import { v9Href } from '~/data/v9/routes';
       autocomplete="email"
       required
       maxlength="254"
-      placeholder="you@company.com"
-      aria-describedby="sample-email-error"
-    /><span class="sw-field-error" id="sample-email-error" hidden></span></label
-  >
-  <label for="sample-company"
-    ><span>Company</span><input
-      id="sample-company"
-      name="company"
-      autocomplete="organization"
-      required
-      maxlength="160"
-      aria-describedby="sample-company-error"
-    /><span class="sw-field-error" id="sample-company-error" hidden></span></label
+      aria-describedby="sample-email-help sample-email-error"
+    /><span class="tf-help" id="sample-email-help">We’ll send the PDF to this address.</span><span
+      class="tf-error"
+      id="sample-email-error"
+      hidden></span></label
   >
   <input
     type="text"
     name="website"
     tabindex="-1"
     autocomplete="off"
-    class="sw-hp"
+    class="sw-hp tf-trap"
     aria-hidden="true"
     aria-label="Leave this field empty"
   />
-  <input type="hidden" name="botcheck" value="" />
-  <input type="hidden" name="form_loaded_at" value="" />
-  <input type="hidden" name="request_token" value="" />
-  <button class="btn btn-primary" type="submit" disabled>Email me the sample</button>
-  <p class="sw-note">One email with the PDF. We’ll only follow up if you ask us to. <a href="/privacy">Privacy</a></p>
-  <p class="sw-note sw-ready" data-sample-ready data-sample-status role="status">
-    JavaScript is needed for this form. You can also use the email request form below.
+  <input type="hidden" name="botcheck" value="" /><input type="hidden" name="form_loaded_at" value="" /><input
+    type="hidden"
+    name="request_token"
+    value=""
+  />
+  <div class="tf-footer">
+    <div class="tf-actions tf-actions-end">
+      <button class="tf-button" type="submit" disabled>Email me the sample</button>
+    </div><p class="tf-privacy">
+      We’ll use these details only to send the sample. <a href="/privacy">Privacy policy</a>
+    </p>
+  </div>
+  <p class="tf-help sw-ready" data-sample-ready data-sample-status role="status">
+    Use the alternative form below to request your sample.
   </p>
-  <p class="sw-err" id="swErr" role="alert" hidden></p>
+  <p class="tf-alert" id="swErr" role="alert" hidden></p>
 </form>
-<div class="sw-done" id="swDone" hidden role="status" tabindex="-1">
-  <b>On its way.</b><p>
-    Check your inbox in a few minutes. If you’d like to talk about a role meanwhile, <a
-      href={v9Href('/__v9/contact', Astro.url.pathname)}>write to us</a
-    >.
-  </p>
+<div class="sw-done tf-success" id="swDone" hidden role="status" tabindex="-1">
+  <div class="tf-gridmark" aria-hidden="true">{Array.from({ length: 24 }, () => <i />)}</div><div>
+    <p class="tf-eyebrow">Sent</p><h2 class="tf-title">Sample sent</h2><p class="tf-intro">
+      Check your inbox for the PDF. No follow-up unless you ask.
+    </p>
+  </div>
 </div>
-<p class="sw-native">
-  <a href="/.netlify/functions/sample-form-v9">Use the email request form</a><span
-    >Works without JavaScript. Submitting it requests a real email with the sample.</span
-  >
-</p>
+<p class="sw-native tf-help"><a href="/.netlify/functions/sample-form-v9">Request the sample another way</a></p>

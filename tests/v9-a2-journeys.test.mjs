@@ -248,7 +248,7 @@ try {
       records.push('native looking multipart upload with correct recipient');
 
       await native.goto(`${base}/__v9/sample-write-up`);
-      await native.locator('a[href*="/.netlify/functions/sample-form-v9"]').first().click();
+      await native.locator('.sw-native a[href*="/.netlify/functions/sample-form-v9"]').click();
       const nativeSample = native.locator('form[action*="sample-request-v9"]');
       await fillSample(nativeSample);
       const beforeSample = provider.deliveries.length;

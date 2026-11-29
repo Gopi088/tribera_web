@@ -1,4 +1,5 @@
 ---
+import NotificationForm from '../NotificationForm.astro';
 import { v9Href } from '~/data/v9/routes';
 import ScarcityLab from './ScarcityLab.astro';
 import '../../../assets/styles/v9/intelligence.css';
@@ -1233,7 +1234,7 @@ import '../../../assets/styles/v9/sector-enhancements.css';
         </li>
         <li data-v9-reveal="" style="--d:240ms">
           <span class="ql">The limit</span><h3>It isn’t the whole market.</h3><p>
-            These are people who reached a Tribera interview, and our clients’ briefs skew them toward the roles they
+            These are people who reached a Tribera™ interview, and our clients’ briefs skew them toward the roles they
             hire for. Transcripts are deleted on schedule. Only anonymous scores are kept.
           </p>
         </li>
@@ -1253,15 +1254,7 @@ import '../../../assets/styles/v9/sector-enhancements.css';
         We publish this because it comes from doing the work properly. If it helps and you never brief us, that’s still
         a fair outcome.
       </p>
-      <div aria-label="Quarterly note notifications" class="in-sub" data-v9-reveal role="group" style="--d:180ms">
-        <p class="qs-note" id="intelligence-subscription-status">
-          Quarterly email subscriptions are not available yet. Join the notification list for an update when notes are
-          available.
-        </p>
-        <a class="btn btn-primary" href="/blog#sub" aria-describedby="intelligence-subscription-status"
-          >Join the notification list</a
-        >
-      </div>
+      <NotificationForm id="intelligence-note" />
       <p class="start-note" data-v9-reveal="" style="--d:220ms">
         <a class="link" href={v9Href('/__v9/contact', Astro.url.pathname)}>Ask about your function ›</a>
       </p>

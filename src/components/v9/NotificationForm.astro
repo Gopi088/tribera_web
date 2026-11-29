@@ -1,0 +1,50 @@
+---
+interface Props {
+  dark?: boolean;
+  id?: string;
+}
+const { dark = false, id = 'note' } = Astro.props;
+---
+
+<div class:list={['tf', 'tf-card', 'tf-notification', { 'tf-dark': dark }]}>
+  <div class="tf-head">
+    <div>
+      <p class="tf-eyebrow">Newsletter</p><h2 class="tf-title">The quarterly note</h2><p class="tf-intro">
+        In preparation. We’ll email you when it’s ready.
+      </p>
+    </div>
+  </div>
+  <form
+    class="tf-stack"
+    data-newsletter-form
+    action="/.netlify/functions/site-inquiry"
+    method="post"
+    enctype="multipart/form-data"
+    novalidate
+  >
+    <input type="hidden" name="form_type" value="newsletter" /><input type="hidden" name="form_loaded_at" /><input
+      type="hidden"
+      name="submission_id"
+    />
+    <div class="tf-trap" aria-hidden="true">
+      <label>Leave this empty<input name="botcheck" tabindex="-1" autocomplete="off" /></label>
+    </div>
+    <div class="tf-newsletter-row">
+      <label class="tf-field" for={`${id}-email`}
+        ><span>Work email</span><input
+          id={`${id}-email`}
+          type="email"
+          name="email"
+          autocomplete="email"
+          inputmode="email"
+          maxlength="254"
+          required
+          aria-describedby={`${id}-email-error`}
+        /><span class="tf-error" id={`${id}-email-error`} hidden></span></label
+      ><button class="tf-button" type="submit" disabled>Notify me</button>
+    </div>
+  </form>
+  <p class="tf-help" data-newsletter-status role="status" aria-live="polite" tabindex="-1"></p>
+  <noscript><p class="tf-help">For updates, email <a href="mailto:hello@tribera.ai">hello@tribera.ai</a>.</p></noscript>
+</div>
+<script src="/scripts/newsletter-signup.js" defer is:inline></script>

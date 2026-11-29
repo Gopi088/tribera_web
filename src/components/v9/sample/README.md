@@ -6,7 +6,9 @@ Source: `sample_data/tribera-web-handoff-v9/sample-write-up.html`.
 
 ## Asset boundary
 
-`public/images/v9/sample/write-up-page-one.jpg` is only the JPEG embedded in the source page (1270 × 1797; 187589 bytes; SHA256 `d449395b37d5af1774ba2d138e53a2cd9b72865c66a770694fbbd10a679f189c`). The invented-person caption remains visible. No complete PDF or page-two asset is copied to public output. The backend owns private PDF delivery.
+The original PDF in `sample_data/tribera-web-handoff-v9/docs/email-assets/` remains the fixed design reference. Approved wording changes are listed in `src/data/v9/sample-report-copy.json` and applied directly to that PDF by `scripts/edit-sample-report.py` (requires PyMuPDF). The script preserves line positions, page geometry and graphics, and rejects pixel changes outside the edited text areas. Untouched pages must render identically.
+
+Run the script without arguments for draft PDF/preview and before/after images in `artifacts/sample-report-copy/`. After content and visual review, `python scripts/edit-sample-report.py --publish` updates the private PDF, copy overlay and provenance hashes together. The original JPEG is recovered unchanged from the handoff HTML. The static faded preview displays that JPEG with a small inline vector overlay for the edited words; regenerating the whole preview from the PDF is deliberately avoided because that changes raster text rendering. There is no enlargement link or reader popup. The email request form provides the complete report. The hashes in `src/data/v9/sample-report-assets.json` are checked by asset tests. No complete PDF or page-two image is published. The backend uses `netlify/functions/_assets/sample-write-up.pdf` for email delivery.
 
 ## Request contract
 
@@ -14,7 +16,9 @@ The client `src/assets/scripts/v9/sample.ts` prepares on focus or valid submissi
 
 Only an HTTP success with JSON `success: true` reveals the success state. Network/JSON failures and retryable provider failures retain exactly the same FormData and token, with visible fields read-only for an explicit retry. Validation 400 permits correction; expired/conflict or explicit nonretryable responses stop further submission. Conflict and expiry warn that the original may have completed. The native alternate is hidden once a delivery attempt exists, including ambiguous retries; a terminal state never encourages a fresh request. The backend owns provider confirmation and durable idempotency; no live send was performed during implementation.
 
-The SSR submit button is disabled until JavaScript attaches. A permanently visible native email-request-form link provides the no-JavaScript path. This is an intentional addition to the handoff, as are inline accessible validation, status/error regions, focus styles, and truthful error/retry states. Reduced-motion overrides remove motion. Form privacy copy still requires product approval alongside backend retention policy.
+The SSR submit button is disabled until JavaScript attaches. A native email-request-form link provides the no-JavaScript path. This is an intentional addition to the handoff, as are inline accessible validation, status/error regions, focus styles, and truthful error/retry states. Reduced-motion overrides remove motion.
+
+The request panel uses the updated `sample_data/Tribera website forms.html` design and wording through shared `v9/forms.css` primitives. Name and company share a desktop row, email occupies the full width, and all fields stack on phones. The confirmed state appears only after successful delivery. The email helper is retained to match the supplied design screenshot. The faded report preview and its asset pipeline are unchanged by the form redesign.
 
 ## Stable inspection points
 

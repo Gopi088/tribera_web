@@ -2743,3 +2743,10 @@
   letter-spacing: 0.12em;
   color: #fff;
 }
+
+/* Widen comparisons and grids while preserving the profile form's measure. */
+@media (min-width: 1600px) {
+  .v9-candidates > section:not(#apply) > .wrap {
+    max-width: 1440px;
+  }
+}

@@ -18,7 +18,7 @@ For the purposes of these Terms and Conditions:
 
 - **Affiliate** means any entity that controls, is controlled by, or is under common control with a party.
 - **Country** refers to: India.
-- **Company** (referred to as "tribera", "We", "Us" or "Our") refers to Eragina Digital Solutions Private Limited.
+- **Company** (referred to as "tribera™", "We", "Us" or "Our") refers to Eragina Digital Solutions Private Limited.
 - **Device** means any device that can access the Service such as a computer, smartphone or tablet.
 - **Service** refers to the website and platform offered by tribera.ai.
 - **Terms and Conditions** (or "Terms") mean this agreement that governs your use of our Service.

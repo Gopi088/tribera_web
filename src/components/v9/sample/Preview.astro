@@ -1,5 +1,14 @@
 ---
 import RequestForm from './RequestForm.astro';
+import reportAssets from '../../../data/v9/sample-report-assets.json';
+import copyOverlay from '../../../data/v9/sample-report-overlay.svg?raw';
+const previewUrl = `/images/v9/sample/write-up-page-one.jpg?v=${reportAssets.originalPreviewSha256.slice(0, 12)}`;
+const reportOverlay = (prefix: string) =>
+  copyOverlay
+    .replace('<svg ', '<svg class="sw-copy-overlay" aria-hidden="true" focusable="false" ')
+    .replace(/\bid="([^"]+)"/g, `id="${prefix}$1"`)
+    .replace(/\bhref="#([^"]+)"/g, `href="#${prefix}$1"`)
+    .replace(/url\(#([^)]+)\)/g, `url(#${prefix}$1)`);
 ---
 
 <section class="g-paper" id="sample">
@@ -7,23 +16,18 @@ import RequestForm from './RequestForm.astro';
     <figure class="sw-doc" data-v9-reveal>
       <div class="sw-page">
         <img
-          src="/images/v9/sample/write-up-page-one.jpg"
-          alt="Page one of a sample Tribera candidate write-up: a SELECT verdict, a score of 40 out of 50 against a bar of 34, and six skills with evidence"
+          src={previewUrl}
+          alt="Page one of a sample Tribera candidate report: a SELECT verdict, a score of 40 out of 50 against a bar of 34, and six skills with evidence"
           width="1270"
           height="1797"
         />
+        <Fragment set:html={reportOverlay('preview-')} />
       </div>
-      <figcaption>Page 1 of 2. The candidate, client and figures are invented to show the format.</figcaption>
+      <figcaption class="sw-preview-footer">
+        <span>Sample · Page 1 of 2</span>
+      </figcaption>
     </figure>
-    <div class="sw-side">
-      <p class="ql">What’s in it</p>
-      <ul class="sw-list">
-        <li>The verdict and the score against your bar</li><li>
-          Every skill, with the evidence and the moment in the recording
-        </li><li>Three answers in the candidate’s own words</li><li>The open questions for your final round</li><li>
-          Notice, CTC and what we couldn’t test
-        </li>
-      </ul>
+    <div class="sw-side tf tf-card">
       <RequestForm />
     </div>
   </div>

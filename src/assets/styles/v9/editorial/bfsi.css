@@ -1649,3 +1649,10 @@
     flex-basis: 100%;
   }
 }
+
+/* Sector comparisons, role grids and questions share the wide marketing width. */
+@media (min-width: 1600px) {
+  .v9-editorial-bfsi > section:not(.start):not(.fn-sec) > .wrap {
+    max-width: 1440px;
+  }
+}

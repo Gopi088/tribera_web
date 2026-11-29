@@ -17,6 +17,16 @@ const CONTACT_INTERESTS = new Set(['Hiring Talent', 'Getting Hired', 'Partnershi
 const withBreaks = (value) => escapeHtml(value).replace(/\n/g, '<br />');
 
 const configs = {
+  question: {
+    recipient: process.env.CONTACT_TO || 'hello@tribera.ai',
+    subject: (fields) => `Website question: ${sanitizeSubjectPart(fields.name)}`,
+    failureMessage: 'Your question could not be sent. Please try again or email hello@tribera.ai.',
+    validate: (fields) => fields.name && fields.email && fields.message,
+    build: (fields) => ({
+      text: ['Website question', '', `Name: ${fields.name}`, `Email: ${fields.email}`, '', fields.message].join('\n'),
+      html: `<h2>Website question</h2><p><strong>Name:</strong> ${escapeHtml(fields.name)}</p><p><strong>Email:</strong> ${escapeHtml(fields.email)}</p><p>${withBreaks(fields.message)}</p>`,
+    }),
+  },
   contact: {
     recipient: process.env.CONTACT_TO || 'hello@tribera.ai',
     subject: (fields) =>
@@ -84,7 +94,8 @@ const configs = {
     recipient: process.env.SALES_TO || 'sales@tribera.ai',
     subject: (fields) => `Sales inquiry: ${sanitizeSubjectPart(fields.name)}`,
     failureMessage: 'Something went wrong while submitting your request. Please try again or email sales@tribera.ai.',
-    validate: (fields) => fields.name && fields.email,
+    validate: (fields) =>
+      fields.name && fields.email && (fields.form_intent !== 'start-role' || (fields.role && fields.company)),
     build: (fields) => ({
       text: [
         'New contact sales submission',
@@ -93,6 +104,7 @@ const configs = {
         `Email: ${fields.email}`,
         `Phone: ${fields.phone || 'Not provided'}`,
         `Company: ${fields.company || 'Not provided'}`,
+        ...(fields.role ? [`Role: ${fields.role}`] : []),
         '',
         'Message:',
         fields.message || 'Not provided',
@@ -104,6 +116,7 @@ const configs = {
           <p><strong>Email:</strong> ${escapeHtml(fields.email)}</p>
           <p><strong>Phone:</strong> ${escapeHtml(fields.phone || 'Not provided')}</p>
           <p><strong>Company:</strong> ${escapeHtml(fields.company || 'Not provided')}</p>
+          ${fields.role ? `<p><strong>Role:</strong> ${escapeHtml(fields.role)}</p>` : ''}
           <p><strong>Message:</strong></p>
           <p>${withBreaks(fields.message || 'Not provided')}</p>
         </div>
@@ -165,11 +178,21 @@ export const handler = async (event) => {
       { name: 'email', label: 'Email', maxLength: 254 },
       { name: 'phone', label: 'Phone', maxLength: 32 },
       { name: 'company', label: 'Company', maxLength: 120 },
+      { name: 'role', label: 'Role', maxLength: 200 },
+      { name: 'form_intent', label: 'Form intent', maxLength: 32 },
       { name: 'interest', label: 'Inquiry type', maxLength: 64 },
       { name: 'message', label: 'Message', maxLength: 4000 },
     ]);
     if (!fieldLengthValidation.ok) {
       return badRequest(fieldLengthValidation.message);
+    }
+
+    // Optional for existing main-branch forms; used by the new dialogs for safe provider retries.
+    if (
+      fields.submission_id &&
+      !/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(fields.submission_id)
+    ) {
+      return badRequest('Invalid submission identifier.');
     }
 
     if (!isValidEmail(fields.email)) {
@@ -188,11 +211,21 @@ export const handler = async (event) => {
       subject: config.subject(fields),
       text,
       html,
+      idempotencyKey: fields.submission_id ? `site-inquiry/${formType}/${fields.submission_id}` : undefined,
     });
 
     return json(200, { success: true });
-  } catch {
+  } catch (error) {
     logFunctionError(event, 'site-inquiry', 'site_inquiry_failed');
+
+    if (error?.statusCode === 409) {
+      return json(409, {
+        success: false,
+        code: 'conflict',
+        retryable: false,
+        message: 'This request could not be retried. Please email the team before submitting again.',
+      });
+    }
 
     return json(500, {
       success: false,

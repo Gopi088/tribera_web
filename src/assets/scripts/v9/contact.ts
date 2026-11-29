@@ -1,3 +1,4 @@
+import { validateFields } from '../../../scripts/v9/form-validation';
 import { initializeFieldMotion } from '../../../scripts/v9/field-motion.js';
 import { sectors, services, readerNotes } from '../../../components/v9/contact/context';
 
@@ -65,6 +66,11 @@ if (root && form) {
       active.querySelector<HTMLInputElement>('input[name="name"]')!.value.trim() || '—';
   };
   const choose = (next: Side) => {
+    form.querySelector<HTMLElement>('[data-contact-summary]')!.hidden = true;
+    form.querySelectorAll<HTMLElement>('.tf-error').forEach((error) => {
+      error.hidden = true;
+    });
+    form.querySelectorAll('[aria-invalid]').forEach((input) => input.removeAttribute('aria-invalid'));
     side = next;
     form.dataset.side = side;
     modes.forEach((mode) => {
@@ -149,16 +155,31 @@ if (root && form) {
   });
   choose(query.get('side') === 'looking' ? 'looking' : 'hiring');
   submit.disabled = false;
+  native.closest<HTMLElement>('.contact-native')!.hidden = true;
+  const summary = form.querySelector<HTMLElement>('[data-contact-summary]')!;
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (busy || stopped) return;
-    if (!pendingPayload && ((side === 'looking' && !validateFile()) || !form.reportValidity())) return;
+    if (!pendingPayload) {
+      if (side === 'looking') validateFile();
+      const active = sections.find((section) => section.dataset.for === side)!;
+      if (
+        !validateFields(
+          form,
+          [...active.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input,textarea')],
+          summary
+        )
+      )
+        return;
+    }
     const controls = [
       ...form.querySelectorAll<HTMLInputElement | HTMLButtonElement | HTMLTextAreaElement>('input,button,textarea'),
     ];
     busy = true;
     form.setAttribute('aria-busy', 'true');
     submit.disabled = true;
+    submit.textContent = 'Sending…';
+    status.classList.remove('tf-alert');
     status.textContent = pendingPayload ? 'Checking the same message again…' : 'Preparing your message…';
     let mayRetry = true;
     try {
@@ -198,8 +219,9 @@ if (root && form) {
       validateFile();
       token.value = '';
       loaded.value = '';
-      status.textContent = 'Your message has been received. A named person will reply inside a day.';
+      status.textContent = 'Message received. We’ll reply within 4 hours.';
     } catch (error) {
+      status.classList.add('tf-alert');
       const explanation =
         error instanceof Error && error.name !== 'TypeError'
           ? error.message
@@ -222,7 +244,7 @@ if (root && form) {
           control.disabled = false;
         });
         choose(side);
-        submit.textContent = 'Send it';
+        submit.textContent = 'Send message';
       }
       status.focus({ preventScroll: true });
     }
