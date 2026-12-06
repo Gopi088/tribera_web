@@ -2,21 +2,30 @@
 interface Props {
   dark?: boolean;
   id?: string;
+  showHeader?: boolean;
+  labelledBy?: string;
 }
-const { dark = false, id = 'note' } = Astro.props;
+const { dark = false, id = 'note', showHeader = true, labelledBy } = Astro.props;
 ---
 
 <div class:list={['tf', 'tf-card', 'tf-notification', { 'tf-dark': dark }]}>
-  <div class="tf-head">
-    <div>
-      <p class="tf-eyebrow">Newsletter</p><h2 class="tf-title">The quarterly note</h2><p class="tf-intro">
-        In preparation. We’ll email you when it’s ready.
-      </p>
-    </div>
-  </div>
+  {
+    showHeader && (
+      <div class="tf-head">
+        <div>
+          <>
+            <p class="tf-eyebrow">Newsletter</p>
+            <h2 class="tf-title">The quarterly note</h2>
+            <p class="tf-intro">Leave your work email to receive the note.</p>
+          </>
+        </div>
+      </div>
+    )
+  }
   <form
     class="tf-stack"
     data-newsletter-form
+    aria-labelledby={labelledBy}
     action="/.netlify/functions/site-inquiry"
     method="post"
     enctype="multipart/form-data"
@@ -41,7 +50,7 @@ const { dark = false, id = 'note' } = Astro.props;
           required
           aria-describedby={`${id}-email-error`}
         /><span class="tf-error" id={`${id}-email-error`} hidden></span></label
-      ><button class="tf-button" type="submit" disabled>Notify me</button>
+      ><button class="tf-button" type="submit" disabled>Send me the note</button>
     </div>
   </form>
   <p class="tf-help" data-newsletter-status role="status" aria-live="polite" tabindex="-1"></p>

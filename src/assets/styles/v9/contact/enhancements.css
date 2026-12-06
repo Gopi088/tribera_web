@@ -79,3 +79,140 @@
   width: 100%;
   min-width: 0;
 }
+
+.v9-contact h2 {
+  font-weight: 400;
+  text-wrap: balance;
+}
+.v9-contact .faq-aside h2 {
+  max-width: 22ch;
+}
+
+/* One opening section: introduction and supporting details beside the working form. */
+.v9-contact .contact-opening {
+  padding-block: clamp(56px, 5vw, 80px);
+}
+.v9-contact .contact-opening > .wrap {
+  max-width: var(--site-hero-wrap);
+}
+.v9-contact .contact-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(0, 640px);
+  grid-template-areas: 'intro form' 'support form';
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: 24px clamp(40px, 5vw, 96px);
+}
+.v9-contact .contact-intro {
+  grid-area: intro;
+  max-width: 560px;
+}
+.v9-contact .contact-intro .eyebrow {
+  margin-bottom: 24px;
+}
+.v9-contact .contact-intro h1 {
+  font: 400 clamp(2.3rem, 4.2vw, 3.4rem)/1.04 var(--display);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.v9-contact .contact-intro .lead {
+  max-width: 44ch;
+  margin-top: 20px;
+  text-wrap: pretty;
+}
+.v9-contact .contact-form-slot {
+  grid-area: form;
+  min-width: 0;
+  scroll-margin-top: 96px;
+}
+.v9-contact .contact-form-slot .ct-form {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+.v9-contact .contact-support {
+  grid-area: support;
+  max-width: 560px;
+  min-width: 0;
+}
+.v9-contact .contact-support .ql {
+  font: 400 12px/1.5 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.v9-contact .contact-people .ct-p {
+  padding-block: 10px;
+}
+.v9-contact .contact-people .ct-p b {
+  font-size: 18px;
+}
+.v9-contact .contact-email {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink-2);
+  font-size: 14px;
+  text-underline-offset: 3px;
+}
+.v9-contact .contact-next {
+  margin-top: 16px;
+}
+.v9-contact .contact-next .ct-tl li {
+  padding-bottom: 16px;
+}
+.v9-contact .contact-next .ct-side-ft {
+  border: 0;
+  padding-top: 0;
+}
+.v9-contact .contact-field {
+  width: 100px;
+  height: 65px;
+  flex: 0 0 100px;
+}
+.v9-contact .contact-field svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@media (max-width: 1100px) {
+  .v9-contact .contact-opening > .wrap {
+    max-width: calc(640px + var(--pad) * 2);
+  }
+  .v9-contact .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'intro' 'form' 'support';
+    grid-template-rows: auto;
+    gap: 32px;
+  }
+  .v9-contact .contact-intro {
+    max-width: 100%;
+  }
+  .v9-contact .contact-intro .lead {
+    max-width: 48ch;
+  }
+}
+@media (max-width: 640px) {
+  .v9-contact .contact-opening {
+    padding-block: 40px 56px;
+  }
+  .v9-contact .contact-intro .eyebrow {
+    margin-bottom: 18px;
+  }
+  .v9-contact .contact-intro .lead {
+    margin-top: 16px;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  .v9-contact .contact-layout {
+    gap: 28px;
+  }
+}
+
+.v9-contact .contact-direct {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 12px;
+}

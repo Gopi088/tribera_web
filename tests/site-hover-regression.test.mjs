@@ -23,8 +23,20 @@ try {
   await symptom.hover();
   assert.equal(await color(symptom), 'rgb(255, 255, 255)', 'Dark recommendation panel retains white text');
   await page.goto(base + '/blog', { waitUntil: 'networkidle' });
-  await page.locator('.feat').hover();
-  assert.equal(await color(page.locator('.feat__sub')), 'rgb(192, 192, 187)');
+  const articleRow = page.locator('.post').first();
+  await articleRow.hover();
+  assert.equal(
+    await articleRow.evaluate((row) => getComputedStyle(row).backgroundColor),
+    'rgb(251, 250, 247)',
+    'Blog archive uses a muted warm hover'
+  );
+  await page.mouse.move(0, 0);
+  await articleRow.focus();
+  assert.equal(
+    await articleRow.evaluate((row) => getComputedStyle(row).outlineStyle),
+    'solid',
+    'Blog archive keeps a visible keyboard focus'
+  );
   console.log('Services cards, keyboard focus, red CTA and dark panels passed');
   for (const [route, selector, expected] of [
     ['/', '.v58-hero-c__copy .v58-link', 'rgb(87, 86, 91)'],

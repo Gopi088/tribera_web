@@ -1,46 +1,47 @@
 ---
 title: 'Security'
+description: 'How to report a suspected security issue to Tribera, what to include and the boundaries for responsible reporting.'
 layout: '~/layouts/MarkdownLayout.astro'
-pageUpdated: '2026-10-21'
-policyUpdated: 'May 27, 2026'
+policyUpdated: '2026-12-06'
 robots:
   index: false
   follow: true
 ---
 
-We take security reports seriously and appreciate responsible disclosure.
+Report suspected security issues affecting Tribera™ at [security@tribera.ai](mailto:security@tribera.ai?subject=Security%20report).
 
-## Reporting a Security Issue
+For access, correction or deletion of your own information, contact [privacy@tribera.ai](mailto:privacy@tribera.ai). Client questions about data handling and safeguards can be raised through our [data-processing request page](/dpa).
 
-If you believe you have found a security issue on tribera.ai, email us at [security@tribera.ai](mailto:security@tribera.ai?subject=Security%20report).
+## What to include
 
-Please include:
+Send enough information for us to understand and reproduce the issue:
 
-- A clear description of the issue
-- The affected URL, page, endpoint, or workflow
-- Reproduction steps or a proof of concept
-- The potential impact
-- Any relevant screenshots, logs, or request details
+- The affected URL, endpoint or workflow.
+- A description of the issue and its potential impact.
+- Reproduction steps or a minimal proof of concept.
+- Relevant screenshots or request details, with personal information and credentials removed.
+- A way to contact you with follow-up questions.
 
-## What to Expect
+Do not send live passwords, access tokens, CVs, interview recordings or other people’s personal information in an initial report. If evidence contains sensitive material, describe what you found and ask how to share it safely.
 
-- We review reports in good faith.
-- We may follow up if we need clarification or help reproducing the issue.
-- If we confirm an issue, we will work to address it as appropriate.
+## What happens next
 
-## Scope and Boundaries
+We review reports in good faith and may contact you to clarify details or reproduce the issue. If we confirm a vulnerability, we will assess its impact and work to address it. Investigation and remediation time depend on the issue.
 
-Please do not:
+Please give us a reasonable opportunity to investigate and address a vulnerability before disclosing it publicly.
 
-- Access, modify, or retain data that does not belong to you
-- Attempt social engineering, phishing, physical attacks, or credential stuffing
-- Degrade service availability through destructive testing or denial-of-service activity
-- Publicly disclose a vulnerability before we have had a reasonable opportunity to investigate and address it
+## Testing boundaries
 
-## Bug Bounty
+Use only accounts and data you own or have explicit permission to test. Stop if you encounter another person’s information and report the issue without accessing further records or retaining copies.
 
-We do not currently run a public bug bounty program. If you send us a report, please do so with the understanding that there is no promise of payment or reward.
+Do not attempt social engineering, phishing, credential stuffing, physical attacks, destructive testing or denial-of-service activity. Third-party systems are outside the scope of this reporting channel unless their owner separately authorises testing.
 
-## Legal
+This page provides a reporting route. It does not grant permission to test beyond what is allowed by law or our [Terms](/terms).
 
-This page is meant to provide a clear path for good-faith security reporting. It does not grant permission to test beyond what is allowed by law or our Terms.
+## Rewards
+
+We do not currently operate a public bug bounty programme. Submitting a report does not create a promise of payment or reward.
+
+## Related information
+
+Our [Privacy Policy](/privacy) explains how personal information is handled. Organisations considering an engagement can [request data-processing terms](/dpa).

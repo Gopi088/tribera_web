@@ -7,7 +7,7 @@ export const formIntentConfigs = {
     formType: 'sales',
     successTitle: 'Role enquiry submitted',
     successBody: 'Our team will contact you to discuss the role and agree the next steps.',
-    responseNote: 'We typically respond within 24 hours.',
+    responseNote: 'We reply within 4 hours.',
   },
   demo: {
     audienceLabel: 'For hiring teams',
@@ -17,7 +17,7 @@ export const formIntentConfigs = {
     formType: 'demo',
     successTitle: 'Demo request submitted',
     successBody: 'Thanks for reaching out. Our team will contact you shortly.',
-    responseNote: 'We typically respond within 24 hours.',
+    responseNote: 'We reply within 4 hours.',
   },
   sales: {
     audienceLabel: 'For hiring teams',
@@ -27,7 +27,7 @@ export const formIntentConfigs = {
     formType: 'sales',
     successTitle: 'Request submitted',
     successBody: 'Thanks for reaching out. Our team will contact you shortly.',
-    responseNote: 'Response within 24 hours for qualified hiring requests.',
+    responseNote: 'We reply within 4 hours.',
   },
   candidate: {
     audienceLabel: 'For candidates',

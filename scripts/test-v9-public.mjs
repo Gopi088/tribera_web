@@ -28,13 +28,23 @@ try {
   const suites = [
     'tests/v9-public-routes.test.mjs',
     'tests/v9-content-pages.test.mjs',
+    'tests/blog-listing.test.mjs',
+    'tests/careers-pages.test.mjs',
+    'tests/careers-role-picker.test.mjs',
+    'tests/contact-page.test.mjs',
+    'tests/candidates-presentation.test.mjs',
+    'tests/policy-pages.test.mjs',
     'tests/shared-chrome.test.mjs',
     'tests/v9-release-regressions.test.mjs',
     'tests/v9-content-journeys.test.mjs',
     'tests/v9-sharing.test.mjs',
   ];
   if (!process.env.BROWSER || process.env.BROWSER === 'chromium') {
-    suites.push('tests/client-publication.test.mjs', 'tests/newsletter-journey.test.mjs');
+    suites.push(
+      'tests/client-publication.test.mjs',
+      'tests/newsletter-response.test.mjs',
+      'tests/newsletter-journey.test.mjs'
+    );
   }
   for (const suite of suites) {
     const child = spawn(process.execPath, [suite], { stdio: 'inherit', env: { ...process.env, TEST_BASE_URL: base } });

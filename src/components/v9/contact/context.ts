@@ -28,24 +28,31 @@ export const services: Record<string, string> = {
 };
 export const timeline = {
   hiring: [
-    ['Same day', 'A person reads it', 'Abhishek, usually within a few hours.'],
-    ['Within a day', 'A real reply', 'A time to talk, or a straight no with a reason.'],
-    ['30 minutes', 'The intake call', 'The role, the manager, and the bar.'],
-    ['About 36 hours', 'Three scored names', 'Scored against the bar we set with you, with the reasons.'],
+    ['30 minutes', 'The brief call', 'We agree the role and assessment criteria with your hiring manager.'],
+    [
+      '36 hours after the brief is agreed',
+      'Three interviewed candidates',
+      'For recruitment searches: three who clear your bar, with written reasons.',
+    ],
   ],
   looking: [
-    ['Within a day', 'Someone reads it', 'Akshata, or a senior expert in your area.'],
-    ['Straight away', 'Anonymous', 'Nothing is visible to any company until you release it.'],
-    ['Within a week', '30 to 45 minutes', 'With someone who has done your job. You keep the score.'],
-    ['Or, on day one', 'A straight no', 'If we don’t cover your area, we say so.'],
+    [
+      'If there’s a suitable role',
+      'A 30 to 45 minute interview',
+      'A role-specific question set, scored against agreed criteria, with feedback you can use.',
+    ],
+    [
+      'Before we share your profile',
+      'Your approval first',
+      'We share your profile with a company only after you say yes.',
+    ],
   ],
 };
 export const footerNotes = {
   hiring: 'Companies pay us. Candidates never do.',
-  looking: 'It’s free for you, always. Companies pay us, candidates never do.',
+  looking: 'It’s free for candidates.',
 };
 export const readerNotes = {
-  hiring:
-    'Abhishek reads this one. Expect a reply inside a day. If we’re not right for it, he’ll say so and point you somewhere better.',
-  looking: 'Akshata reads this one. Expect a reply inside a day, and nothing goes to any company without your say.',
+  hiring: 'We’ll reply within four hours to discuss your enquiry and agree the next step.',
+  looking: 'We’ll reply within four hours. We share your profile with a company only after you say yes.',
 };

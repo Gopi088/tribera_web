@@ -24,7 +24,7 @@ const home = [
   'Publicis Resources',
   'Heineken',
   'Ascendion',
-  'Evident Microscopy',
+  'Evident Scientific',
   'CMART',
   'Antz',
 ];

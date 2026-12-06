@@ -105,8 +105,8 @@
       ],
       "faq": [
         {
-          "q": "Do your experts actually have BFSI backgrounds?",
-          "a": "Yes. Every interview is run by someone who has worked in the space: people who have managed credit portfolios, built payment infrastructure or led a risk function."
+          "q": "How are the interviews tailored to BFSI roles?",
+          "a": "The question set is built from your brief for that BFSI role: the regulatory and risk requirements, the skills needed and your hiring manager’s expectations. The interviewer and our model score each answer against your agreed bar."
         },
         {
           "q": "Can you cover both business and technology roles?",
@@ -128,19 +128,20 @@
       "h1": "Where the wrong hire costs more than a quarter.",
       "h1_underline": "more than a quarter.",
       "market": {
-        "figure": "3 lakh",
-        "text": "people work in India’s 170-plus BFSI capability centres, about one in five of everyone employed in GCCs.",
-        "source": "KPMG in India and Nasscom, BFSI GCCs: The Road Ahead",
-        "url": "https://nasscom.in/knowledge-center/publications/bfsi-gccs-road-ahead"
+        "figure": "2.9–3 lakh",
+        "text": "people worked in India’s 170–175 BFSI capability centres in FY2021, about one in five GCC employees.",
+        "source": "KPMG in India and Nasscom, BFSI GCCs: The Road Ahead (January 2022)",
+        "url": "https://assets.kpmg.com/content/dam/kpmgsites/in/pdf/2022/01/bfsi-gccs-the-road-ahead-a-nasscom-kpmg-in-itiative.pdf",
+        "label": "FY2021 workforce"
       },
       "copy": {
         "barTitle": "The bar in banking",
         "opening": "of the score is controls and risk in banking.",
         "compareLead": "A generic interview weights every sector the same. Pick another sector and watch how far banking leans.",
         "missesHeading": "Four things a CV can’t tell you.",
-        "rolesLead": "If none of the three fit, we search again at no extra cost. That holds for a payments engineer and for a CFO. Each interview is run by someone who has held the job, on ground they’ve worked.",
+        "rolesLead": "If none of the three fit, we search again at no extra cost. That holds for a payments engineer and for a CFO. Each interview follows a question set built for the role, and every answer is scored twice.",
         "benchHeading": "On our banking bench",
-        "closingLead": "A 45-minute intake call sets the bar with you, including how hard controls and risk should lean for this seat. Then three people you’d take any of.",
+        "closingLead": "A 30-minute intake call sets the bar with you, including how hard controls and risk should lean for this seat. Then three people you’d take any of.",
         "comparisonSlug": "product-saas"
       }
     },
@@ -242,19 +243,20 @@
       "h1": "We hire on what shipped.",
       "h1_underline": "what shipped.",
       "market": {
-        "figure": "59.5 lakh",
-        "text": "people in India’s tech industry after a net 1.35 lakh hires in FY26, on $315 billion of revenue.",
-        "source": "Nasscom Strategic Review, February 2026",
-        "url": "https://www.etvbharat.com/en/business/india-fy26-tech-revenues-hit-usd-315-billion-enn26022404879"
+        "figure": "1.35 lakh",
+        "text": "net new jobs projected for India’s technology industry in FY26, in Nasscom’s February 2026 review.",
+        "source": "Nasscom Deeptech, Strategic Review 2026",
+        "url": "https://www.linkedin.com/posts/nasscomdeeptech_newsreportalert-ntlf26-strategicreview2026-activity-7432755485570928640-8glg",
+        "label": "FY26 estimate"
       },
       "copy": {
         "barTitle": "The bar in enterprise technology",
         "opening": "of the score is core depth in enterprise technology.",
         "compareLead": "A generic interview weights every sector the same. Pick another sector and watch how far enterprise technology leans.",
         "missesHeading": "Three things a CV can’t tell you.",
-        "rolesLead": "If none of the three fit, we search again at no extra cost. That holds for a payments engineer and for a CFO. Each interview is run by someone who has held the job, on ground they’ve worked.",
+        "rolesLead": "If none of the three fit, we search again at no extra cost. That holds for a payments engineer and for a CFO. Each interview follows a question set built for the role, and every answer is scored twice.",
         "benchHeading": "On our enterprise technology bench",
-        "closingLead": "A 45-minute intake call sets the bar with you, including how hard core depth should lean for this seat. Then three people you’d take any of.",
+        "closingLead": "A 30-minute intake call sets the bar with you, including how hard core depth should lean for this seat. Then three people you’d take any of.",
         "comparisonSlug": "pharmaceutical"
       }
     },
@@ -356,19 +358,20 @@
       "h1": "We hire product thinkers.",
       "h1_underline": "product thinkers.",
       "market": {
-        "figure": "$23 bn",
-        "text": "estimated revenue from Indian software products in FY26, up from $21 billion a year earlier.",
-        "source": "Nasscom Strategic Review, February 2026",
-        "url": "https://www.etvbharat.com/en/business/india-fy26-tech-revenues-hit-usd-315-billion-enn26022404879"
+        "figure": "US$23 billion",
+        "text": "estimated revenue from Indian software products in FY26, in Nasscom’s February 2026 review.",
+        "source": "Nasscom Annual Strategic Review 2026, press release, 24 February 2026",
+        "url": "https://d3r3sr3o54kk15.cloudfront.net/s3fs-public/media_pdf/India%E2%80%99s%20tech%20industry%20continues%20to%20redefine%20AI-led%20transformation,%20efficiency%20and%20skilling--%20Nasscom%20Annual%20Strategic%20Review%202026.pdf",
+        "label": "FY26 estimate"
       },
       "copy": {
         "barTitle": "The bar in product and SaaS",
         "opening": "of the score is stakeholder handling in product and SaaS.",
         "compareLead": "A generic interview weights every sector the same. Pick another sector and watch how far product and SaaS leans.",
         "missesHeading": "Three things a CV can’t tell you.",
-        "rolesLead": "If none of the three fit, we search again at no extra cost. That holds for a payments engineer and for a CFO. Each interview is run by someone who has held the job, on ground they’ve worked.",
+        "rolesLead": "If none of the three fit, we search again at no extra cost. That holds for a payments engineer and for a CFO. Each interview follows a question set built for the role, and every answer is scored twice.",
         "benchHeading": "On our product and SaaS bench",
-        "closingLead": "A 45-minute intake call sets the bar with you, including how hard stakeholder handling should lean for this seat. Then three people you’d take any of.",
+        "closingLead": "A 30-minute intake call sets the bar with you, including how hard stakeholder handling should lean for this seat. Then three people you’d take any of.",
         "comparisonSlug": "cybersecurity"
       }
     },
@@ -470,19 +473,20 @@
       "h1": "We hire on whether they measured it after it shipped.",
       "h1_underline": "after it shipped.",
       "market": {
-        "figure": "2.3 million",
-        "text": "AI job openings expected in India by 2027, against a talent pool of about 1.2 million.",
-        "source": "Bain & Company, March 2025",
-        "url": "https://www.angelone.in/news/indias-ai-sector-poised-to-surpass-23-million-job-openings-by-2027-report"
+        "label": "Forecast published March 2025",
+        "figure": "23 lakh",
+        "text": "AI job openings India could surpass by 2027, against a projected talent pool of about 12 lakh.",
+        "source": "Bain & Company, 4 March 2025 forecast",
+        "url": "https://www.bain.com/about/media-center/press-releases/20252/widening-talent-gap-threatens-executives-ai-ambitions--bain--company/"
       },
       "copy": {
         "barTitle": "The bar in AI and data",
         "opening": "of the score is core depth in AI and data.",
         "compareLead": "A generic interview weights every sector the same. Pick another sector and watch how far AI and data leans.",
         "missesHeading": "Three things a CV can’t tell you.",
-        "rolesLead": "If none of the three fit, we search again at no extra cost. That holds for a payments engineer and for a CFO. Each interview is run by someone who has held the job, on ground they’ve worked.",
+        "rolesLead": "If none of the three fit, we search again at no extra cost. That holds for a payments engineer and for a CFO. Each interview follows a question set built for the role, and every answer is scored twice.",
         "benchHeading": "On our AI and data bench",
-        "closingLead": "A 45-minute intake call sets the bar with you, including how hard core depth should lean for this seat. Then three people you’d take any of.",
+        "closingLead": "A 30-minute intake call sets the bar with you, including how hard core depth should lean for this seat. Then three people you’d take any of.",
         "comparisonSlug": "pharmaceutical"
       }
     },
@@ -584,19 +588,20 @@
       "h1": "We hire on the incident they owned.",
       "h1_underline": "incident they owned.",
       "market": {
-        "figure": "10.7 lakh",
-        "text": "people short in India’s cybersecurity workforce in 2024, a gap that grew 35.9% in a year.",
-        "source": "ISC2 Cybersecurity Workforce Study 2024",
-        "url": "https://www.isc2.org/Insights/2024/09/Employers-Must-Act-Cybersecurity-Workforce-Growth-Stalls-as-Skills-Gaps-Widen"
+        "figure": "74%",
+        "text": "of cybersecurity respondents in India reported critical or significant skills needs in their organisation in ISC2’s 2025 study.",
+        "source": "ISC2, India analysis of the 2025 workforce study, 24 September 2026",
+        "url": "https://www.isc2.org/insights/2026/09/research-india-cybersecurity-workforce-reaches-a-turning-point-skills-ai",
+        "label": "2025 survey"
       },
       "copy": {
         "barTitle": "The bar in cybersecurity",
         "opening": "of the score is controls and risk in cybersecurity.",
         "compareLead": "A generic interview weights every sector the same. Pick another sector and watch how far cybersecurity leans.",
         "missesHeading": "Three things a CV can’t tell you.",
-        "rolesLead": "If none of the three fit, we search again at no extra cost. That holds for a payments engineer and for a CFO. Each interview is run by someone who has held the job, on ground they’ve worked.",
+        "rolesLead": "If none of the three fit, we search again at no extra cost. That holds for a payments engineer and for a CFO. Each interview follows a question set built for the role, and every answer is scored twice.",
         "benchHeading": "On our cybersecurity bench",
-        "closingLead": "A 45-minute intake call sets the bar with you, including how hard controls and risk should lean for this seat. Then three people you’d take any of.",
+        "closingLead": "A 30-minute intake call sets the bar with you, including how hard controls and risk should lean for this seat. Then three people you’d take any of.",
         "comparisonSlug": "product-saas"
       }
     },
@@ -698,8 +703,8 @@
       "h1": "We hire on judgment when the guidance runs out.",
       "h1_underline": "guidance runs out.",
       "market": {
-        "figure": "3 million",
-        "text": "hospital beds India needs to add by 2047, with targets of 5 million doctors and 12.5 to 15 million nurses.",
+        "figure": "30 lakh",
+        "text": "hospital beds India needs to add by 2047, with targets of 50 lakh doctors and 1.25 to 1.5 crore nurses.",
         "source": "FICCI–EY, Decoding India’s Healthcare Landscape, 2024",
         "url": "https://www.ey.com/en_in/industries/health/decoding-india-s-healthcare-landscape-progress-and-vision-2047"
       },
@@ -708,9 +713,9 @@
         "opening": "of the score is controls and risk in healthcare.",
         "compareLead": "A generic interview weights every sector the same. Pick another sector and watch how far healthcare leans.",
         "missesHeading": "Three things a CV can’t tell you.",
-        "rolesLead": "If none of the three fit, we search again at no extra cost. That holds for a payments engineer and for a CFO. Each interview is run by someone who has held the job, on ground they’ve worked.",
+        "rolesLead": "If none of the three fit, we search again at no extra cost. That holds for a payments engineer and for a CFO. Each interview follows a question set built for the role, and every answer is scored twice.",
         "benchHeading": "On our healthcare bench",
-        "closingLead": "A 45-minute intake call sets the bar with you, including how hard controls and risk should lean for this seat. Then three people you’d take any of.",
+        "closingLead": "A 30-minute intake call sets the bar with you, including how hard controls and risk should lean for this seat. Then three people you’d take any of.",
         "comparisonSlug": "product-saas"
       }
     },
@@ -813,7 +818,7 @@
       "h1_underline": "still ambiguous.",
       "market": {
         "figure": "3rd",
-        "text": "largest pharmaceutical industry in the world by volume, with exports of $30.5 billion in 2024–25.",
+        "text": "largest pharmaceutical industry in the world by volume, with exports of US$30.5 billion in 2024–25.",
         "source": "Government factsheet, via IANS, March 2026",
         "url": "https://ianslive.in/indias-pharmaceutical-industry-3rd-largest-globally-by-volume-11th-by-value--20260321104757"
       },
@@ -822,9 +827,9 @@
         "opening": "of the score is controls and risk in pharma.",
         "compareLead": "A generic interview weights every sector the same. Pick another sector and watch how far pharma leans.",
         "missesHeading": "Three things a CV can’t tell you.",
-        "rolesLead": "If none of the three fit, we search again at no extra cost. That holds for a payments engineer and for a CFO. Each interview is run by someone who has held the job, on ground they’ve worked.",
+        "rolesLead": "If none of the three fit, we search again at no extra cost. That holds for a payments engineer and for a CFO. Each interview follows a question set built for the role, and every answer is scored twice.",
         "benchHeading": "On our pharma bench",
-        "closingLead": "A 45-minute intake call sets the bar with you, including how hard controls and risk should lean for this seat. Then three people you’d take any of.",
+        "closingLead": "A 30-minute intake call sets the bar with you, including how hard controls and risk should lean for this seat. Then three people you’d take any of.",
         "comparisonSlug": "product-saas"
       }
     },
@@ -936,9 +941,9 @@
         "opening": "of the score is core depth in manufacturing.",
         "compareLead": "A generic interview weights every sector the same. Pick another sector and watch how far manufacturing leans.",
         "missesHeading": "Three things a CV can’t tell you.",
-        "rolesLead": "If none of the three fit, we search again at no extra cost. That holds for a payments engineer and for a CFO. Each interview is run by someone who has held the job, on ground they’ve worked.",
+        "rolesLead": "If none of the three fit, we search again at no extra cost. That holds for a payments engineer and for a CFO. Each interview follows a question set built for the role, and every answer is scored twice.",
         "benchHeading": "On our manufacturing bench",
-        "closingLead": "A 45-minute intake call sets the bar with you, including how hard core depth should lean for this seat. Then three people you’d take any of.",
+        "closingLead": "A 30-minute intake call sets the bar with you, including how hard core depth should lean for this seat. Then three people you’d take any of.",
         "comparisonSlug": "pharmaceutical"
       }
     },
@@ -1050,9 +1055,9 @@
         "opening": "of the score is core depth in industrial engineering.",
         "compareLead": "A generic interview weights every sector the same. Pick another sector and watch how far industrial engineering leans.",
         "missesHeading": "Three things a CV can’t tell you.",
-        "rolesLead": "If none of the three fit, we search again at no extra cost. That holds for a payments engineer and for a CFO. Each interview is run by someone who has held the job, on ground they’ve worked.",
+        "rolesLead": "If none of the three fit, we search again at no extra cost. That holds for a payments engineer and for a CFO. Each interview follows a question set built for the role, and every answer is scored twice.",
         "benchHeading": "On our industrial engineering bench",
-        "closingLead": "A 45-minute intake call sets the bar with you, including how hard core depth should lean for this seat. Then three people you’d take any of.",
+        "closingLead": "A 30-minute intake call sets the bar with you, including how hard core depth should lean for this seat. Then three people you’d take any of.",
         "comparisonSlug": "pharmaceutical"
       }
     },
@@ -1155,18 +1160,19 @@
       "h1_underline": "owned the decision.",
       "market": {
         "figure": "2,117",
-        "text": "global capability centres in India, employing 2.36 million people on about $98.4 billion of revenue in FY26.",
-        "source": "Zinnov–Nasscom India GCC Landscape Report FY26",
-        "url": "https://www.businesstoday.in/amp/technology/news/story/the-big-boom-how-indias-gcc-story-hits-2030-target-4-years-early-530265-2026-05-07"
+        "text": "global capability centres in India, employing 23.6 lakh people on about US$98.4 billion of revenue in FY2026.",
+        "source": "Nasscom–Zinnov, GCC Value Orbit: FY2026 findings (May 2026)",
+        "url": "https://d3r3sr3o54kk15.cloudfront.net/s3fs-public/media_pdf/GCC%20Report_Press%20Release.pdf",
+        "label": "FY2026 market"
       },
       "copy": {
         "barTitle": "The bar in GCCs",
         "opening": "of the score is core depth in GCCs.",
         "compareLead": "A generic interview weights every sector the same. Pick another sector and watch how far GCCs leans.",
         "missesHeading": "Three things a CV can’t tell you.",
-        "rolesLead": "If none of the three fit, we search again at no extra cost. That holds for a payments engineer and for a CFO. Each interview is run by someone who has held the job, on ground they’ve worked.",
+        "rolesLead": "If none of the three fit, we search again at no extra cost. That holds for a payments engineer and for a CFO. Each interview follows a question set built for the role, and every answer is scored twice.",
         "benchHeading": "On our GCCs bench",
-        "closingLead": "A 45-minute intake call sets the bar with you, including how hard core depth should lean for this seat. Then three people you’d take any of.",
+        "closingLead": "A 30-minute intake call sets the bar with you, including how hard core depth should lean for this seat. Then three people you’d take any of.",
         "comparisonSlug": "pharmaceutical"
       }
     },
@@ -1268,7 +1274,7 @@
       "h1": "We hire on taste, and whether they can defend it.",
       "h1_underline": "defend it.",
       "market": {
-        "figure": "270 million",
+        "figure": "27 crore",
         "text": "Indians shopped online in 2024, and quick commerce is forecast to grow over 40% a year to 2030.",
         "source": "Bain & Company, How India Shops Online 2025",
         "url": "https://bain.com/insights/how-india-shops-online-2025"
@@ -1278,9 +1284,9 @@
         "opening": "of the score is core depth in consumer and commerce.",
         "compareLead": "A generic interview weights every sector the same. Pick another sector and watch how far consumer and commerce leans.",
         "missesHeading": "Three things a CV can’t tell you.",
-        "rolesLead": "If none of the three fit, we search again at no extra cost. That holds for a payments engineer and for a CFO. Each interview is run by someone who has held the job, on ground they’ve worked.",
+        "rolesLead": "If none of the three fit, we search again at no extra cost. That holds for a payments engineer and for a CFO. Each interview follows a question set built for the role, and every answer is scored twice.",
         "benchHeading": "On our consumer and commerce bench",
-        "closingLead": "A 45-minute intake call sets the bar with you, including how hard core depth should lean for this seat. Then three people you’d take any of.",
+        "closingLead": "A 30-minute intake call sets the bar with you, including how hard core depth should lean for this seat. Then three people you’d take any of.",
         "comparisonSlug": "pharmaceutical"
       }
     },
@@ -1382,8 +1388,8 @@
       "h1": "We hire on decision speed under a value-creation clock.",
       "h1_underline": "value-creation clock.",
       "market": {
-        "figure": "$36 bn",
-        "text": "of PE-VC investment in India in 2025, with deal volumes up about 10% and exits near $34 billion.",
+        "figure": "US$36 billion",
+        "text": "of PE-VC investment in India in 2025, with deal volumes up about 10% and exits near US$34 billion.",
         "source": "Bain & Company, India Private Equity Report 2026",
         "url": "https://www.bain.com/insights/india-private-equity-report-2026/"
       },
@@ -1392,9 +1398,9 @@
         "opening": "of the score is delivery speed in PE portfolio companies.",
         "compareLead": "A generic interview weights every sector the same. Pick another sector and watch how far PE portfolio companies leans.",
         "missesHeading": "Three things a CV can’t tell you.",
-        "rolesLead": "If none of the three fit, we search again at no extra cost. That holds for a payments engineer and for a CFO. Each interview is run by someone who has held the job, on ground they’ve worked.",
+        "rolesLead": "If none of the three fit, we search again at no extra cost. That holds for a payments engineer and for a CFO. Each interview follows a question set built for the role, and every answer is scored twice.",
         "benchHeading": "On our PE portfolio companies bench",
-        "closingLead": "A 45-minute intake call sets the bar with you, including how hard delivery speed should lean for this seat. Then three people you’d take any of.",
+        "closingLead": "A 30-minute intake call sets the bar with you, including how hard delivery speed should lean for this seat. Then three people you’d take any of.",
         "comparisonSlug": "pharmaceutical"
       }
     }

@@ -5,8 +5,9 @@ interface Props {
   posts: Post[];
   showFilters?: boolean;
   brandMentionMarked?: boolean;
+  showLatest?: boolean;
 }
-const { posts, showFilters = true, brandMentionMarked = false } = Astro.props;
+const { posts, showFilters = true, brandMentionMarked = false, showLatest = false } = Astro.props;
 const firstBrandPost = brandMentionMarked
   ? -1
   : posts.findIndex((post) => hasBrandMention(post.title) || hasBrandMention(post.excerpt));
@@ -41,15 +42,17 @@ const categories = ['All', ...new Set(posts.map((post) => post.category?.title |
       <a class="post" href={`/${post.permalink}`} data-c={post.category?.title || 'Field notes'}>
         <span class="post__meta">
           <>
-            <span class="post__d">
+            {showLatest && index === 0 && <span class="post__k">Latest</span>}
+            <time class="post__d" datetime={post.publishDate.toISOString()}>
               {post.publishDate.toLocaleDateString('en-GB', {
                 timeZone: 'UTC',
                 month: 'short',
                 day: 'numeric',
                 year: 'numeric',
               })}
-            </span>
+            </time>
             <span class="post__cat">{post.category?.title || 'Field notes'}</span>
+            <span class="post__reading">{post.readingTime} read</span>
           </>
         </span>
         <span class="post__body">
@@ -62,36 +65,11 @@ const categories = ['All', ...new Set(posts.map((post) => post.category?.title |
             </span>
           </>
         </span>
-        <span class="post__min">
-          Read article <span aria-hidden="true">&rarr;</span>
+        <span class="post__go" aria-hidden="true">
+          &rarr;
         </span>
       </a>
     ))
   }
 </div>
 <p class="posts__none" id="postsNone" role="status">Nothing in that category yet.</p>
-<style>
-  .fbar {
-    justify-content: flex-start;
-  }
-  .post {
-    grid-template-columns: 140px minmax(0, 1fr) auto;
-  }
-  .post__t {
-    font: 500 clamp(1.25rem, 2vw, 1.5rem)/1.25 var(--display);
-  }
-  .post__min {
-    font: 400 12px/1.5 var(--ui);
-  }
-  @media (max-width: 699px) {
-    .post {
-      grid-template-columns: 1fr;
-    }
-    .post__min {
-      justify-self: start;
-    }
-    .fchip {
-      min-height: 44px;
-    }
-  }
-</style>

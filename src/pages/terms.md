@@ -1,58 +1,54 @@
 ---
 title: 'Terms and Conditions'
+description: 'Terms for using the Tribera website and submitting requests, with links to privacy and client data-processing information.'
 layout: '~/layouts/MarkdownLayout.astro'
-pageUpdated: '2026-10-21'
-policyUpdated: 'July 27, 2025'
+policyUpdated: '2026-12-06'
 robots:
   index: false
   follow: true
 ---
 
-Please read these Terms and Conditions carefully before using the tribera.ai website or services.
+These terms govern your use of the Tribera™ website at [www.tribera.ai](https://www.tribera.ai). In these terms, “Service” means this website. A separate written engagement agreement governs liability and other terms for the services it covers.
 
-## Interpretation and Definitions
+Tribera is operated by Eragina Digital Solutions Private Limited.
 
-### Definitions
+By using the website, you agree to these terms. If you do not agree, please do not use it. The website and services are intended for people aged 18 or over.
 
-For the purposes of these Terms and Conditions:
+Our [Privacy Policy](/privacy) explains how we handle personal information. It is a notice about data handling, rather than consent to every use of your information.
 
-- **Affiliate** means any entity that controls, is controlled by, or is under common control with a party.
-- **Country** refers to: India.
-- **Company** (referred to as "tribera™", "We", "Us" or "Our") refers to Eragina Digital Solutions Private Limited.
-- **Device** means any device that can access the Service such as a computer, smartphone or tablet.
-- **Service** refers to the website and platform offered by tribera.ai.
-- **Terms and Conditions** (or "Terms") mean this agreement that governs your use of our Service.
-- **Third-party Service** refers to any services or content provided by external platforms that integrate with tribera.
-- **Website** refers to tribera.ai, accessible at [https://www.tribera.ai](https://www.tribera.ai)
-- **You** means the individual or entity accessing the Service.
+## Client engagements and product access
 
-## Acknowledgment
+Fees, deliverables, timelines and other commercial terms for a service are agreed separately in writing. Where a written engagement agreement covers the same subject as these website terms, that agreement takes precedence for the engagement.
 
-These Terms govern the relationship between You and tribera. By using our Website or Services, you agree to these Terms. If you do not agree, please do not use the platform.
+Access to the signed-in product may be subject to additional terms provided for that product. Sending an enquiry or downloading a sample does not by itself create a client engagement.
 
-You affirm that you are at least 18 years of age. The Service is not intended for use by minors.
+## Using the website and forms
 
-Your access is also governed by our [Privacy Policy](https://www.tribera.ai/privacy), which describes how we collect, use, and protect your data.
+Provide accurate information relevant to your request, and submit only material you have the right to share. You retain ownership of the material you submit; we handle it to respond to your request or provide the relevant service as explained in our [Privacy Policy](/privacy).
 
-## Links to Other Websites
+Do not use the site to send unlawful content, impersonate someone, distribute malware, gain unauthorised access or disrupt the service. Suspected vulnerabilities can be reported through our [security reporting channel](/security).
 
-Our Service may contain links to third-party sites or services. tribera does not control or endorse the content, terms, or policies of those sites and is not responsible for any damages arising from your use of them.
+## Website materials
 
-We encourage you to review the terms and privacy policies of every third-party site you visit.
+Website information, sample reports and interactive examples help explain our work. Examples identified as illustrative are not assessments of a real person or a guarantee of an outcome.
 
-## Termination
+A score or report supports a hiring organisation’s own assessment and decision. It does not guarantee a hire, an offer or a candidate’s future performance.
 
-We reserve the right to suspend or terminate your access to the Service at any time, without notice, if you violate these Terms or engage in conduct harmful to the platform or other users.
+## Links to other websites
 
-Upon termination, your rights to use the Service will cease immediately.
+Links may lead to third-party sites and services. We do not control their content or privacy practices. Review the terms and notices of any service you use.
 
-## Limitation of Liability
+## Restricting access
+
+We may restrict or suspend access to the website where use breaches these terms or harms the service or other users. Any separate engagement or product agreement continues to govern the services it covers.
+
+## Limitation of liability
 
 To the fullest extent permitted by applicable law, tribera and its affiliates shall not be liable for any indirect, incidental, special, consequential, or punitive damages - including loss of profits, data, or goodwill - arising out of or in connection with your use of the Service.
 
 Our maximum liability for any claim related to your use of the Service shall not exceed the amount you paid (if any) or INR 8,000.
 
-## AS IS and AS AVAILABLE Disclaimer
+## Availability and warranties
 
 The Service is provided on an "AS IS" and "AS AVAILABLE" basis. We do not make any warranties or representations, express or implied, regarding the reliability, availability, or accuracy of the Service.
 
@@ -60,35 +56,26 @@ We do not guarantee that the Service will be uninterrupted, secure, error-free, 
 
 Some jurisdictions may not allow such disclaimers, so they may not apply to you in full.
 
-## Governing Law
+## Governing law
 
 These Terms shall be governed by the laws of India. Disputes arising out of these Terms shall be subject to the exclusive jurisdiction of the courts in Bengaluru, Karnataka.
 
-## Dispute Resolution
+## Concerns and disputes
 
-If you have any concern or complaint, you agree to first attempt to resolve it by contacting [legal@tribera.ai](mailto:legal@tribera.ai). We aim to resolve issues fairly and promptly in compliance with Indian consumer and data protection laws.
+Contact [legal@tribera.ai](mailto:legal@tribera.ai) first if you have a concern or complaint about these terms, so we can try to resolve it.
 
-## Severability and Waiver
+## Severability and waiver
 
-### Severability
+If a provision is held to be unenforceable, the remaining provisions continue to apply. A failure to enforce a right does not waive that right or other rights.
 
-If any provision of these Terms is held to be unenforceable, the remaining provisions shall remain in full force and effect.
-
-### Waiver
-
-Failure to enforce any right under these Terms does not constitute a waiver of that right or any future rights.
-
-## Changes to These Terms
+## Changes to these terms
 
 We may update these Terms from time to time. Changes will be posted on this page and take effect upon posting. Continued use of the Service means you accept the updated Terms.
 
 For material changes, we will provide prior notice via email or the Website.
 
-## Contact Us
+## Contact
 
-For any questions regarding these Terms and Conditions, please contact:
-
-- **Email**: [legal@tribera.ai](mailto:legal@tribera.ai)
-- **Website**: [https://www.tribera.ai](https://www.tribera.ai)
-- **Entity**: Eragina Digital Solutions Private Limited
-- **Registered Office**: #507, Zenith Complex, Shivaji Nagar, Pune, Maharashtra - 411015, India
+- **Legal enquiries:** [legal@tribera.ai](mailto:legal@tribera.ai)
+- **Legal entity:** Eragina Digital Solutions Private Limited
+- **Registered office:** #505, Zenith Complex, Shivaji Nagar, Pune, Maharashtra - 411005, India

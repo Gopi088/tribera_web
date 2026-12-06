@@ -1,191 +1,148 @@
----
-import { timeline, footerNotes } from './context';
----
-
-<section class="g-paper" id="write">
-  <div class="wrap">
-    <div class="ct-grid">
-      <form
-        class="ct-form tf tf-card"
-        id="ctForm"
-        action="/.netlify/functions/contact-send-v9"
-        method="post"
-        enctype="multipart/form-data"
-        data-side="hiring"
-        novalidate
-      >
-        <div class="tf-head">
-          <div>
-            <p class="tf-eyebrow">Contact</p><h2 class="tf-title">Contact us</h2><p class="tf-intro">
-              We reply within 4 hours.
-            </p>
-          </div>
-        </div>
-        <div class="ct-seg tf-segments" role="radiogroup" aria-label="Which side are you on">
-          <label><input type="radio" name="side" value="hiring" checked /><span>I’m hiring</span></label><label
-            ><input type="radio" name="side" value="looking" /><span>I’m looking for a role</span></label
-          ><i class="ct-seg-k" aria-hidden="true" hidden></i>
-        </div>
-        <p class="ct-about" id="ctAbout" hidden>
-          <span class="pf-k">About</span><b id="ctAboutT"></b><button
-            type="button"
-            id="ctAboutX"
-            aria-label="Remove context">×</button
-          >
-        </p>
-        <input type="hidden" name="sector" id="ctSector" /><input type="hidden" name="service" id="ctService" /><input
-          type="hidden"
-          name="request_token"
-          value=""
-        /><input type="hidden" name="form_loaded_at" value="" /><input
-          type="hidden"
-          name="intent"
-          id="ctIntent"
-          value=""
-        />
-        <div class="contact-honeypot tf-trap" aria-hidden="true">
-          <label>Leave this empty<input name="botcheck" tabindex="-1" autocomplete="off" /></label>
-        </div>
-        <p class="tf-alert" data-contact-summary role="alert" hidden></p>
-        <fieldset class="ct-only tf-stack" data-for="hiring" aria-label="Hiring details">
-          <div class="tf-row">
-            <div class="tf-field">
-              <label for="ct-h-name">Your name</label><input
-                id="ct-h-name"
-                name="name"
-                type="text"
-                maxlength="120"
-                autocomplete="name"
-                required
-                aria-describedby="ct-h-name-error"
-              /><p class="tf-error" id="ct-h-name-error" hidden></p>
-            </div><div class="tf-field">
-              <label for="ct-h-email">Work email</label><input
-                id="ct-h-email"
-                name="email"
-                type="email"
-                maxlength="254"
-                autocomplete="email"
-                required
-                aria-describedby="ct-h-email-error"
-              /><p class="tf-error" id="ct-h-email-error" hidden></p>
-            </div>
-          </div><div class="tf-row">
-            <div class="tf-field">
-              <label for="ct-h-company">Company</label><input
-                id="ct-h-company"
-                name="company"
-                type="text"
-                maxlength="120"
-                autocomplete="organization"
-                required
-                aria-describedby="ct-h-company-error"
-              /><p class="tf-error" id="ct-h-company-error" hidden></p>
-            </div><div class="tf-field">
-              <label for="ct-h-role">Role you’re hiring <span class="tf-optional">(optional)</span></label><input
-                id="ct-h-role"
-                name="role"
-                type="text"
-                maxlength="200"
-                autocomplete="off"
-                aria-describedby="ct-h-role-error"
-              /><p class="tf-error" id="ct-h-role-error" hidden></p>
-            </div>
-          </div>
-          <div class="tf-field">
-            <label for="ct-h-message">Message <span class="tf-optional">(optional)</span></label><textarea
-              id="ct-h-message"
-              name="message"
-              rows="3"
-              maxlength="4000"
-              aria-describedby="ct-h-message-help ct-h-message-error"></textarea><p
-              class="tf-help"
-              id="ct-h-message-help"
-            >
-              For example, how long the role has been open and what you’ve tried.
-            </p><p class="tf-error" id="ct-h-message-error" hidden></p>
-          </div>
-        </fieldset>
-        <fieldset class="ct-only tf-stack" data-for="looking" aria-label="Candidate details" hidden disabled>
-          <div class="tf-row">
-            <div class="tf-field">
-              <label for="ct-l-name">Your name</label><input
-                id="ct-l-name"
-                name="name"
-                type="text"
-                maxlength="120"
-                autocomplete="name"
-                required
-                aria-describedby="ct-l-name-error"
-              /><p class="tf-error" id="ct-l-name-error" hidden></p>
-            </div><div class="tf-field">
-              <label for="ct-l-email">Email</label><input
-                id="ct-l-email"
-                name="email"
-                type="email"
-                maxlength="254"
-                autocomplete="email"
-                required
-                aria-describedby="ct-l-email-error"
-              /><p class="tf-error" id="ct-l-email-error" hidden></p>
-            </div>
-          </div>
-          <div class="tf-field">
-            <label for="ct-l-cv">Your CV</label><label class="ct-file tf-secondary" for="ct-l-cv"
-              ><input
-                id="ct-l-cv"
-                name="cv"
-                type="file"
-                accept=".pdf,.doc,.docx"
-                required
-                aria-describedby="ct-l-cv-error"
-              /><span>Choose a file</span></label
-            ><p class="tf-help">PDF or Word, up to 10 MB.</p><p class="tf-error" id="ct-l-cv-error" hidden></p>
-          </div>
-          <div class="tf-field">
-            <label for="ct-l-note">Message <span class="tf-optional">(optional)</span></label><textarea
-              id="ct-l-note"
-              name="note"
-              rows="3"
-              maxlength="4000"
-              aria-describedby="ct-l-note-error"></textarea><p class="tf-error" id="ct-l-note-error" hidden></p>
-          </div>
-        </fieldset>
-        <div class="tf-footer" style="margin-top:24px">
-          <div class="tf-actions tf-actions-end">
-            <button class="tf-button" type="submit" disabled>Send message</button>
-          </div><p class="tf-privacy">
-            We’ll use these details only to reply to you. <a href="/privacy">Privacy policy</a>
-          </p>
-        </div>
-        <span id="ctSig" hidden></span><p id="ctNote" hidden></p>
-        <p class="contact-status tf-help" role="status" aria-live="polite" tabindex="-1" data-contact-status></p>
-        <p class="contact-native tf-help">
-          <a href="/.netlify/functions/contact-form-v9" data-contact-native>Use the simple contact form</a>
-        </p>
-        <noscript><p class="tf-help">Use the simple contact form to send your message without JavaScript.</p></noscript>
-      </form>
-      <aside class="ct-side">
-        <span class="ql">After you press send</span>
-        {
-          Object.entries(timeline).map(([side, steps]) => (
-            <div data-timeline={side} hidden={side === 'looking'}>
-              <>
-                <ol class="ct-tl">
-                  {steps.map((row, i) => (
-                    <li style={`--i:${i}`}>
-                      <em>{row[0]}</em>
-                      <b>{row[1]}</b>
-                      <span>{row[2]}</span>
-                    </li>
-                  ))}
-                </ol>
-                <p class="ct-side-ft">{footerNotes[side as keyof typeof footerNotes]}</p>
-              </>
-            </div>
-          ))
-        }
-      </aside>
-    </div>
+<form
+  class="ct-form tf tf-card"
+  id="ctForm"
+  aria-labelledby="contact-title"
+  action="/.netlify/functions/contact-send-v9"
+  method="post"
+  enctype="multipart/form-data"
+  data-side="hiring"
+  novalidate
+>
+  <div class="ct-seg tf-segments" role="radiogroup" aria-label="Which side are you on">
+    <label><input type="radio" name="side" value="hiring" checked /><span>I’m hiring</span></label><label
+      ><input type="radio" name="side" value="looking" /><span>I’m a candidate</span></label
+    ><i class="ct-seg-k" aria-hidden="true" hidden></i>
   </div>
-</section>
+  <p class="ct-about" id="ctAbout" hidden>
+    <span class="pf-k">About</span><b id="ctAboutT"></b><button type="button" id="ctAboutX" aria-label="Remove context"
+      >×</button
+    >
+  </p>
+  <input type="hidden" name="sector" id="ctSector" /><input type="hidden" name="service" id="ctService" /><input
+    type="hidden"
+    name="request_token"
+    value=""
+  /><input type="hidden" name="form_loaded_at" value="" /><input type="hidden" name="intent" id="ctIntent" value="" />
+  <div class="contact-honeypot tf-trap" aria-hidden="true">
+    <label>Leave this empty<input name="botcheck" tabindex="-1" autocomplete="off" /></label>
+  </div>
+  <p class="tf-alert" data-contact-summary role="alert" hidden></p>
+  <fieldset class="ct-only tf-stack" data-for="hiring" aria-label="Hiring details">
+    <div class="tf-row">
+      <div class="tf-field">
+        <label for="ct-h-name">Your name</label><input
+          id="ct-h-name"
+          name="name"
+          type="text"
+          maxlength="120"
+          autocomplete="name"
+          required
+          aria-describedby="ct-h-name-error"
+        /><p class="tf-error" id="ct-h-name-error" hidden></p>
+      </div><div class="tf-field">
+        <label for="ct-h-email">Work email</label><input
+          id="ct-h-email"
+          name="email"
+          type="email"
+          maxlength="254"
+          autocomplete="email"
+          required
+          aria-describedby="ct-h-email-error"
+        /><p class="tf-error" id="ct-h-email-error" hidden></p>
+      </div>
+    </div><div class="tf-row">
+      <div class="tf-field">
+        <label for="ct-h-company">Company</label><input
+          id="ct-h-company"
+          name="company"
+          type="text"
+          maxlength="120"
+          autocomplete="organization"
+          required
+          aria-describedby="ct-h-company-error"
+        /><p class="tf-error" id="ct-h-company-error" hidden></p>
+      </div><div class="tf-field">
+        <label for="ct-h-role">Role you’re hiring <span class="tf-optional">(optional)</span></label><input
+          id="ct-h-role"
+          name="role"
+          type="text"
+          maxlength="200"
+          autocomplete="off"
+          aria-describedby="ct-h-role-error"
+        /><p class="tf-error" id="ct-h-role-error" hidden></p>
+      </div>
+    </div>
+    <div class="tf-field">
+      <label for="ct-h-message">Message <span class="tf-optional">(optional)</span></label><textarea
+        id="ct-h-message"
+        name="message"
+        rows="3"
+        maxlength="4000"
+        aria-describedby="ct-h-message-help ct-h-message-error"></textarea><p class="tf-help" id="ct-h-message-help">
+        For example, how long the role has been open and what you’ve tried.
+      </p><p class="tf-error" id="ct-h-message-error" hidden></p>
+    </div>
+  </fieldset>
+  <fieldset class="ct-only tf-stack" data-for="looking" aria-label="Candidate details" hidden disabled>
+    <div class="tf-row">
+      <div class="tf-field">
+        <label for="ct-l-name">Your name</label><input
+          id="ct-l-name"
+          name="name"
+          type="text"
+          maxlength="120"
+          autocomplete="name"
+          required
+          aria-describedby="ct-l-name-error"
+        /><p class="tf-error" id="ct-l-name-error" hidden></p>
+      </div><div class="tf-field">
+        <label for="ct-l-email">Email</label><input
+          id="ct-l-email"
+          name="email"
+          type="email"
+          maxlength="254"
+          autocomplete="email"
+          required
+          aria-describedby="ct-l-email-error"
+        /><p class="tf-error" id="ct-l-email-error" hidden></p>
+      </div>
+    </div>
+    <div class="tf-field">
+      <label for="ct-l-cv">Your CV</label><label class="ct-file tf-secondary" for="ct-l-cv"
+        ><input
+          id="ct-l-cv"
+          name="cv"
+          type="file"
+          accept=".pdf,.doc,.docx"
+          required
+          aria-describedby="ct-l-cv-error"
+        /><span>Choose a file</span></label
+      ><p class="tf-help">PDF or Word, up to 10 MB.</p><p class="tf-error" id="ct-l-cv-error" hidden></p>
+    </div>
+    <div class="tf-field">
+      <label for="ct-l-note">Message <span class="tf-optional">(optional)</span></label><textarea
+        id="ct-l-note"
+        name="note"
+        rows="3"
+        maxlength="4000"
+        aria-describedby="ct-l-note-error"></textarea><p class="tf-error" id="ct-l-note-error" hidden></p>
+    </div>
+  </fieldset>
+  <div class="tf-footer" style="margin-top:24px">
+    <div class="tf-actions tf-actions-end">
+      <button class="tf-button" type="submit" disabled>Send message</button>
+    </div><p class="tf-privacy">
+      We use these details to handle your enquiry or application. <a href="/privacy">Privacy policy</a>
+    </p>
+  </div>
+  <span id="ctSig" hidden></span><p id="ctNote" hidden></p>
+  <p class="contact-status tf-help" role="status" aria-live="polite" tabindex="-1" data-contact-status></p>
+  <p class="contact-native tf-help" hidden>
+    <a href="/.netlify/functions/contact-form-v9" data-contact-native>Use the simple contact form</a>
+  </p>
+  <noscript
+    ><p class="tf-help">
+      <a href="/.netlify/functions/contact-form-v9">Use the simple contact form</a> to send your message without JavaScript.
+    </p></noscript
+  >
+</form>

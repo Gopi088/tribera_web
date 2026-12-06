@@ -46,32 +46,33 @@ document.querySelectorAll('[data-newsletter-form]').forEach((form) => {
         credentials: 'same-origin',
         headers: { Accept: 'application/json' },
       });
-      const result = await response.json();
-      if (!response.ok || result.success !== true) {
+      const result = await response.json().catch(() => null);
+      if (!response.ok || result?.success !== true) {
         if (response.status === 400 || response.status === 429) snapshot = null;
         if (response.status === 409) stopped = true;
-        throw new Error(result.message || 'We could not confirm your request.');
+        throw new Error(
+          typeof result?.message === 'string' && result.message.trim()
+            ? result.message
+            : 'We couldn’t confirm your request.'
+        );
       }
       snapshot = null;
       stopped = true;
       form.hidden = true;
-      status.textContent = 'Thanks. We’ll email you when the quarterly note is ready.';
+      status.textContent = 'Request received. We’ll send the note to your email.';
       status.focus();
     } catch (error) {
       status.classList.add('tf-alert');
-      status.textContent =
-        (error instanceof Error && error.name !== 'TypeError' ? error.message : 'We could not confirm delivery.') +
-        (stopped
-          ? ' Please email hello@tribera.ai before sending again.'
-          : snapshot
-            ? ' Retry the same request to confirm it.'
-            : ' Please check your details and try again.');
+      status.textContent = stopped
+        ? 'We couldn’t confirm your request. Please email hello@tribera.ai.'
+        : (error instanceof Error && error.name !== 'TypeError' ? error.message : 'We couldn’t confirm your request.') +
+          (snapshot ? ' Retry the same request to confirm it.' : ' Please check your details and try again.');
     } finally {
       busy = false;
       form.removeAttribute('aria-busy');
       submitter.disabled = stopped;
       email.readOnly = Boolean(snapshot);
-      submitter.textContent = snapshot ? 'Retry request' : label;
+      submitter.textContent = !stopped && snapshot ? 'Retry request' : label;
     }
   });
 });

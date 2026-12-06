@@ -6,6 +6,7 @@ import { publicLinks } from '../data/v9/preview-links';
 ---
 
 <V9Layout
+  warmItalic
   hiringDialog
   title="Pre-interviewed candidates in 36 hours | Tribera"
   description="We interview every candidate against your hiring manager’s bar and send the three who clear it, with reasons. Three scored candidates in about 36 hours."
@@ -14,6 +15,9 @@ import { publicLinks } from '../data/v9/preview-links';
   footerLinkOverrides={publicLinks}
   cta={{ label: 'Start with one role', href: '/.netlify/functions/hiring-form', dialog: 'hiring' }}
 >
-  <HomeStyles slot="head" />
+  <Fragment slot="head">
+    <HomeStyles />
+    <link rel="expect" href="#home-hero-ready" blocking="render" />
+  </Fragment>
   <Home />
 </V9Layout>

@@ -46,7 +46,8 @@ try {
         overflow: document.documentElement.scrollWidth > innerWidth + 1,
         text: heading.textContent.trim(),
       }));
-      assert.ok(styles.font.includes('V9 Fraunces') && styles.size >= 40, route);
+      // Mobile display sizes intentionally vary by page family; desktop retains its larger scale.
+      assert.ok(styles.font.includes('V9 Fraunces') && styles.size >= (width < 768 ? 28.8 : 40), route);
       assert.equal(styles.overflow, false, `${route} overflow at ${width}`);
       assert.ok(styles.text.length > 3, route);
       assert.equal(await page.locator('.v9-content').isVisible(), true, route);
@@ -83,7 +84,8 @@ try {
   await page.locator('#rfilt button').filter({ hasText: /^All$/ }).click();
   assert.equal(await page.locator('#rgrid .rc:visible').count(), 7);
   const oldNote = await page.locator('#roleFt').textContent();
-  await page.selectOption('#roleSel', { index: 1 });
+  await page.locator('#roleTrigger').click();
+  await page.locator('#roleOptions [role=option]').nth(1).click();
   assert.notEqual(await page.locator('#roleFt').textContent(), oldNote);
   assert.equal(
     await page.locator('#cf0').evaluate((el) => el.style.width),
@@ -101,13 +103,13 @@ try {
   for (const post of await page.locator('.post:visible').all())
     assert.equal(await post.getAttribute('data-c'), category);
   await page.goto(base + '/careers/backend-engineer', { waitUntil: 'domcontentloaded' });
-  await page.locator('[data-open-careers-apply]').click();
-  const dialog = page.locator('dialog');
+  await page.locator('[data-open-careers-apply]').first().click();
+  const dialog = page.locator('#careersApplyModal');
   assert.equal(await dialog.evaluate((el) => el.open), true);
   assert.equal(await dialog.evaluate((el) => el.contains(document.activeElement)), true);
   await page.keyboard.press('Escape');
   assert.equal(await dialog.evaluate((el) => el.open), false);
-  await page.locator('[data-open-careers-apply]').click();
+  await page.locator('[data-open-careers-apply]').first().click();
   await page.locator('#careersApplyForm [name=name]').fill('Test Applicant');
   await page.locator('#careersApplyForm [name=email]').fill('test@example.com');
   await page

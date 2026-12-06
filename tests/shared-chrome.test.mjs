@@ -82,7 +82,7 @@ try {
         assert.equal(await p.locator('[data-v9-menu]').getAttribute('open'), null);
       }
       if (['/privacy', '/security', '/terms', '/dpa'].includes(route)) {
-        assert.equal(await p.locator('time[datetime="2026-10-21"]').count(), 1);
+        assert.equal(await p.locator('time[datetime="2026-12-06"]').count(), 1);
         assert.equal(await p.locator('meta[name=robots]').getAttribute('content'), 'noindex, follow');
       }
       await p.evaluate(() => document.activeElement?.blur());

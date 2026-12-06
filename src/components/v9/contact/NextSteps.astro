@@ -1,0 +1,23 @@
+---
+import { timeline, footerNotes } from './context';
+---
+
+<div class="contact-next">
+  <h2 class="ql">What happens next</h2>
+  {
+    Object.entries(timeline).map(([side, steps]) => (
+      <div data-timeline={side} hidden={side === 'looking'}>
+        <ol class="ct-tl">
+          {steps.map((row, i) => (
+            <li style={`--i:${i}`}>
+              <em>{row[0]}</em>
+              <b>{row[1]}</b>
+              <span>{row[2]}</span>
+            </li>
+          ))}
+        </ol>
+        <p class="ct-side-ft">{footerNotes[side as keyof typeof footerNotes]}</p>
+      </div>
+    ))
+  }
+</div>

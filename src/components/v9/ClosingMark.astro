@@ -1,0 +1,39 @@
+---
+const opacities = [
+  0.106, 0.095, 0.067, 0.154, 0.051, 0.11, 0.158, 0, 0.06, 0.117, 0.124, 0.055, 0.095, 0.134, 0.104, 0.137, 0.069,
+  0.079, 0.063, 0.111, 0.161, 0.121, 0, 0.143, 0.096, 0.14, 0.062, 0.085, 0, 0.131, 0.137, 0.101, 0.061, 0.082, 0.075,
+  0.084,
+];
+const selected = new Set([7, 22, 28]);
+---
+
+<div class="closing-mark" data-closing-mark aria-hidden="true">
+  <svg viewBox="0 0 186 42" width="186" height="42" focusable="false">
+    {
+      opacities.map((opacity, index) => (
+        <rect
+          x={(index % 12) * 16}
+          y={Math.floor(index / 12) * 16}
+          width="10"
+          height="10"
+          rx="2.5"
+          fill={selected.has(index) ? '#da0007' : '#131313'}
+          fill-opacity={selected.has(index) ? 1 : opacity}
+        />
+      ))
+    }
+  </svg>
+</div>
+
+<style>
+  .closing-mark {
+    width: 186px;
+    max-width: 100%;
+    margin: 32px auto 0;
+  }
+  .closing-mark svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

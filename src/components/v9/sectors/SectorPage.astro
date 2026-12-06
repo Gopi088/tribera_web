@@ -1,4 +1,5 @@
 ---
+import ClosingMark from '~/components/v9/ClosingMark.astro';
 import { v9Href } from '~/data/v9/routes';
 import { hasBrandMention, markFirstBrandMention } from '~/utils/brand';
 import { sectors, skills, sectorValues } from '../../../data/v9/sectors';
@@ -47,7 +48,7 @@ const contact = v9Href(`/__v9/contact?sector=${sector.slug}`, Astro.url.pathname
       >
         <span class="tick">\</span>
         <a class="ix-crumb" href={v9Href('/__v9/industries', Astro.url.pathname)}>Industries</a><span class="ix-current"
-          >· {sector.name}</span
+          >{sector.name}</span
         >
       </div>
       <div class="hx-c-g ix-hx has-field">
@@ -878,13 +879,16 @@ const contact = v9Href(`/__v9/contact?sector=${sector.slug}`, Astro.url.pathname
         <div>
           <h1 class="hx-h" data-v9-reveal="" style="--d:60ms">{sector.h1}</h1>
           <p class="lead" data-v9-reveal="" style="--d:120ms">
-            {sector.tagline} Three scored candidates in about 36 hours, each interviewed by someone who has done the job.
+            {sector.tagline} Three scored candidates in about 36 hours, each interviewed on a question set built for the role
+            and scored twice.
           </p>
           <div class="cta-row" data-v9-reveal="" style="--d:180ms">
             <a class="btn btn-primary" href={contact}>Brief a role</a><a class="link" href="#ask">See what we ask ›</a>
           </div>
           <p class="ix-mkt" data-v9-reveal="" style="--d:220ms">
-            <span class="ql">The market right now</span><b>{sector.market.figure}</b>
+            <span class="ql">{'label' in sector.market ? sector.market.label : 'The market right now'}</span><b
+              >{sector.market.figure}</b
+            >
             {sector.market.text}<sup class="fn"><a class="fn-r" href="#src-1" aria-label="Source 1">1</a></sup>
           </p>
         </div>
@@ -1163,6 +1167,7 @@ const contact = v9Href(`/__v9/contact?sector=${sector.slug}`, Astro.url.pathname
         <a class="link" href={v9Href('/__v9/industries', Astro.url.pathname)}>Other sectors ›</a>
       </div>
     </div>
+    <ClosingMark />
   </section>
   <section class="g-white fn-sec" id="sources">
     <div class="wrap">
@@ -1173,7 +1178,7 @@ const contact = v9Href(`/__v9/contact?sector=${sector.slug}`, Astro.url.pathname
               ><a href={sector.market.url} target="_blank" rel="noopener">{sector.market.source}</a></span
             >
           </li>
-        </ol><a class="link" href={v9Href('/__v9/about', Astro.url.pathname)}>How we work with numbers ›</a>
+        </ol>
       </div>
     </div>
   </section>

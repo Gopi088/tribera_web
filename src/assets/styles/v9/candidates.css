@@ -69,7 +69,7 @@
 }
 .v9-candidates .eyebrow {
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: max(12px, 0.7rem);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -140,7 +140,7 @@
 }
 .v9-candidates .pill {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.06em;
   padding: 0.3em 0.7em;
   border-radius: 100px;
@@ -337,7 +337,7 @@
 }
 .v9-candidates .verd-band {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -428,10 +428,23 @@
   display: flex;
   justify-content: space-between;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.05em;
   color: var(--pw2);
   text-transform: uppercase;
+}
+@media (max-width: 480px) {
+  .v9-candidates .verd-ax {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+  .v9-candidates .verd-ax > span:nth-child(2) {
+    order: 3;
+    flex-basis: 100%;
+    text-align: center;
+    text-wrap: balance;
+    letter-spacing: 0;
+  }
 }
 .v9-candidates .verd-tiles {
   display: grid;
@@ -456,7 +469,7 @@
 }
 .v9-candidates .lt i {
   font-style: normal;
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   color: var(--pw);
   white-space: nowrap;
   overflow: hidden;
@@ -535,7 +548,7 @@
 }
 .v9-candidates .row .rk {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   color: var(--red);
 }
 .v9-candidates .row .rn {
@@ -547,7 +560,7 @@
 }
 .v9-candidates .row .rp {
   font-family: var(--mono);
-  font-size: 0.74rem;
+  font-size: max(12px, 0.74rem);
   color: #fff;
   text-align: right;
   font-variant-numeric: tabular-nums;
@@ -593,7 +606,7 @@
   gap: 14px;
   margin-top: 12px;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   color: var(--pw2);
 }
 .v9-candidates .rows-ft b {
@@ -666,7 +679,7 @@
 }
 .v9-candidates .side-k {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--pw2);
@@ -784,7 +797,7 @@
   gap: 6px;
   text-decoration: none;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -795,7 +808,7 @@
 }
 .v9-candidates .hero-cue-k {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -865,7 +878,7 @@
 }
 .v9-candidates .verd-ev-cue {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--red);
@@ -884,7 +897,7 @@
   gap: clamp(22px, 2.8vw, 48px);
   align-items: center;
   text-align: left;
-  max-width: 1080px;
+  max-width: var(--site-hero-wrap);
   width: 100%;
 }
 .v9-candidates .hero-two .eyebrow {
@@ -897,7 +910,7 @@
   line-height: 1.06;
 }
 .v9-candidates .hero-two .lead {
-  max-width: 44ch;
+  max-width: 35.5rem;
   margin: 1.35rem 0 0;
 }
 .v9-candidates .hero-two .cta-row {
@@ -956,7 +969,7 @@
   }
   .v9-candidates .hero-two h1 {
     max-width: none;
-    font-size: min(2.9rem, 8.1cqi);
+    font-size: min(3.4rem, 8.1cqi);
   }
   .v9-candidates .h1-br {
     display: inline;
@@ -1024,7 +1037,7 @@
   display: block;
   font-family: var(--mono);
   font-weight: 600;
-  font-size: 0.74rem;
+  font-size: max(12px, 0.74rem);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--red);
@@ -1186,7 +1199,7 @@
   align-items: center;
   gap: 0.6rem;
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: max(12px, 0.72rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -1237,20 +1250,20 @@
   left: calc(var(--h) / 36 * 100%);
   transform: translateX(-50%);
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: max(12px, 0.66rem);
   letter-spacing: 0.08em;
   color: var(--ink-3);
 }
-.v9-candidates .clk-n:first-of-type {
+.v9-candidates .clk-n--start {
   transform: none;
 }
-.v9-candidates .clk-n:last-of-type {
+.v9-candidates .clk-n--end {
   transform: translateX(-100%);
 }
 .v9-candidates .clk-band {
   position: absolute;
   top: 14px;
-  height: 14px;
+  height: 6px;
   left: calc(var(--a) / 36 * 100%);
   width: calc((var(--b) - var(--a)) / 36 * 100% - 4px);
   border-radius: 3px;
@@ -1274,7 +1287,7 @@
   top: -15px;
   font-style: normal;
   font-family: var(--mono);
-  font-size: 0.62rem;
+  font-size: max(12px, 0.62rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -1316,7 +1329,7 @@
 }
 .v9-candidates .clk-k {
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: max(12px, 0.66rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -1421,7 +1434,7 @@
     padding-right: 0;
   }
   .v9-candidates .clk-band em {
-    font-size: 0.56rem;
+    font-size: max(12px, 0.56rem);
     letter-spacing: 0.08em;
   }
 }
@@ -1534,14 +1547,14 @@
 .v9-candidates .clk-note {
   margin-left: auto;
   font-family: var(--mono);
-  font-size: 0.6rem;
+  font-size: max(12px, 0.6rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #9a998f;
 }
 .v9-candidates .pf-k {
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: max(12px, 0.66rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -1574,7 +1587,7 @@
 }
 .v9-candidates .pf-live {
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: max(12px, 0.66rem);
   letter-spacing: 0.1em;
   color: var(--ink-3);
 }
@@ -1609,7 +1622,7 @@
 .v9-candidates .pf-band {
   margin-left: auto;
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: max(12px, 0.66rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #fff;
@@ -1648,7 +1661,7 @@
   display: flex;
   justify-content: space-between;
   font-family: var(--mono);
-  font-size: 0.62rem;
+  font-size: max(12px, 0.62rem);
   letter-spacing: 0.08em;
   color: var(--ink-3);
 }
@@ -1693,11 +1706,12 @@
   color: var(--ink);
 }
 .v9-candidates .pf-foot {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 176px;
+  column-gap: 16px;
   align-items: center;
   font-family: var(--mono);
-  font-size: 0.62rem;
+  font-size: max(12px, 0.62rem);
   letter-spacing: 0.06em;
   color: var(--ink-3);
   padding-top: 10px;
@@ -1705,8 +1719,8 @@
 }
 .v9-candidates .pf-stamp-host {
   position: relative;
-  width: 118px;
-  height: 28px;
+  width: 176px;
+  height: 64px;
 }
 .v9-candidates .pf-stamp {
   right: 0;
@@ -1736,7 +1750,7 @@
 }
 .v9-candidates .chk-tag {
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: max(12px, 0.66rem);
   letter-spacing: 0.08em;
   color: var(--ink-3);
 }
@@ -1764,7 +1778,7 @@
 .v9-candidates .pill {
   font-family: var(--mono);
   font-weight: 500;
-  font-size: 0.68rem;
+  font-size: max(12px, 0.68rem);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   padding: 0.45em 0.7em;
@@ -1839,7 +1853,7 @@
   padding: 6px 0;
   color: #fff;
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: max(12px, 0.68rem);
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -1988,11 +2002,29 @@
 .v9-candidates .pf-stamp span {
   white-space: nowrap;
 }
-.v9-candidates .pf-stamp-host {
-  width: 132px;
+@media (max-width: 480px) {
+  .v9-candidates .pf-foot {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 8px;
+  }
+  .v9-candidates .pf-stamp-host {
+    justify-self: end;
+  }
 }
 .v9-candidates #clkd .clk-n {
   white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .v9-candidates #clkd .clk-band em {
+    font-family: var(--body);
+    letter-spacing: 0;
+  }
+  .v9-candidates #clkd .clk-band[data-a='3'] em {
+    left: 12px;
+  }
+  .v9-candidates #clkd .clk-band[data-a='7'] em {
+    left: 40px;
+  }
 }
 @media (max-width: 760px) {
   .v9-candidates .chk-row {
@@ -2031,14 +2063,14 @@
 }
 .v9-candidates .cvx-tag {
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: max(12px, 0.66rem);
   letter-spacing: 0.08em;
   color: var(--ink-3);
 }
 .v9-candidates .cvx-sec {
   margin: 16px 0 4px;
   font-family: var(--mono);
-  font-size: 0.62rem;
+  font-size: max(12px, 0.62rem);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -2061,7 +2093,7 @@
   margin: auto 0 0;
   padding-top: 12px;
   font-family: var(--mono);
-  font-size: 0.62rem;
+  font-size: max(12px, 0.62rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #9a998f;
@@ -2101,7 +2133,7 @@
 }
 .v9-candidates .cvx-feeds b {
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: max(12px, 0.7rem);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #fff;
@@ -2147,7 +2179,7 @@
 .v9-candidates .fld legend {
   display: block;
   font-family: var(--mono);
-  font-size: 0.64rem;
+  font-size: max(12px, 0.64rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -2290,17 +2322,22 @@
   }
   .v9-candidates .hero-two .pf-band {
     font-weight: 600 !important;
-    font-size: 11px !important;
+    font-size: max(12px, 11px) !important;
     letter-spacing: 0.09em !important;
     padding: 4px 6px !important;
   }
 }
 @media (min-width: 1024px) {
+  .v9-candidates .hero-field {
+    width: min(1360px, 96vw);
+  }
   .v9-candidates .hero-two {
-    align-items: start !important;
+    grid-template-columns: minmax(0, 1fr) 420px;
+    column-gap: clamp(48px, 5vw, 96px);
+    align-items: center !important;
   }
   .v9-candidates .hero-two > aside {
-    align-self: start !important;
+    align-self: center !important;
     margin-top: 0 !important;
   }
 }
@@ -2322,7 +2359,7 @@
 .v9-candidates .clk-note,
 .v9-candidates .fld-opt {
   color: var(--ink-3) !important;
-  font-size: max(11px, 0.7rem) !important;
+  font-size: max(12px, max(11px, 0.7rem)) !important;
 }
 .v9-candidates .lead {
   text-wrap: balance;
@@ -2365,7 +2402,7 @@
 /* Page boundary tokens from the handoff final :root cascade. Font aliases are
    inherited from the accepted shell; none of these declarations escape this page. */
 .v9-candidates {
-  --wrap: 1160px;
+  --wrap: var(--site-wrap);
   --line-2: rgba(19, 19, 19, 0.16);
   --surface-d: #191917;
   --surface-d2: #1f1e1c;
@@ -2438,10 +2475,26 @@
   padding: 8px 12px;
   border: 1px solid var(--line-2);
   background: transparent;
+  color: inherit;
   border-radius: 6px;
   font: inherit;
   font-size: 0.8rem;
   cursor: pointer;
+}
+.v9-candidates .g-dark .candidate-play {
+  color: var(--pw);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+@media (hover: hover) {
+  .v9-candidates .g-dark .candidate-play:hover {
+    color: var(--white);
+    border-color: rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.06);
+  }
+}
+.v9-candidates .candidate-play:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }
 .v9-candidates .candidate-clock-control {
   display: flex;
@@ -2536,7 +2589,7 @@
   }
   .v9-candidates .sw em {
     min-width: 9ch;
-    font-size: 0.6rem;
+    font-size: max(12px, 0.6rem);
   }
   .v9-candidates .clk-live {
     flex-wrap: wrap;
@@ -2683,13 +2736,13 @@
     overflow: hidden;
     width: 100vw;
     margin-left: calc(50% - 50vw);
-    mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent);
   }
   .v9-candidates .tm-drift[data-enhanced] .tm-track {
     display: flex;
     gap: 16px;
     width: max-content;
-    padding-left: max(16px, calc(50vw - 600px));
+    padding-left: 24px;
     animation: candidate-drift var(--dur, 60s) linear infinite;
     animation-play-state: paused;
   }
@@ -2742,11 +2795,4 @@
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: #fff;
-}
-
-/* Widen comparisons and grids while preserving the profile form's measure. */
-@media (min-width: 1600px) {
-  .v9-candidates > section:not(#apply) > .wrap {
-    max-width: 1440px;
-  }
 }

@@ -44,9 +44,13 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run build
+        env:
+          CONTEXT: production
+          URL: https://www.tribera.ai
       - run: node scripts/check-migration-build.mjs
       - run: npm run test:migration:static
       - run: node tests/built-links.test.mjs
+      - run: node --test tests/site-indexing.test.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: production-build

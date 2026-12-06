@@ -1,4 +1,5 @@
 ---
+import ClosingMark from '~/components/v9/ClosingMark.astro';
 import V9Layout from '~/layouts/V9Layout.astro';
 import Content from '~/components/v9/content/Content.astro';
 import { publicLinks } from '~/data/v9/preview-links';
@@ -7,6 +8,7 @@ const initialChart = comparison(functionSeries['engineering-platform'], function
 ---
 
 <V9Layout
+  warmItalic
   title="Functions — different functions, different priorities — tribera"
   description="Eight functions, eight different bars. The method is identical everywhere; the weighting comes from your function."
   headerLinkOverrides={publicLinks}
@@ -89,9 +91,11 @@ const initialChart = comparison(functionSeries['engineering-platform'], function
                 }
               </div>
               <p class="cmpw__ft" id="cmpFt">{initialChart.note}</p>
-              <p class="cmpw__ft" id="comparisonHint">
-                Showing the default comparison. Enable JavaScript to change selections.
-              </p>
+              <noscript>
+                <p class="cmpw__ft" id="comparisonHint">
+                  Showing the default comparison. Enable JavaScript to change selections.
+                </p>
+              </noscript>
             </div>
           </div>
         </div>
@@ -382,6 +386,7 @@ const initialChart = comparison(functionSeries['engineering-platform'], function
           <a href="/contact" class="btn btn--dark">Ask about your function</a>
           <a href="/industries" class="btn btn--ghost">Browse by industry</a>
         </div>
+        <ClosingMark />
       </section>
     </section>
 

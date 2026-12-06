@@ -23,7 +23,6 @@ export function initComparison() {
   b.addEventListener('change', paint);
   a.disabled = b.disabled = false;
   a.dataset.ready = 'true';
-  document.getElementById('comparisonHint')?.remove();
 }
 
 export function initIntelligence() {

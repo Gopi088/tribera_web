@@ -102,6 +102,24 @@ export default defineConfig({
   },
 
   vite: {
+    plugins: [
+      {
+        name: 'tribera:refresh-dev-css',
+        apply: 'serve',
+        hotUpdate: {
+          order: 'post',
+          handler({ file, modules }) {
+            if (!file.endsWith('.css')) return;
+            // Astro caches each page's initial inline CSS in a virtual module.
+            // Invalidate it alongside the stylesheet so refresh and HMR agree.
+            const styles = [...this.environment.moduleGraph.idToModuleMap.values()].filter((module) =>
+              module.id?.startsWith('\0virtual:astro:dev-css:')
+            );
+            return [...modules, ...styles];
+          },
+        },
+      },
+    ],
     // Keep concurrent worktree builds isolated even when dependencies are shared.
     cacheDir: path.resolve(__dirname, '.astro/vite-cache'),
     css: {

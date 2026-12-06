@@ -17,7 +17,7 @@
 }
 .v9-chrome .v9-ft-tribe,
 .v9-chrome .v9-ft-ttl {
-  font-size: 11px;
+  font-size: max(12px, 11px);
 }
 .v9-chrome .v9-ft-bbb {
   font-size: 15.68px;
@@ -40,5 +40,5 @@
 
 .v9-chrome .v9-ft-made,
 .v9-chrome .v9-ft-up {
-  font-size: 11px;
+  font-size: max(12px, 11px);
 }

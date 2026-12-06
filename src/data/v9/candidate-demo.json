@@ -140,7 +140,8 @@
     },
     {
       "question": "What happens to my recording?",
-      "answer": "It is made with your consent and goes to teams that ask for you, with your name hidden until you release it. We hold transcripts for a set period, then delete them. You can ask us to delete them sooner."
+      "answer": "It is made with your consent and goes to teams that ask for you, with your name hidden until you release it. You can request deletion of your transcript at any time.",
+      "privacyHref": "/privacy"
     },
     {
       "question": "Do I keep my score if nobody hires me?",
@@ -148,7 +149,7 @@
     },
     {
       "question": "What if no team asks for me?",
-      "answer": "If your area isn’t one we cover yet, we tell you on day one instead of sitting on your CV."
+      "answer": "If your area isn’t one we cover yet, we tell you within 4 hours instead of sitting on your CV."
     },
     {
       "question": "Which roles do you cover?",

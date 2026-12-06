@@ -18,20 +18,29 @@
 .v9-article-grid > * {
   min-width: 0;
 }
+@media (min-width: 1024px) {
+  .v9-article-header > .v9-wrap {
+    max-width: var(--site-hero-wrap);
+  }
+  .v9-article-grid:not(.v9-article-grid--plain) {
+    grid-template-columns: minmax(0, 1fr) 356px;
+    column-gap: clamp(48px, 5vw, 96px);
+  }
+}
 .v9-article-grid--plain {
   grid-template-columns: 1fr;
 }
 .v9-article-header h1 {
   font-family: var(--display);
   font-weight: 400;
-  font-size: clamp(2.6rem, 6.4vw, 5.6rem);
-  line-height: 0.98;
-  letter-spacing: -0.035em;
-  max-width: 13ch;
+  font-size: clamp(2.125rem, 4.2vw, 3.4rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  max-width: 26ch;
 }
 .v9-article-lead {
-  max-width: 40ch;
-  font-size: clamp(1.12rem, 1.6vw, 1.32rem);
+  max-width: 35.5rem;
+  font-size: clamp(1.08rem, 1.55vw, 1.28rem);
   line-height: 1.5;
   margin-top: 1.5rem;
   color: var(--ink-2);
@@ -62,7 +71,7 @@
   color: var(--ink-3);
 }
 .v9-author-meta {
-  font-size: 0.62rem;
+  font-size: max(12px, 0.62rem);
   display: flex;
   flex-wrap: wrap;
   gap: 0.9rem;
@@ -74,7 +83,7 @@
 }
 .v9-author-meta time,
 .v9-author .v9-author-meta span {
-  font-size: 0.62rem;
+  font-size: max(12px, 0.62rem);
 }
 .v9-article-cover {
   position: relative;
@@ -89,7 +98,7 @@
 }
 .v9-article-issue {
   font-family: var(--mono);
-  font-size: 0.6rem;
+  font-size: max(12px, 0.6rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   opacity: 0.6;
@@ -199,7 +208,7 @@
 .v9-testimonial-tag {
   align-self: flex-start;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   padding: 0.36em 0.7em;

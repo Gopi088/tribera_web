@@ -143,7 +143,7 @@
 
 .v9-home .eyebrow {
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: max(12px, 0.7rem);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -258,7 +258,7 @@
 }
 .v9-home .hero .micro {
   font-family: var(--mono);
-  font-size: 0.74rem;
+  font-size: max(12px, 0.74rem);
   letter-spacing: 0.05em;
   color: var(--ink-3);
   margin-top: 2.2rem;
@@ -308,14 +308,14 @@
 }
 .v9-home .card-hd .t {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-3);
 }
 .v9-home .pill {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.06em;
   padding: 0.3em 0.7em;
   border-radius: 100px;
@@ -341,7 +341,7 @@
   background: var(--charcoal);
   color: #fff;
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: max(12px, 0.72rem);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -364,7 +364,7 @@
 .v9-home .verdict-chip {
   display: inline-block;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--take);
@@ -374,7 +374,7 @@
 }
 .v9-home .cand .sc {
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: max(12px, 0.72rem);
   color: var(--ink-2);
   margin-top: 0.35rem;
 }
@@ -383,7 +383,7 @@
   padding-top: 1rem;
   border-top: 1px solid var(--line);
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.03em;
   color: var(--ink-3);
   display: flex;
@@ -450,7 +450,7 @@
 }
 .v9-home .barcard .lbl {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -464,7 +464,7 @@
 }
 .v9-home .barcard .cap {
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: max(12px, 0.72rem);
   color: var(--ink-2);
   margin-top: 1.2rem;
   text-align: center;
@@ -520,7 +520,7 @@
 .v9-home .figbox .lbl {
   display: block;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -534,7 +534,7 @@
 }
 .v9-home .figbox .cap {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -648,7 +648,7 @@
 }
 .v9-home .flow .who {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -712,7 +712,7 @@
 }
 .v9-home .fw-label {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--pw2);
@@ -752,7 +752,7 @@
 .v9-home .fw-n {
   display: block;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.12em;
   color: var(--pw2);
   margin-bottom: 0.5rem;
@@ -826,14 +826,14 @@
 }
 .v9-home .lab .hd .tag {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--pw2);
 }
 .v9-home .lab-hint {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--pw2);
@@ -860,7 +860,7 @@
 }
 .v9-home .mh {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--pw2);
@@ -892,7 +892,7 @@
 .v9-home .vbadge {
   display: inline-block;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   padding: 0.45em 0.95em;
@@ -920,7 +920,7 @@
 }
 .v9-home .vtotal {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   color: var(--pw2);
   margin-top: 0.55rem;
 }
@@ -964,7 +964,7 @@
 }
 .v9-home .way .tag {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -985,7 +985,7 @@
   padding-top: 0.95rem;
   border-top: 1px solid var(--line);
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-2);
@@ -1014,8 +1014,9 @@
   stroke: var(--line-2);
   stroke-width: 1.5;
   stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
+  /* Cover the full rendered curve without pathLength normalization on non-scaling strokes. */
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
 }
 .v9-home .ways-merge.in path {
   transition: stroke-dashoffset 0.85s var(--ease);
@@ -1102,7 +1103,7 @@
 }
 .v9-home .refs {
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: max(12px, 0.7rem);
   letter-spacing: 0.03em;
   color: var(--ink-3);
   margin-top: 1.7rem;
@@ -1167,7 +1168,7 @@
 }
 .v9-home .tagline {
   font-family: var(--mono);
-  font-size: 0.74rem;
+  font-size: max(12px, 0.74rem);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--pw2);
@@ -1275,7 +1276,7 @@
   align-items: baseline;
   gap: 12px;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--pw2);
@@ -1366,7 +1367,7 @@
 }
 .v9-home .own {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   padding: 0.28em 0.55em;
@@ -1383,7 +1384,7 @@
   align-items: center;
   gap: 14px;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--pw2);
@@ -1439,7 +1440,7 @@
 }
 .v9-home .fnl-case .k {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--pw2);
@@ -1555,7 +1556,7 @@
   padding: 0.78rem 1.15rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--pw2);
@@ -1608,12 +1609,12 @@
 }
 .v9-home .dp-scr .num i {
   font-style: normal;
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   color: var(--pw2);
 }
 .v9-home .dp-select {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   font-weight: 500;
   letter-spacing: 0.13em;
   padding: 0.4em 0.7em;
@@ -1652,7 +1653,7 @@
 }
 .v9-home .dp-scale-k {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   color: var(--pw2);
 }
 .v9-home .dp-vrd {
@@ -1664,7 +1665,7 @@
 }
 .v9-home .dp-vrd .k {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--pw2);
@@ -1704,7 +1705,7 @@
 }
 .v9-home .tl i {
   font-style: normal;
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   color: var(--pw);
   white-space: nowrap;
   overflow: hidden;
@@ -1724,7 +1725,7 @@
   border-color: rgba(232, 163, 61, 0.32);
 }
 .v9-home .dp-cap {
-  font-size: 0.7rem;
+  font-size: max(12px, 0.7rem);
   line-height: 1.4;
   color: var(--pw2);
   margin-top: 0.6rem;
@@ -1743,7 +1744,7 @@
 }
 .v9-home .dp-rub .k {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   color: var(--red);
 }
 .v9-home .dp-rub .n {
@@ -1752,7 +1753,7 @@
 }
 .v9-home .dp-rub .p {
   font-family: var(--mono);
-  font-size: 0.71rem;
+  font-size: max(12px, 0.71rem);
   color: #fff;
 }
 .v9-home .dp-notes {
@@ -1770,7 +1771,7 @@
 }
 .v9-home .dp-note .k {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--pw2);
@@ -1833,7 +1834,7 @@
 }
 .v9-home .dp-fold-k {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--pw2);
@@ -1847,7 +1848,7 @@
 }
 .v9-home .fchip {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.01em;
   padding: 0.34em 0.62em;
   border-radius: 100px;
@@ -1863,7 +1864,7 @@
 }
 .v9-home .dp-fold-n {
   display: block;
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   line-height: 1.4;
   color: var(--pw2);
   margin-top: 8px;
@@ -1956,7 +1957,7 @@
 }
 .v9-home .xp span {
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: max(12px, 0.72rem);
   color: var(--ink-3);
   letter-spacing: 0.02em;
 }
@@ -1989,7 +1990,7 @@
 }
 .v9-home .inds-k {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -2002,7 +2003,7 @@
 }
 .v9-home .inds-g span {
   font-family: var(--mono);
-  font-size: 0.73rem;
+  font-size: max(12px, 0.73rem);
   color: var(--ink-2);
   border: 1px solid var(--line);
   border-radius: 100px;
@@ -2243,7 +2244,7 @@
 }
 .v9-home .verd-band {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -2334,10 +2335,23 @@
   display: flex;
   justify-content: space-between;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.05em;
   color: var(--pw2);
   text-transform: uppercase;
+}
+@media (max-width: 480px) {
+  .v9-home .verd-ax {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+  .v9-home .verd-ax > span:nth-child(2) {
+    order: 3;
+    flex-basis: 100%;
+    text-align: center;
+    text-wrap: balance;
+    letter-spacing: 0;
+  }
 }
 .v9-home .verd-tiles {
   display: grid;
@@ -2362,7 +2376,7 @@
 }
 .v9-home .lt i {
   font-style: normal;
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   color: var(--pw);
   white-space: nowrap;
   overflow: hidden;
@@ -2444,7 +2458,7 @@
 }
 .v9-home .row .rk {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   color: var(--red);
 }
 .v9-home .row .rn {
@@ -2459,7 +2473,7 @@
 }
 .v9-home .row .rp {
   font-family: var(--mono);
-  font-size: 0.74rem;
+  font-size: max(12px, 0.74rem);
   color: #fff;
   text-align: right;
   font-variant-numeric: tabular-nums;
@@ -2505,7 +2519,7 @@
   gap: 14px;
   margin-top: 12px;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   color: var(--pw2);
 }
 .v9-home .rows-ft b {
@@ -2621,7 +2635,7 @@
 .v9-home .hero-bar-cap {
   margin-top: 1.1rem;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -2645,7 +2659,7 @@
   justify-content: space-between;
   align-items: center;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -2671,12 +2685,12 @@
 }
 .v9-home .hero-card .hc-sc {
   font-family: var(--mono);
-  font-size: 0.74rem;
+  font-size: max(12px, 0.74rem);
   color: var(--ink-3);
 }
 .v9-home .hero-card .hc-band {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   font-weight: 500;
   letter-spacing: 0.08em;
   padding: 0.3em 0.55em;
@@ -2736,7 +2750,7 @@
   align-items: center;
   gap: 0.6em;
   font-family: var(--mono);
-  font-size: 0.74rem;
+  font-size: max(12px, 0.74rem);
   letter-spacing: 0.05em;
   color: var(--ink-3);
   margin-top: 2rem;
@@ -2750,7 +2764,7 @@
 
 .v9-home .side-k {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--pw2);
@@ -2771,7 +2785,7 @@
 /* engagement models */
 .v9-home .models-k {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -2901,7 +2915,7 @@
 }
 .v9-home .rp__n {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: max(12px, 11px);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -2923,7 +2937,7 @@
 }
 .v9-home .rp__acc span {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: max(12px, 11px);
   color: var(--ink-3);
 }
 .v9-home .rp--last .rp__acc b,
@@ -3042,7 +3056,7 @@
 .v9-home .tm-tag {
   align-self: flex-start;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   padding: 0.36em 0.7em;
@@ -3150,7 +3164,7 @@
 }
 .v9-home .ho-k {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -3176,7 +3190,7 @@
 .v9-home .ho-tag {
   margin-top: auto;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -3224,7 +3238,7 @@
 }
 .v9-home .ho-mk {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -3311,7 +3325,7 @@
 }
 .v9-home .ratio-k {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -3405,7 +3419,7 @@
 }
 .v9-home .ls-k {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--pw2);
@@ -3513,7 +3527,7 @@
 }
 .v9-home .save-k {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -3653,7 +3667,7 @@
   gap: 6px;
   text-decoration: none;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -3676,7 +3690,7 @@
 }
 .v9-home .hero-cue-k {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -3772,7 +3786,7 @@
 }
 .v9-home .fn-chip {
   font-family: var(--mono);
-  font-size: 0.74rem;
+  font-size: max(12px, 0.74rem);
   letter-spacing: 0.01em;
   color: var(--ink-2);
   background: #fff;
@@ -3863,7 +3877,7 @@
   margin-top: auto;
   padding-top: 0.9rem;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.01em;
   line-height: 1.5;
   color: var(--red);
@@ -3896,7 +3910,7 @@
   display: block;
   margin-top: 0.5rem;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -3954,7 +3968,7 @@
 }
 .v9-home .verd-ev-cue {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--red);
@@ -4000,7 +4014,7 @@
 .v9-home .ops-eyebrow {
   display: block;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -4111,7 +4125,7 @@
 }
 .v9-home .reg-k {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -4307,7 +4321,7 @@
 }
 .v9-home .cc-eye {
   font-family: 'V9 JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.72rem;
+  font-size: max(12px, 0.72rem);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: #7c7a72;
@@ -4365,7 +4379,7 @@
 }
 .v9-home .cc-k {
   font-family: 'V9 JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: #7c7a72;
@@ -4390,7 +4404,7 @@
   align-items: center;
   gap: 0.5em;
   font-family: 'V9 JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #7c7a72;
@@ -4400,7 +4414,7 @@
   background: rgba(63, 190, 124, 0.06);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   font-family: 'V9 JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.05em;
   color: #9fbfab;
   display: none;
@@ -4442,7 +4456,7 @@
 }
 .v9-home .cc-pill {
   font-family: 'V9 JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   font-weight: 600;
@@ -4468,7 +4482,7 @@
 }
 .v9-home .cc-who .cc-nm {
   font-size: 0.98rem;
-  font-weight: 560;
+  font-weight: 600;
   color: #efede6;
   letter-spacing: 0.03em;
 }
@@ -4527,7 +4541,7 @@
   flex-wrap: wrap;
   gap: 10px;
   font-family: 'V9 JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #7c7a72;
@@ -4615,7 +4629,7 @@
   align-items: center;
   gap: 0.5em;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -4630,7 +4644,7 @@
 }
 .v9-home .hc-wk {
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: max(12px, 0.72rem);
   color: var(--ink-3);
   letter-spacing: 0.02em;
 }
@@ -4669,7 +4683,7 @@
 }
 .v9-home .hc-nm {
   font-size: 0.92rem;
-  font-weight: 560;
+  font-weight: 600;
   color: var(--ink);
   letter-spacing: 0.01em;
 }
@@ -4681,7 +4695,7 @@
   letter-spacing: 0.04em;
 }
 .v9-home .hc-meta {
-  font-size: 0.74rem;
+  font-size: max(12px, 0.74rem);
   color: var(--ink-3);
   margin-top: 3px;
 }
@@ -4693,7 +4707,7 @@
 }
 .v9-home .hc-pill {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.09em;
   text-transform: uppercase;
   font-weight: 600;
@@ -4730,7 +4744,7 @@
   background: rgba(62, 158, 99, 0.06);
   border-bottom: 1px solid #eeede8;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.03em;
   color: #3e7d57;
   display: none;
@@ -4745,7 +4759,7 @@
   align-items: center;
   gap: 10px;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -4788,7 +4802,7 @@
   gap: 0.45rem 0.85rem;
   margin-top: 1.5rem;
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: max(12px, 0.7rem);
   letter-spacing: 0.01em;
   color: var(--ink-2);
 }
@@ -4828,14 +4842,14 @@
 }
 .v9-home .experts .iv-k {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink-3);
 }
 .v9-home .experts .iv-badge {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--take);
@@ -4858,7 +4872,7 @@
 .v9-home .experts .iv-note {
   display: inline-block;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--red);
@@ -4872,7 +4886,7 @@
 .v9-home .experts .iv-q-lbl {
   display: block;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.03em;
   color: var(--ink-3);
   margin-bottom: 0.55rem;
@@ -4939,7 +4953,7 @@
 }
 .v9-home .experts .qrec-by {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -4967,7 +4981,7 @@
 }
 .v9-home .experts .qwall-note {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.03em;
   color: var(--ink-3);
   margin: 0 0 2rem;
@@ -4999,7 +5013,7 @@
   align-items: center;
   gap: 0.6em;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-2);
@@ -5013,7 +5027,7 @@
 }
 .v9-home .experts .ivp-tag {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -5044,7 +5058,7 @@
 .v9-home .experts .ivp-chip {
   align-self: flex-start;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.07em;
   text-transform: uppercase;
   font-weight: 600;
@@ -5056,7 +5070,7 @@
 }
 .v9-home .experts .ivp-cred {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -5085,7 +5099,7 @@
 .v9-home .experts .ivp-foot {
   padding: 12px 22px;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -5133,7 +5147,7 @@
 .v9-home .funnel .fd-k {
   align-self: flex-start;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.13em;
   text-transform: uppercase;
   font-weight: 600;
@@ -5279,7 +5293,7 @@
   gap: 10px;
   padding: 5px 18px;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #15703f;
@@ -5291,9 +5305,9 @@
   border-top: 1.5px dashed rgba(62, 158, 99, 0.55);
 }
 .v9-home .hc-feed .hc-meta {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
 }
 .v9-home .hc-feed .hc-row > div:first-child {
   min-width: 0;
@@ -5321,7 +5335,7 @@
     cursor: pointer;
     width: 100%;
     padding: 14px 0;
-    font-size: 0.6875rem;
+    font-size: max(12px, 0.6875rem);
     color: #fff;
     border-top: 1px solid rgba(255, 255, 255, 0.12);
   }
@@ -5495,7 +5509,7 @@
   display: block;
   font-family: var(--mono);
   font-weight: 600;
-  font-size: 0.74rem;
+  font-size: max(12px, 0.74rem);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--red);
@@ -5630,7 +5644,7 @@
 }
 .v9-home .how-t {
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: max(12px, 0.7rem);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -5740,7 +5754,7 @@
 }
 .v9-home .bc-lbl {
   font-family: 'V9 JetBrains Mono', monospace;
-  font-size: 10.5px;
+  font-size: max(12px, 10.5px);
   letter-spacing: 2.5px;
   fill: #8e8d85;
 }
@@ -5773,10 +5787,15 @@
   stroke-width: 2;
 }
 .v9-home .bc-hint {
+  pointer-events: none;
+  white-space: nowrap;
+  position: absolute;
+  top: 0;
+  right: 0;
   font-family: 'V9 JetBrains Mono', monospace;
-  font-size: 9.5px;
-  letter-spacing: 2px;
-  fill: #9a998f;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: #9a998f;
   transition: opacity 0.5s ease;
 }
 .v9-home .bc.used .bc-hint {
@@ -5808,7 +5827,7 @@
 }
 .v9-home .bc-val {
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: max(12px, 0.68rem);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -6127,7 +6146,7 @@
   align-items: center;
   gap: 0.6rem;
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: max(12px, 0.72rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -6178,14 +6197,14 @@
   left: calc(var(--h) / 36 * 100%);
   transform: translateX(-50%);
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: max(12px, 0.66rem);
   letter-spacing: 0.08em;
   color: var(--ink-3);
 }
-.v9-home .clk-n:first-of-type {
+.v9-home .clk-n--start {
   transform: none;
 }
-.v9-home .clk-n:last-of-type {
+.v9-home .clk-n--end {
   transform: translateX(-100%);
 }
 .v9-home .clk-band {
@@ -6215,7 +6234,7 @@
   top: -15px;
   font-style: normal;
   font-family: var(--mono);
-  font-size: 0.62rem;
+  font-size: max(12px, 0.62rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -6257,7 +6276,7 @@
 }
 .v9-home .clk-k {
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: max(12px, 0.66rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -6364,7 +6383,7 @@
     padding-right: 0;
   }
   .v9-home .clk-band em {
-    font-size: 0.56rem;
+    font-size: max(12px, 0.56rem);
     letter-spacing: 0.08em;
   }
 }
@@ -6598,7 +6617,7 @@
 .v9-home .clk-note {
   margin-left: auto;
   font-family: var(--mono);
-  font-size: 0.6rem;
+  font-size: max(12px, 0.6rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #9a998f;
@@ -7160,7 +7179,7 @@
   }
   .v9-home .hero-two .pf-band {
     font-weight: 600 !important;
-    font-size: 11px !important;
+    font-size: max(12px, 11px) !important;
     letter-spacing: 0.09em !important;
     padding: 4px 6px !important;
   }
@@ -7217,7 +7236,7 @@
 .v9-home .clk-note,
 .v9-home .fld-opt {
   color: var(--ink-3) !important;
-  font-size: max(11px, 0.7rem) !important;
+  font-size: max(12px, max(11px, 0.7rem)) !important;
 }
 .v9-home .g-dark .av-img {
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22);
@@ -7333,7 +7352,7 @@
 /* ═══ NOTES · n1 · numbered sources; a small note opens beside the number ═══ */
 .v9-home sup.fn {
   position: relative;
-  font-size: 0.62em;
+  font-size: max(12px, 0.62em);
   line-height: 0;
   vertical-align: 0.62em;
   margin-left: 0.08em;
@@ -7402,7 +7421,7 @@
 }
 .v9-home .fn-pop-n {
   display: block;
-  font: 500 0.68rem var(--mono);
+  font: 500 max(12px, 0.68rem) var(--mono);
   letter-spacing: 0.1em;
   opacity: 0.6;
   margin-bottom: 0.3rem;
@@ -7531,7 +7550,7 @@
 .v9-home .ear-t span {
   white-space: nowrap;
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: max(12px, 0.66rem);
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -7642,7 +7661,7 @@
   display: none;
   margin-top: 1rem;
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: max(12px, 0.66rem);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--ink-3);

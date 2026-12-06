@@ -9,7 +9,7 @@ const post = (await fetchPosts()).find((post) => post.permalink === 'blog/sevent
   title={post.title}
   summary={post.excerpt || ''}
   category={post.category?.title || 'Hiring strategy'}
-  cover={{ issue: 'Field note', value: '17.6', caption: 'interviews for every technical hire' }}
+  cover={{ issue: 'Field note', value: '17.6', caption: 'candidates interviewed per technical hire' }}
 >
   <AuthorBlock
     slot="author"

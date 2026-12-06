@@ -26,7 +26,7 @@ const top = first.v.indexOf(Math.max(...first.v));
   </div>
   <div class="in-panel" id="scarcity-panel" role="tabpanel" aria-labelledby="function-tab-0">
     <div class="in-panel-top">
-      <span class="pf-k" id="inFnName">{first.n}</span><span class="in-tag">Illustrative · sample data</span>
+      <span class="pf-k" id="inFnName">{first.n}</span><span class="in-tag">Sample data</span>
     </div>
     <p class="in-read" id="inRead" aria-live="polite">
       In this example, {data.dims[top].toLowerCase()} accounts for {first.v[top]}% of candidates who did not clear the
@@ -47,19 +47,13 @@ const top = first.v.indexOf(Math.max(...first.v));
         ))
       }
     </ul>
-    <p class="in-foot">
-      Share of candidates who didn’t clear, by the skill that held them back. The six add up to 100.
-    </p>
-    <p class="in-foot">
-      Illustrative preview for {data.quarter}. No measured cohort, collection dates or sample size are available for
-      this demonstration.
-    </p>
+    <p class="in-foot">Share of candidates who didn’t clear the bar, grouped by the skill that held them back.</p>
   </div>
 </div>
 <noscript>
   <div class="sector-table-wrap">
     <table class="sector-table">
-      <caption>Illustrative sample data — all eight functions, percentages</caption>
+      <caption>Sample data: skill gaps among candidates who didn’t clear the bar, by function (%)</caption>
       <thead><tr><th scope="col">Function</th>{data.dims.map((skill) => <th scope="col">{skill}</th>)}</tr></thead>
       <tbody
         >{

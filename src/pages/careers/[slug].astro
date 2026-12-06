@@ -1,4 +1,5 @@
 ---
+import HiringSteps from '~/components/careers/HiringSteps.astro';
 import V9Layout from '~/layouts/V9Layout.astro';
 import Content from '~/components/v9/content/Content.astro';
 import { publicLinks } from '~/data/v9/preview-links';
@@ -13,12 +14,15 @@ const { role } = Astro.props;
 const DIM = CAREER_DIMENSIONS;
 const rows = role.w.map((w, i) => ({ n: DIM[i], w }));
 const mx = Math.max(...role.w);
-const top = rows.find((row) => row.w === mx)!.n;
+const topCriteria = rows.filter((row) => row.w === mx).map((row) => row.n);
+const topNames = new Intl.ListFormat('en-IN', { type: 'conjunction' }).format(topCriteria);
+const topSummary = topCriteria.length === 1 ? `${topNames} carries ${mx}%` : `${topNames} each carry ${mx}%`;
+const entryLevel = role.type === 'Internship' || role.exp === 'Entry level';
 const metaDesc = `${role.blurb} ${role.loc}, ${role.mode.toLowerCase()}, ${role.exp}, with the scorecard published before you apply.`;
 ---
 
 <V9Layout
-  title={`${role.title} — tribera`}
+  title={`${role.title} | Tribera`}
   description={metaDesc}
   headerLinkOverrides={publicLinks}
   footerLinkOverrides={publicLinks}
@@ -37,12 +41,12 @@ const metaDesc = `${role.blurb} ${role.loc}, ${role.mode.toLowerCase()}, ${role.
               ><span>{role.mode}</span><span>{role.exp}</span><span>1 position</span>
             </div>
             <div class="btns" style="margin-top:clamp(24px,2.8vw,34px)">
-              <a href="#apply" class="btn btn--light">Apply for this role</a>
-              <a href="#scored" class="btn btn--wire">What we score</a>
+              <a href="#apply" class="btn btn--light" data-open-careers-apply>Apply for this role</a>
+              <a href="#scored" class="careers-link">What we assess <span aria-hidden="true">›</span></a>
             </div>
           </div>
           <div class="jd__card">
-            <p class="feat__k">Your scorecard, before you apply</p>
+            <p class="feat__k">Scorecard for this role</p>
             <div class="cmpw">
               <span class="feat__glint"></span>
               <div class="cmpw__g">
@@ -61,8 +65,7 @@ const metaDesc = `${role.blurb} ${role.loc}, ${role.mode.toLowerCase()}, ${role.
                 }
               </div>
               <p class="cmpw__ft">
-                <b>{top} carries {mx}%</b> in this role. You will be scored on all six, and you will see the numbers whether
-                or not we make an offer.
+                <b>{topSummary}</b> of the assessment. You receive scores and feedback on all six criteria.
               </p>
             </div>
           </div>
@@ -85,18 +88,22 @@ const metaDesc = `${role.blurb} ${role.loc}, ${role.mode.toLowerCase()}, ${role.
       </div>
     </section>
     <section class="wrap band" id="scored">
-      <div class="shead" style="grid-template-columns:1fr;text-align:center;justify-items:center;gap:8px">
+      <div class="shead">
         <div>
           <p class="eyebrow eyebrow--red" data-v9-reveal>What we score</p>
-          <h2 class="h2" data-v9-reveal style="--d:60ms;max-width:none;text-align:center">
-            Six dimensions, and what each means here.
-          </h2>
+          <h2 class="h2" data-v9-reveal style="--d:60ms">Six criteria, weighted for this role.</h2>
         </div>
-        <p class="dek" data-v9-reveal style="--d:100ms;max-width:none;text-align:center">
-          Weighted for this role, agreed before anyone interviews.
-          <b>The line under each one is roughly the question you will get.</b>
+        <p class="dek" data-v9-reveal style="--d:100ms">
+          The weights are set before interviews. Each description explains the evidence we look for.
         </p>
       </div>
+      <p class="jd__evidence">
+        {
+          entryLevel
+            ? 'You can use examples from coursework, personal projects, volunteering or other jobs. Explain your contribution and the result; keep confidential material private.'
+            : 'Explain your own contribution, the decisions you made and the result. Use figures or examples you can discuss without sharing confidential material.'
+        }
+      </p>
       <div class="scs" data-v9-reveal style="--d:140ms">
         {
           rows.map((d) => (
@@ -130,98 +137,62 @@ const metaDesc = `${role.blurb} ${role.loc}, ${role.mode.toLowerCase()}, ${role.
             <p class="jd__k">Nice to have</p><ul class="jd__l jd__l--soft">
               {role.nice.map((x) => <li>{x}</li>)}
             </ul>
-            <p class="jd__note">
-              Nice to have means nice to have. Nobody has been rejected here for a missing line in this column.
-            </p>
+            <p class="jd__note">These are useful additions to the core requirements above.</p>
           </div>
         </div>
       </div>
     </section>
     <section class="cand band" id="process">
       <div class="wrap">
-        <div class="shead" style="grid-template-columns:1fr;text-align:center;justify-items:center;gap:8px">
+        <div class="shead">
           <div>
-            <p class="eyebrow eyebrow--red" data-v9-reveal>The process</p>
-            <h2 class="h2" data-v9-reveal style="--d:60ms;max-width:none;text-align:center">
-              Two weeks, four steps, no surprises.
+            <p class="eyebrow" data-v9-reveal>The process</p><h2 class="h2" data-v9-reveal style="--d:60ms">
+              Four steps, about two weeks.
             </h2>
           </div>
-          <p class="dek" data-v9-reveal style="--d:100ms;max-width:none;text-align:center">
-            The same process we ask clients to pay for.
-            <b>If we ran a worse one for ourselves you would be right to notice.</b>
-          </p>
+          <p class="dek" data-v9-reveal style="--d:100ms">The same steps for every role, with written feedback.</p>
         </div>
-        <div class="hsteps" data-v9-reveal style="--d:140ms">
-          <div class="hs">
-            <span class="hs__d">Within 3 days</span><p class="hs__t">A reply either way</p>
-            <p class="hs__x">Including a no, with a reason.</p>
-          </div>
-          <div class="hs">
-            <span class="hs__d">45 minutes</span><p class="hs__t">One conversation</p>
-            <p class="hs__x">
-              With someone who has done the work you would be doing. Questions from your CV, not from a list.
-            </p>
-          </div>
-          <div class="hs">
-            <span class="hs__d">Same week</span><p class="hs__t">Your scores, shared</p>
-            <p class="hs__x">
-              Against the six above, weakest dimension named.
-              <b>Yours whether or not we make an offer.</b>
-            </p>
-          </div>
-          <div class="hs hs--end">
-            <span class="hs__d">Two weeks</span><p class="hs__t">A decision</p>
-            <p class="hs__x">One panel round, then an answer. No take-home that eats your weekend.</p>
-          </div>
-        </div>
+        <HiringSteps />
       </div>
     </section>
     <section class="trust band" id="apply">
       <div class="wrap">
         <div class="sub">
           <p class="sub__k">Apply</p>
-          <p class="sub__h">Send us the CV and one paragraph.</p>
+          <h2 class="sub__h">Send your CV and a short note.</h2>
           <p class="sub__s">{role.prompt}</p>
           <div class="btns">
             <a
               class="btn"
               href={`mailto:careers@tribera.ai?subject=${encodeURIComponent(`Application: ${role.title}`)}`}
-              data-open-careers-apply>Apply for this role &rarr;</a
+              data-open-careers-apply>Apply for this role</a
             >
           </div>
-          <p class="apply__fine">
-            CV and paragraph in the application form · <b>a reply within three days, either way</b> · read by a person, not
-            a filter
-          </p>
+          <p class="apply__fine">PDF, DOC or DOCX up to 10 MB · A reply within three days, either way.</p>
         </div>
-        <p class="trust__ft">
-          Not quite this role? <a href="/careers">The others are here</a>, and writing anyway is fine if you are
-          specific about what you would want to own.
-        </p>
+        <p class="trust__ft"><a href="/careers">See the other open roles</a>.</p>
       </div>
     </section>
-    <section class="band band--w" id="contact">
-      <div class="wrap" style="text-align:center">
-        <p class="eyebrow eyebrow--red" data-v9-reveal>Either way</p>
-        <h2 class="h2" data-v9-reveal style="--d:60ms;max-width:none;text-align:center">Someone will write back.</h2>
-        <p class="dek" data-v9-reveal style="--d:100ms;max-width:none;text-align:center">
-          That is the whole promise of this page, and it is the one thing we would be most embarrassed to get wrong. <b
-            >Silence isn’t a process.</b
+    <section class="band band--w careers-close" id="contact">
+      <div class="wrap">
+        <div class="shead">
+          <h2 class="h2" data-v9-reveal>See what else is open.</h2><p class="dek" data-v9-reveal style="--d:60ms">
+            Every role includes its responsibilities, requirements and scorecard.
+          </p>
+        </div>
+        <div class="btns" data-v9-reveal style="--d:110ms">
+          <a href="/careers" class="btn btn--dark">See all roles</a><a href="/contact" class="careers-link"
+            >Ask a question <span aria-hidden="true">›</span></a
           >
-        </p>
-        <div class="btns" data-v9-reveal style="--d:110ms;justify-content:center">
-          <a href="/careers" class="btn btn--dark">See all roles</a>
-          <a href="/contact" class="btn btn--ghost">Ask a question</a>
         </div>
       </div>
     </section>
 
-    <dialog id="careersApplyModal" class="apm" aria-labelledby="application-title">
+    <dialog id="careersApplyModal" class="apm tf" aria-labelledby="application-title">
       <div class="apply apm__panel">
-        <button id="closeCareersApplyModal" class="apm__x" type="button" aria-label="Close">&times;</button>
-        <p class="apply__k">Apply</p>
-        <h2 class="apply__h" id="application-title">Apply for {role.title}</h2>
-        <p class="apply__s">Share your details and resume. Every application is read by a person, not a filter.</p>
+        <button id="closeCareersApplyModal" class="apm__x tf-close" type="button" aria-label="Close application"
+          >&times;</button
+        >
         <form
           id="careersApplyForm"
           class="apply__form"
@@ -229,17 +200,34 @@ const metaDesc = `${role.blurb} ${role.loc}, ${role.mode.toLowerCase()}, ${role.
           method="POST"
           enctype="multipart/form-data"
         >
+          <div class="tf-head">
+            <div>
+              <p class="tf-eyebrow">Application</p><h2 class="tf-title" id="application-title">{role.title}</h2><p
+                class="tf-intro"
+              >
+                Send your details and CV. We’ll reply within three days.
+              </p>
+            </div>
+          </div>
           <input type="hidden" name="job_title" value={role.title} />
           <input type="hidden" name="job_slug" value={role.slug} />
           <input type="hidden" name="department" value={role.dept} />
           <input type="hidden" name="form_loaded_at" value="" data-form-loaded-at />
           <input type="checkbox" name="botcheck" class="apm__hp" tabindex="-1" aria-hidden="true" />
-          <div class="apm__fields">
-            <div class="apm__grid">
-              <label>Full name *<input class="apply__url" type="text" name="name" autocomplete="name" required /></label
+          <div class="apm__fields tf-stack">
+            <div class="tf-row">
+              <label class="tf-field"
+                ><span>Your name</span><input
+                  class="apply__url"
+                  type="text"
+                  name="name"
+                  autocomplete="name"
+                  required
+                  autofocus
+                /></label
               >
-              <label
-                >Email address *<input
+              <label class="tf-field"
+                ><span>Email address</span><input
                   class="apply__mail"
                   type="email"
                   name="email"
@@ -247,20 +235,44 @@ const metaDesc = `${role.blurb} ${role.loc}, ${role.mode.toLowerCase()}, ${role.
                   required
                 /></label
               >
-              <label>Mobile number<input class="apply__url" type="tel" name="mobile" autocomplete="tel" /></label>
-              <label
-                >Current company<input
-                  class="apply__url"
-                  type="text"
-                  name="current_company"
-                  autocomplete="organization"
-                /></label
-              >
-              <label>LinkedIn URL<input class="apply__url" type="url" name="linkedin" autocomplete="url" /></label>
-              <label
-                >Anything you would like us to know?<textarea class="apm__ta" name="note" rows="3"></textarea></label
-              >
             </div>
+            <label class="tf-field"
+              ><span>Your note <span class="tf-optional">(optional)</span></span><textarea
+                class="apm__ta"
+                name="note"
+                rows="3"></textarea><span class="tf-help">{role.prompt}</span></label
+            >
+            <details class="careers-extra">
+              <summary>Additional details <span class="tf-optional">(optional)</span></summary>
+              <div class="tf-stack">
+                <div class="tf-row">
+                  <label class="tf-field"
+                    ><span>Mobile number <span class="tf-optional">(optional)</span></span><input
+                      class="apply__url"
+                      type="tel"
+                      name="mobile"
+                      autocomplete="tel"
+                    /></label
+                  >
+                  <label class="tf-field"
+                    ><span>Current company <span class="tf-optional">(optional)</span></span><input
+                      class="apply__url"
+                      type="text"
+                      name="current_company"
+                      autocomplete="organization"
+                    /></label
+                  >
+                </div>
+                <label class="tf-field"
+                  ><span>LinkedIn URL <span class="tf-optional">(optional)</span></span><input
+                    class="apply__url"
+                    type="url"
+                    name="linkedin"
+                    autocomplete="url"
+                  /></label
+                >
+              </div>
+            </details>
             <input
               type="file"
               id="careersResumeInput"
@@ -268,24 +280,23 @@ const metaDesc = `${role.blurb} ${role.loc}, ${role.mode.toLowerCase()}, ${role.
               accept=".pdf,.doc,.docx"
               class="apm__hp"
               tabindex="-1"
-              aria-label="Resume"
+              aria-label="CV"
             />
-            <p id="careersFileName" class="apm__fn" aria-live="polite"></p>
-            <p id="careersErrorMsg" class="apm__err hidden" role="alert"></p>
+            <p id="careersFileName" class="apm__fn tf-help" aria-live="polite"></p>
+            <p id="careersErrorMsg" class="apm__err tf-error hidden" role="alert"></p>
           </div>
-          <div class="apply__row apply__row--2 apm__actions">
-            <button type="button" id="careersUploadBtn" class="apply__file">Upload Resume *</button>
-            <button type="submit" id="careersSubmitBtn" class="apply__go" disabled
-              >Submit Application<span class="apply__ar">&rarr;</span></button
-            >
+          <div class="tf-footer apm__actions">
+            <p class="tf-help">CV required. PDF, DOC or DOCX, up to 10 MB.</p>
+            <div class="tf-actions">
+              <button type="button" id="careersUploadBtn" class="tf-button tf-secondary">Choose CV</button>
+              <button type="submit" id="careersSubmitBtn" class="tf-button" disabled>Send application</button>
+            </div>
+            <p class="tf-privacy"><a href="/privacy">Privacy policy</a></p>
           </div>
         </form>
-        <div id="careersSuccessMessage" class="apm__ok hidden" role="status" tabindex="-1">
-          <span class="apm__okic">&#10003;</span>
-          <h3 class="apply__h">Application Submitted</h3>
-          <p class="apply__s">
-            Thanks for applying. Our team will review your application and get back to you if there is a fit.
-          </p>
+        <div id="careersSuccessMessage" class="apm__ok tf-success hidden" role="status" tabindex="-1">
+          <h3 class="tf-title">Application received.</h3>
+          <p class="tf-intro">We’ll reply within three days, either way.</p>
         </div>
       </div>
     </dialog>

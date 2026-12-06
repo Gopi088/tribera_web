@@ -2,11 +2,12 @@ import { validateFields } from '../../../scripts/v9/form-validation';
 /** Private sample request: server-issued identity, explicit delivery confirmation. */
 const form = document.querySelector<HTMLFormElement>('[data-sample-form]');
 if (form) {
+  const root = form.closest<HTMLElement>('[data-sample-root]') || form.parentElement!;
   const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
   const status = form.querySelector<HTMLElement>('[data-sample-status]')!;
   const error = form.querySelector<HTMLElement>('#swErr')!;
-  const done = document.querySelector<HTMLElement>('#swDone')!;
-  const native = document.querySelector<HTMLElement>('.v9-sample .sw-native')!;
+  const done = root.querySelector<HTMLElement>('#swDone')!;
+  const native = root.querySelector<HTMLElement>('.sw-native')!;
   const fields = ['name', 'email', 'company'].map((name) => form.elements.namedItem(name) as HTMLInputElement);
   let credentials: { request_token: string; form_loaded_at: string; ready_at?: number } | undefined;
   let preparing: Promise<void> | undefined;
@@ -38,7 +39,7 @@ if (form) {
         !result.form_loaded_at
       ) {
         throw new Error(
-          result.message || 'The request form is unavailable. Please try again or use the alternative form below.'
+          result.message || 'The request form is unavailable. Please try again or use the request link below.'
         );
       }
       credentials = {
@@ -101,7 +102,7 @@ if (form) {
       }
       if (response.ok && result.success === true) {
         form.hidden = true;
-        document.querySelector<HTMLElement>('[data-sample-header]')!.hidden = true;
+        root.querySelector<HTMLElement>('[data-sample-header]')!.hidden = true;
         done.hidden = false;
         done.focus();
         stopped = true;

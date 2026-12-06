@@ -36,3 +36,7 @@ Current release scope, independent Claude reviews and verification boundaries ar
 ## Deployment
 
 The repo includes deployment support for Docker, Nginx, Netlify, and Vercel. Check the root config files for the environment you want to use.
+
+The website uses the shared indexing policy. Netlify supplies `CONTEXT` automatically; manual production builds need `CONTEXT=production` and `URL=https://www.tribera.ai`. Local, preview, Netlify-hosted and unknown build environments use `noindex, nofollow`. Production retains each page’s indexing restrictions and canonical URLs.
+
+Run `node --test tests/site-indexing.test.mjs` to verify five deployment environments against actual builds. The generated pages and metadata results are saved under `artifacts/site-indexing/`.

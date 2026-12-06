@@ -17,8 +17,8 @@ try {
   const visit = (route) => page.goto(base + route, { waitUntil: 'domcontentloaded' });
   await visit('/blog');
   assert.equal(await page.locator('.posts .post').count(), 8);
-  assert.equal(await page.locator('.feat').getAttribute('href'), '/blog/seventeen-interviews-one-hire');
-  const featuredTime = (await page.locator('.feat__min').textContent()).trim();
+  assert.equal(await page.locator('[data-latest-note]').getAttribute('href'), '/blog/seventeen-interviews-one-hire');
+  const featuredTime = (await page.locator('.post__reading').first().textContent()).trim();
   const listed = await page
     .locator('.post')
     .evaluateAll((posts) =>
@@ -43,23 +43,22 @@ try {
     assert.equal(response.status(), 200);
     assert.equal(await page.locator('h1').count(), 1);
   }
-  for (const route of ['/blog/seventeen-interviews-one-hire', '/intelligence']) {
-    await visit(route);
-    const section = page.locator(route === '/intelligence' ? '#start' : '#subscribe');
-    assert.equal(await section.locator('input[type=email]').count(), 0, 'no active-looking unavailable subscription');
-    const link = section.locator('a[href="/blog#sub"]');
-    assert.equal(await link.count(), 1);
-    await link.click();
-    await page.waitForURL('**/blog#sub', { waitUntil: 'domcontentloaded' });
-    assert.equal(await page.locator('#subscribeForm').count(), 1);
-  }
   await page.route('**/.netlify/functions/site-inquiry', (route) => {
     assert.match(route.request().postData(), /newsletter/);
     return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true }) });
   });
-  await page.locator('#subscribeForm [name=email]').fill('review@example.com');
-  await page.locator('#subscribeForm button').click();
-  await page.waitForFunction(() => document.querySelector('#subscribeStatus').textContent.includes('Thanks'));
+  for (const route of ['/blog/seventeen-interviews-one-hire', '/intelligence', '/blog']) {
+    await visit(route);
+    const form = page.locator('[data-newsletter-form]');
+    assert.equal(await form.count(), 1, `${route}: shared quarterly-note form`);
+    await form.locator('[name=email]').fill('review@example.com');
+    await form.locator('[type=submit]').click();
+    await page.waitForFunction(() =>
+      document.querySelector('[data-newsletter-status]')?.textContent.includes('Request received')
+    );
+    assert.equal(await form.isVisible(), false, 'Successful request replaces the form with confirmation');
+    assert.equal(await page.locator('[data-newsletter-status]').evaluate((el) => el === document.activeElement), true);
+  }
   await visit('/intelligence');
   assert.match(await page.locator('#inRead').textContent(), /In this example/);
   await page.locator('.in-fn').nth(2).click();
@@ -67,17 +66,17 @@ try {
   await visit('/about');
   assert.match((await page.locator('.hx-side b').textContent()).replace(/\s+/g, ' '), /belong here\?/);
   await visit('/contact');
-  assert.match(await page.locator('#offices h2').textContent(), /Two offices/);
+  assert.match(await page.locator('#offices h2').textContent(), /Our offices/);
   assert.equal(await page.locator('.ct-off > div').count(), 3, 'two offices and a general contact channel');
   await visit('/careers');
-  assert.equal((await page.locator('main').innerText()).match(/filter coffee/g)?.length, 1);
+  assert.equal(await page.locator('#roleOptions [role=option]').count(), 7, 'All role scorecards remain available');
   await visit('/candidates');
   assert.equal(await page.locator('.candidate-demo-label').isVisible(), true);
   assert.equal(await page.locator('footer').getByText('Our numbers', { exact: true }).count(), 0);
   await visit('/privacy');
   const dates = await page.locator('.legal-date').allTextContents();
-  assert.match(dates[0], /Content last revised: 27 July 2025/);
-  assert.match(dates[1], /Page presentation updated:/);
+  assert.equal(dates.length, 1);
+  assert.match(dates[0], /Last updated: 6 December 2026/);
   assert.deepEqual(errors, []);
   console.log(
     `${engine}: publication discovery/metadata, related destinations, notification journey (mocked), sample context, office removal, About spacing and legal date hierarchy passed.`

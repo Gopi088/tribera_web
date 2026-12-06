@@ -25,7 +25,7 @@
   --card-r: 14px;
   --shadow-h: 0 20px 44px -22px rgba(19, 19, 19, 0.22);
   --shadow-d: 0 40px 90px -40px rgba(0, 0, 0, 0.7);
-  --wrap: 1160px;
+  --wrap: var(--site-wrap);
   --pad: clamp(22px, 5vw, 72px);
 }
 :where(.v9-editorial-bfsi) * {
@@ -123,7 +123,7 @@
 
 :where(.v9-editorial-bfsi) .eyebrow {
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: max(12px, 0.7rem);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -591,7 +591,7 @@
 }
 :where(.v9-editorial-bfsi) .pf-k {
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: max(12px, 0.66rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -636,18 +636,18 @@
   padding: clamp(48px, 7vw, 104px) 0 clamp(34px, 4vw, 56px);
 }
 :where(.v9-editorial-bfsi) .hx--c .hx-h {
-  font-size: clamp(2.3rem, 5vw, 4rem);
+  font-size: clamp(2.3rem, 4.2vw, 3.4rem);
   line-height: 1.04;
   max-width: 20ch;
 }
 :where(.v9-editorial-bfsi) .hx--c .lead {
-  max-width: 56ch;
+  max-width: 35.5rem;
   margin-top: 1.3rem;
 }
 :where(.v9-editorial-bfsi) .hx--c .hx-c-g {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: clamp(20px, 4vw, 60px);
+  gap: clamp(32px, 5vw, 96px);
   align-items: end;
 }
 @media (max-width: 860px) {
@@ -694,7 +694,7 @@
 :where(.v9-editorial-bfsi) .ab-k {
   display: block;
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: max(12px, 0.66rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -745,7 +745,7 @@
 :where(.v9-editorial-bfsi) .ix-bars li b {
   font-family: var(--mono);
   font-weight: 500;
-  font-size: 0.72rem;
+  font-size: max(12px, 0.72rem);
   text-align: right;
   color: var(--ink-2);
 }
@@ -831,7 +831,7 @@
   align-items: center;
   gap: 0.55em;
   font-family: var(--mono);
-  font-size: 0.62rem;
+  font-size: max(12px, 0.62rem);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--pw);
@@ -898,7 +898,7 @@
 :where(.v9-editorial-bfsi) .ix-cbars b {
   font-family: var(--mono);
   font-weight: 500;
-  font-size: 0.72rem;
+  font-size: max(12px, 0.72rem);
   color: var(--pw);
   text-align: right;
   display: grid;
@@ -1126,7 +1126,7 @@
 }
 :where(.v9-editorial-bfsi) .ix-roles span {
   font-family: var(--mono);
-  font-size: 0.64rem;
+  font-size: max(12px, 0.64rem);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--pw2);
@@ -1433,7 +1433,7 @@
 }
 @media (min-width: 861px) {
   :where(.v9-editorial-bfsi) .hx--c .hx-c-g {
-    grid-template-columns: minmax(0, 1fr) 380px !important;
+    grid-template-columns: minmax(0, 1fr) clamp(356px, 30vw, 420px) !important;
     align-items: start !important;
   }
   :where(.v9-editorial-bfsi) .hx--c .hx-c-g > aside {
@@ -1526,7 +1526,7 @@
 }
 :where(.v9-editorial-bfsi) sup.fn {
   position: relative;
-  font-size: 0.62em;
+  font-size: max(12px, 0.62em);
   line-height: 0;
   vertical-align: 0.62em;
   margin-left: 0.08em;
@@ -1648,11 +1648,18 @@
   .v9-editorial-bfsi .ix-breadcrumb--long .ix-current {
     flex-basis: 100%;
   }
+  .v9-editorial-bfsi .ix-breadcrumb--long .ix-crumb::after {
+    content: none;
+  }
 }
 
-/* Sector comparisons, role grids and questions share the wide marketing width. */
-@media (min-width: 1600px) {
-  .v9-editorial-bfsi > section:not(.start):not(.fn-sec) > .wrap {
-    max-width: 1440px;
+@media (min-width: 1024px) {
+  :where(.v9-editorial-bfsi) .hx--c > .wrap {
+    max-width: var(--site-hero-wrap);
   }
+}
+.v9-editorial-bfsi .ix-crumb::after {
+  content: '·';
+  display: inline-block;
+  margin-inline-start: 0.65em;
 }

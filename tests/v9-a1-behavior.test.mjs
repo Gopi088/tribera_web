@@ -35,8 +35,13 @@ try {
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
     await page.goto(base + '/__v9/services', { waitUntil: 'networkidle' });
-    assert.equal(await page.locator('.sv-door').count(), 4);
-    assert.equal(await page.locator('details.sv-acc').count(), 8);
+    assert.deepEqual(await page.locator('.sv-doors > .sv-door').evaluateAll((cards) => cards.map((card) => card.id)), [
+      'sv-perm',
+      'sv-contract',
+      'sv-iaas',
+    ]);
+    assert.equal(await page.locator('.sv-support-grid > .sv-door').count(), 2);
+    assert.equal(await page.locator('details.sv-acc').count(), 7);
     assert.equal(await page.locator('a.sv-tile').count(), 12);
     assert.equal(await page.locator('.sv-sym').count(), 9);
     assert.equal(await page.locator('.sv-recommendation').count(), 9);
@@ -89,11 +94,16 @@ try {
         });
       assert.ok(visible, 'Keyboard-selected phone choice must not be horizontally clipped');
       await page.locator('a.sv-tile[href="#sv-iaas"]').click();
-      assert.equal(await page.locator('#sv-iaas').getAttribute('open'), '');
+      assert.equal(new URL(page.url()).hash, '#sv-iaas');
+      assert.equal(await page.locator('#sv-iaas').isVisible(), true);
       await page.goto(base + '/__v9/services#sv-team', { waitUntil: 'networkidle' });
       assert.equal(await page.locator('#sv-team').getAttribute('open'), '');
     }
-    for (let i = 0; i < 8; i++) {
+    const interviewDetails = page.locator('#sv-iaas .sv-door-details');
+    await interviewDetails.locator('summary').click();
+    assert.equal(await interviewDetails.getAttribute('open'), '');
+    assert.equal(await interviewDetails.locator('li').count(), 4);
+    for (let i = 0; i < 7; i++) {
       const detail = page.locator('details.sv-acc').nth(i);
       if ((await detail.getAttribute('open')) === null) await detail.locator('summary').click();
       assert.equal(await detail.getAttribute('open'), '');

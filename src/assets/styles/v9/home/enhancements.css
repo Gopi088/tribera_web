@@ -117,7 +117,7 @@
   }
 }
 .v9-home .v9-client-strip .v9-eyebrow {
-  font: 400 0.6875rem var(--mono);
+  font: 400 max(12px, 0.6875rem) var(--mono);
   letter-spacing: 0.14em;
 }
 .v9-home .v9-client-strip .v9-client-track li {

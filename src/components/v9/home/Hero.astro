@@ -2895,13 +2895,13 @@ import { v9Href } from '~/data/v9/routes';
             </div><div class="hc-right"><span class="hc-pill hc-rej">Reject</span><span class="hc-val">24</span></div>
           </div>
         </div>
-        <a class="hc-sample" href={v9Href('/__v9/sample-write-up', Astro.url.pathname)}
-          >Each of the three comes with a write-up. <b>Request a sample&nbsp;›</b></a
+        <a class="hc-sample" href={v9Href('/__v9/sample-write-up', Astro.url.pathname)} data-sample-open
+          >Every candidate comes with a write-up. <b>Get a sample&nbsp;›</b></a
         >
       </aside>
     </div>
   </div>
-  <a class="hero-cue" href="#proof" data-home-reveal style="--d:320ms" aria-label="How we score"
+  <a id="home-hero-ready" class="hero-cue" href="#proof" data-home-reveal style="--d:320ms" aria-label="How we score"
     ><span class="hero-cue-k">How we score</span><span class="hero-cue-ln"><i></i></span></a
   >
 </header>

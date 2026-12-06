@@ -59,17 +59,25 @@ console.log(
 );
 
 const index = fs.readFileSync(path.join(root, 'blog/index.html'), 'utf8');
-const feature = index.match(/<a\b(?=[^>]*\bclass="feat")(?=[^>]*\bhref="([^"]+)")[^>]*>[\s\S]*?<\/a>/);
-assert.ok(feature, 'Blog has a featured article');
-const featuredRoute = feature[1].replace(/^\//, '').replace(/\/$/, '');
-const article = fs.readFileSync(path.join(root, featuredRoute, 'index.html'), 'utf8');
-const readTime = feature[0].match(/(\d+ min) read/)?.[1];
-assert.ok(readTime, 'Featured card has computed reading time');
-assert.ok(article.includes(readTime + ' read'), 'Featured card matches its actual article');
+const anchors = [...index.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)];
+const attribute = (text, name) => {
+  const match = text.match(new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`));
+  return match?.[1] ?? match?.[2] ?? match?.[3];
+};
+const latest = anchors.find((match) => /\bdata-latest-note\b/.test(match[1]));
+const firstPost = anchors.find((match) => attribute(match[1], 'class')?.split(/\s+/).includes('post'));
+assert.ok(latest && firstPost, 'Blog exposes the latest article and its archive entry');
+const latestHref = attribute(latest[1], 'href');
+assert.equal(latestHref, attribute(firstPost[1], 'href'), 'Hero opens the first published article');
+const latestRoute = latestHref.replace(/^\//, '').replace(/\/$/, '');
+const article = fs.readFileSync(path.join(root, latestRoute, 'index.html'), 'utf8');
+const readTime = firstPost[2].match(/(\d+ min) read/)?.[1];
+assert.ok(readTime, 'Archive entry has computed reading time');
+assert.ok(article.includes(readTime + ' read'), 'Archive reading time matches its actual article');
 assert.ok(!index.includes('2,00,000'), 'Published index number format is consistent');
 assert.ok(fs.existsSync(path.join(root, 'robots.txt')));
 assert.ok(fs.existsSync(path.join(root, 'sitemap-index.xml')));
-console.log('Featured read time, number format, robots.txt and generated sitemap passed');
+console.log('Latest article read time, number format, robots.txt and generated sitemap passed');
 
 for (const file of fs
   .readdirSync('src/pages/blog')

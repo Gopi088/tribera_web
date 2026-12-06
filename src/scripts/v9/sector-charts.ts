@@ -30,11 +30,12 @@ if (scope) {
     if (scroller.scrollWidth > scroller.clientWidth) {
       const tabBounds = tabs[index].getBoundingClientRect();
       const bounds = scroller.getBoundingClientRect();
+      const inset = industry ? 0 : parseFloat(getComputedStyle(scroller).paddingInlineStart) || 0;
       const offset =
-        tabBounds.left < bounds.left
-          ? tabBounds.left - bounds.left - 8
-          : tabBounds.right > bounds.right
-            ? tabBounds.left - bounds.left - 8
+        tabBounds.left < bounds.left + inset
+          ? tabBounds.left - bounds.left - (inset || 8)
+          : tabBounds.right > bounds.right - inset
+            ? tabBounds.left - bounds.left - (inset || 8)
             : 0;
       if (offset)
         scroller.scrollTo({ left: scroller.scrollLeft + offset, behavior: motion.matches ? 'auto' : 'smooth' });

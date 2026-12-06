@@ -28,7 +28,7 @@
   --display: 'V9 Fraunces', Georgia, serif;
   --body: 'V9 Inter Tight', system-ui, sans-serif;
   --mono: 'V9 JetBrains Mono', ui-monospace, monospace;
-  --wrap: 1160px;
+  --wrap: var(--site-wrap);
   --pad: clamp(22px, 5vw, 72px);
 }
 :where(.v9-services) * {
@@ -130,7 +130,7 @@
 
 :where(.v9-services) .eyebrow {
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: max(12px, 0.7rem);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -234,23 +234,61 @@
 :where(.v9-services) .start {
   position: relative;
   overflow: hidden;
+  padding-block: 80px;
 }
 :where(.v9-services) .start > .wrap {
   position: relative;
   z-index: 1;
 }
-:where(.v9-services) .start-head {
-  text-align: center;
+:where(.v9-services) .start-band {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) auto;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
   max-width: 760px;
   margin-inline: auto;
 }
-:where(.v9-services) .start .lead {
-  max-width: 46ch;
-  margin-inline: auto;
-  text-align: center;
+:where(.v9-services) .start-copy {
+  width: clamp(400px, 39vw, 480px);
+  max-width: 100%;
+  min-width: 0;
+}
+:where(.v9-services) .start-head {
+  text-align: left;
+}
+:where(.v9-services) .start .start-head h2 {
+  max-width: 22ch;
+  white-space: normal;
+  text-wrap: balance;
 }
 :where(.v9-services) .start .cta-row {
-  justify-content: center;
+  justify-content: flex-start;
+  margin-top: 0;
+}
+@media (max-width: 820px) {
+  :where(.v9-services) .start-copy {
+    width: 100%;
+  }
+  :where(.v9-services) .start-band {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    max-width: 600px;
+  }
+}
+@media (max-width: 640px) {
+  :where(.v9-services) .start {
+    padding-block: 56px;
+  }
+  :where(.v9-services) .start-band {
+    gap: 22px;
+  }
+  :where(.v9-services) .start .btn {
+    width: 100%;
+    min-height: 48px;
+    text-align: center;
+    justify-content: center;
+  }
 }
 
 :where(.v9-services) [data-rv] {
@@ -473,7 +511,7 @@
 }
 :where(.v9-services) .ls-k {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--pw2);
@@ -580,7 +618,7 @@
   gap: 6px;
   text-decoration: none;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -591,7 +629,7 @@
 }
 :where(.v9-services) .hero-cue-k {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -865,7 +903,7 @@
   gap: clamp(22px, 2.8vw, 48px);
   align-items: center;
   text-align: left;
-  max-width: 1080px;
+  max-width: var(--site-hero-wrap);
   width: 100%;
 }
 :where(.v9-services) .hero-two .eyebrow {
@@ -877,8 +915,13 @@
   font-size: clamp(1.8rem, 3.5vw, 2.9rem);
   line-height: 1.06;
 }
+:where(.v9-services) .hero-two h1 > .h1-a,
+:where(.v9-services) .hero-two h1 > .i {
+  display: block;
+  text-wrap: balance;
+}
 :where(.v9-services) .hero-two .lead {
-  max-width: 44ch;
+  max-width: 35.5rem;
   margin: 1.35rem 0 0;
 }
 :where(.v9-services) .hero-two .cta-row {
@@ -927,29 +970,14 @@
     white-space: nowrap;
   }
 }
-:where(.v9-services) .h1-br {
-  display: none;
-}
 @media (min-width: 1024px) {
   :where(.v9-services) .hero-copy {
     container-type: inline-size;
   }
   :where(.v9-services) .hero-two h1 {
     max-width: none;
-    font-size: min(2.9rem, 8.1cqi);
+    font-size: min(3.4rem, 8.1cqi);
   }
-  :where(.v9-services) .h1-br {
-    display: inline;
-  }
-  :where(.v9-services) .h1-a {
-    white-space: nowrap;
-  }
-}
-:where(.v9-services) .start-note {
-  margin: 1.1rem auto 0;
-  text-align: center;
-  font-size: 0.95rem;
-  color: var(--ink-2);
 }
 /* funnel conclusion at body size, not a second headline */
 /* hero card: ranked list with the bar drawn across */
@@ -997,7 +1025,7 @@
   display: block;
   font-family: var(--mono);
   font-weight: 600;
-  font-size: 0.74rem;
+  font-size: max(12px, 0.74rem);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--red);
@@ -1164,8 +1192,8 @@
 }
 /* ═══ v173 · PHONE HERO ═══ */
 @media (max-width: 1023px) {
-  :where(.v9-services) .h1-br {
-    display: inline;
+  :where(.v9-services) .hero-two .lead .nw {
+    white-space: nowrap;
   }
   :where(.v9-services) .hero-two h1,
   :where(.v9-services) .hero-two .lead,
@@ -1304,7 +1332,7 @@
 /* ═══ CANDIDATES · c1 ═══ */
 :where(.v9-services) .pf-k {
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: max(12px, 0.66rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -1357,79 +1385,66 @@
   position: relative;
   display: inline-block;
 }
-/* hero receipt */
+/* Hero service overview */
 :where(.v9-services) .sv-rc {
   background: #fff;
   border: 1px solid var(--line);
   border-radius: var(--card-r);
-  padding: 1.25rem 1.35rem 1.1rem;
+  overflow: hidden;
   text-align: left;
   position: relative;
 }
 :where(.v9-services) .sv-rc-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-bottom: 0.85rem;
-  border-bottom: 1px dashed var(--line-2);
+  padding: 20px 22px;
+  border-bottom: 1px solid var(--line);
 }
 :where(.v9-services) .sv-rc-top .pf-k {
   display: flex;
   align-items: center;
   gap: 0.5em;
 }
-:where(.v9-services) .sv-rc-n {
-  font-family: var(--mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.12em;
-  color: var(--ink-3);
-}
-:where(.v9-services) .sv-rc-dl {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.75rem 1.1rem;
-  margin: 1rem 0 0;
-}
-:where(.v9-services) .sv-rc-dl dt {
-  font-family: var(--mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-  padding-top: 0.2rem;
-  white-space: nowrap;
-}
-:where(.v9-services) .sv-rc-dl dd {
-  margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.4;
+:where(.v9-services) .sv-rc-service {
+  display: block;
+  padding: 22px;
   color: var(--ink);
+  text-decoration: none;
+  transition: background-color 160ms ease;
 }
-:where(.v9-services) .sv-rc-dl dd:nth-of-type(3) {
-  font-family: var(--display);
-  font-size: 1.5rem;
-  line-height: 1;
+:where(.v9-services) .sv-rc-service + .sv-rc-service {
+  border-top: 1px solid var(--line);
+}
+:where(.v9-services) .sv-rc-service strong {
+  display: block;
+  font-family: var(--body);
+  font-size: 1rem;
+  line-height: 1.35;
+  font-weight: 600;
+}
+:where(.v9-services) .sv-rc-service > span {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--ink-3);
+}
+:where(.v9-services) .sv-rc-service:hover,
+:where(.v9-services) .sv-rc-service:focus-visible {
+  background: var(--paper);
+}
+:where(.v9-services) .sv-rc-service:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -3px;
 }
 :where(.v9-services) .sv-rc-ft {
-  position: relative;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  min-height: 52px;
-  margin-top: 1.1rem;
-  padding-top: 0.85rem;
-  border-top: 1px dashed var(--line-2);
-  font-size: 0.8rem;
+  padding: 18px 22px;
+  border-top: 1px solid var(--line);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+:where(.v9-services) .sv-rc-ft a {
   color: var(--ink-3);
-}
-:where(.v9-services) .sv-st-host {
-  position: relative;
-  width: 128px;
-  height: 40px;
-  flex: none;
-}
-:where(.v9-services) .sv-rc .sv-stamp {
-  right: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 @media (max-width: 900px) {
   :where(.v9-services) .sv-rc {
@@ -1438,11 +1453,11 @@
     margin-inline: auto;
   }
 }
-@media (max-width: 400px) {
+@media (max-width: 600px) {
+  :where(.v9-services) .sv-rc-top,
+  :where(.v9-services) .sv-rc-service,
   :where(.v9-services) .sv-rc-ft {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.6rem;
+    padding: 18px;
   }
 }
 
@@ -1506,7 +1521,6 @@
   border: 1px solid var(--line-d);
   border-radius: var(--card-r);
   padding: 1.4rem 1.5rem 1.5rem;
-  min-height: 340px;
 }
 :where(.v9-services) .sv-rec .pf-k {
   color: var(--pw2);
@@ -1542,9 +1556,10 @@
 }
 :where(.v9-services) .sv-rec-steps a {
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 0.9rem;
-  align-items: center;
+  grid-template-columns: max-content minmax(0, 1fr);
+  grid-template-areas: 'step title' '. meta';
+  gap: 6px 14px;
+  align-items: baseline;
   padding: 0.85rem 1rem;
   border: 1px solid var(--line-d);
   border-radius: 10px;
@@ -1559,29 +1574,33 @@
   background: rgba(255, 255, 255, 0.03);
 }
 :where(.v9-services) .sv-rec-steps em {
+  grid-area: step;
   font-style: normal;
   font-family: var(--mono);
-  font-size: 0.6rem;
+  font-size: max(12px, 0.6rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--pw2);
 }
 :where(.v9-services) .sv-rec-steps b {
+  grid-area: title;
+  min-width: 0;
   font-weight: 500;
   font-size: 1rem;
 }
 :where(.v9-services) .sv-rec-steps span {
+  grid-area: meta;
+  min-width: 0;
   font-family: var(--mono);
-  font-size: 0.64rem;
+  font-size: max(12px, 0.64rem);
   letter-spacing: 0.08em;
   color: var(--pw2);
-  text-align: right;
+  text-align: left;
 }
 @media (max-width: 900px) {
   :where(.v9-services) .sv-rec {
     position: relative;
     top: 0;
-    min-height: 0;
   }
   :where(.v9-services) .sv-syms {
     display: flex;
@@ -1608,27 +1627,45 @@
 @media (max-width: 600px) {
   :where(.v9-services) .sv-rec-steps a {
     grid-template-columns: 1fr;
+    grid-template-areas: 'step' 'title' 'meta';
     gap: 0.25rem;
-  }
-  :where(.v9-services) .sv-rec-steps span {
-    text-align: left;
   }
 }
 
 /* 02 doors */
 :where(.v9-services) .sv-doors {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
   margin-top: clamp(30px, 4vw, 48px);
 }
 @media (max-width: 1100px) {
   :where(.v9-services) .sv-doors {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
+  }
+}
+:where(.v9-services) .sv-support {
+  margin-top: clamp(30px, 4vw, 48px);
+}
+:where(.v9-services) .sv-support-title {
+  font-family: var(--body);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  margin-bottom: 16px;
+}
+:where(.v9-services) .sv-support-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (min-width: 1101px) {
+  :where(.v9-services) .sv-support-grid {
+    max-width: calc((100% - 28px) * 2 / 3 + 14px);
   }
 }
 @media (max-width: 640px) {
-  :where(.v9-services) .sv-doors {
+  :where(.v9-services) .sv-support-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -1647,12 +1684,13 @@
 }
 :where(.v9-services) .sv-kind {
   font-family: var(--mono);
-  font-size: 0.62rem;
+  font-size: max(12px, 0.62rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-3);
 }
-:where(.v9-services) .sv-door h3 {
+:where(.v9-services) .sv-door h3,
+:where(.v9-services) .sv-door h4 {
   font-family: var(--display);
   font-weight: 400;
   font-size: 1.45rem;
@@ -1666,7 +1704,7 @@
 }
 :where(.v9-services) .sv-door dt {
   font-family: var(--mono);
-  font-size: 0.6rem;
+  font-size: max(12px, 0.6rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -1692,7 +1730,7 @@
 }
 :where(.v9-services) .sv-no {
   font-family: var(--mono);
-  font-size: 0.62rem;
+  font-size: max(12px, 0.62rem);
   letter-spacing: 0.12em;
   color: var(--ink-3);
 }
@@ -1728,8 +1766,48 @@
   gap: 0.4rem 0.9rem;
   padding-top: 1rem;
   font-family: var(--mono);
-  font-size: 0.64rem;
+  font-size: max(12px, 0.64rem);
   letter-spacing: 0.08em;
+  color: var(--ink-2);
+}
+:where(.v9-services) .sv-doors .sv-meta {
+  display: grid;
+}
+:where(.v9-services) .sv-door--support dl {
+  margin-bottom: 1.2rem;
+  flex: 1;
+  align-content: start;
+}
+:where(.v9-services) .sv-door--support {
+  padding: 1.1rem 1.2rem 1rem;
+}
+:where(.v9-services) .sv-door--support h4 {
+  font-size: 1.2rem;
+}
+:where(.v9-services) .sv-door--support .sv-perf {
+  margin-inline: -1.2rem;
+}
+:where(.v9-services) .sv-door-details {
+  margin-bottom: 1.2rem;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+:where(.v9-services) .sv-door-details summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--ink-2);
+}
+:where(.v9-services) .sv-door-details summary > span {
+  color: var(--ink);
+  transition: transform 0.2s ease;
+}
+:where(.v9-services) .sv-door-details[open] summary > span {
+  transform: rotate(45deg);
+}
+:where(.v9-services) .sv-door-details ul {
+  margin: 0.75rem 0;
+  padding-left: 1.2rem;
   color: var(--ink-2);
 }
 :where(.v9-services) .sv-hl {
@@ -1778,7 +1856,7 @@
 }
 :where(.v9-services) .sv-acc-m {
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: max(12px, 0.66rem);
   letter-spacing: 0.08em;
   color: var(--ink);
   display: grid;
@@ -1906,9 +1984,6 @@
     opacity 0.4s ease,
     transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-:where(.v9-services) .sv-tile--h i {
-  background: var(--red);
-}
 :where(.v9-services) .sv-tiles.in .sv-tile i {
   opacity: 1;
   transform: none;
@@ -1923,34 +1998,10 @@
 }
 :where(.v9-services) .sv-tile span {
   font-family: var(--mono);
-  font-size: 0.6rem;
+  font-size: max(12px, 0.6rem);
   letter-spacing: 0.06em;
   line-height: 1.45;
   color: var(--ink-3);
-}
-:where(.v9-services) .sv-tiles-k {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem 1.6rem;
-  margin-top: 1rem;
-  font-family: var(--mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.08em;
-  color: var(--ink-3);
-}
-:where(.v9-services) .sv-tiles-k span {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55em;
-}
-:where(.v9-services) .sv-tiles-k i {
-  width: 9px;
-  height: 9px;
-  border-radius: 2px;
-  background: var(--ink);
-}
-:where(.v9-services) .sv-tiles-k i.r {
-  background: var(--red);
 }
 :where(.v9-services) .sv-why {
   margin-top: clamp(40px, 5vw, 64px);
@@ -1968,15 +2019,15 @@
 :where(.v9-services) .g-white .proof-checks h3 {
   color: var(--ink);
 }
-:where(.v9-services) .sv-rc .sv-stamp span {
-  white-space: nowrap;
-}
 /* 05 story */
 :where(.v9-services) .sv-story {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   gap: clamp(30px, 5vw, 80px);
   align-items: start;
+}
+:where(.v9-services) .sv-story .eyebrow {
+  margin-bottom: clamp(14px, 1.6vw, 22px);
 }
 :where(.v9-services) .sv-story h2 {
   white-space: normal !important;
@@ -1997,11 +2048,7 @@
   color: var(--pw);
   margin-top: 1.1em;
 }
-:where(.v9-services) .sv-story-b p.sv-story-o {
-  font-family: var(--display);
-  font-size: clamp(1.4rem, 2.1vw, 1.8rem);
-  line-height: 1.3;
-  color: #fff;
+:where(.v9-services) .sv-story-b > p:first-child {
   margin-top: 0;
 }
 :where(.v9-services) .sv-91 {
@@ -2027,7 +2074,7 @@
 }
 :where(.v9-services) .sv-sign span {
   font-family: var(--mono);
-  font-size: 0.64rem;
+  font-size: max(12px, 0.64rem);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--pw2);
@@ -2061,37 +2108,6 @@
 }
 
 /* ═══ CALM · h1 · quiet labels + motion only where it matters ═══ */
-/* section openers that aren't eyebrow + headline */
-:where(.v9-services) .op-n {
-  display: flex;
-  align-items: flex-end;
-  gap: clamp(14px, 2vw, 28px);
-  flex-wrap: wrap;
-  margin-bottom: clamp(22px, 3vw, 40px);
-}
-:where(.v9-services) .op-n b {
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: clamp(5.5rem, 14vw, 11rem);
-  line-height: 0.8;
-  letter-spacing: -0.05em;
-  color: var(--ink);
-}
-:where(.v9-services) .op-n span {
-  font-family: var(--display);
-  font-style: italic;
-  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
-  line-height: 1.3;
-  color: var(--ink-2);
-  max-width: 22ch;
-  padding-bottom: 0.6rem;
-}
-:where(.v9-services) .g-dark .op-n b {
-  color: #fff;
-}
-:where(.v9-services) .g-dark .op-n span {
-  color: var(--pw);
-}
 :where(.v9-services) [data-rv] {
   opacity: 1 !important;
   transform: none !important;
@@ -2278,29 +2294,18 @@
 
 /* ═══ LIFE · l1 · the closing mark breathes; the scorer shows itself once ═══ */
 
-/* ═══ HERO · h2 · matched cards + the field breathes ═══ */
-@media (min-width: 1024px) {
-  :where(.v9-services) .hero-two > aside {
-    min-height: 496px;
-    display: flex;
-    flex-direction: column;
-  }
-  :where(.v9-services) .hero-two > aside.sv-rc .sv-rc-dl {
-    flex: 1;
-    align-content: space-evenly;
-  }
-  :where(.v9-services) .hero-two > aside.sv-rc .sv-rc-ft {
-    margin-top: auto;
-  }
-}
-
 /* ═══ HERO · h2 · one alignment rule per hero type ═══ */
 @media (min-width: 1024px) {
+  :where(.v9-services) .hero-field {
+    width: min(1360px, 96vw);
+  }
   :where(.v9-services) .hero-two {
-    align-items: start !important;
+    grid-template-columns: minmax(0, 1fr) 420px;
+    column-gap: clamp(48px, 5vw, 96px);
+    align-items: center !important;
   }
   :where(.v9-services) .hero-two > aside {
-    align-self: start !important;
+    align-self: center !important;
     margin-top: 0 !important;
   }
 }
@@ -2332,7 +2337,14 @@
   max-width: min(64ch, 100%);
 }
 :where(.v9-services) .start .lead {
-  margin-inline: auto;
+  max-width: min(56ch, 100%);
+  margin: 18px 0 0;
+  text-align: left;
+}
+@media (max-width: 640px) {
+  :where(.v9-services) .start .lead {
+    margin-top: 12px;
+  }
 }
 @media (max-width: 820px) {
   :where(.v9-services) .faq-ask a {
@@ -2366,8 +2378,7 @@
 :where(.v9-services) h3 {
   text-wrap: balance;
 } /* the opening quote hangs; the letters align */
-:where(.v9-services) table,
-:where(.v9-services) .sv-rc-dl {
+:where(.v9-services) table {
   font-variant-numeric: tabular-nums;
 }
 /* ═══ NOTES · n1 · numbered sources; a small note opens beside the number ═══ */

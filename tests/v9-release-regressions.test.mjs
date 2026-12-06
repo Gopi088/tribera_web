@@ -75,9 +75,9 @@ try {
     }
   await page.setViewportSize({ width: 390, height: 900 });
   await page.goto(base + '/careers/backend-engineer', { waitUntil: 'domcontentloaded' });
-  const opener = page.locator('[data-open-careers-apply]');
+  const opener = page.locator('[data-open-careers-apply]').first();
   await opener.click();
-  const dialog = page.locator('dialog');
+  const dialog = page.locator('#careersApplyModal');
   assert.equal(await dialog.evaluate((element) => element.open), true);
   const actionBounds = await page.locator('#careersSubmitBtn').evaluate((button) => {
     const b = button.getBoundingClientRect(),
@@ -124,7 +124,7 @@ try {
   await page.locator('#careersSubmitBtn').click();
   await page.locator('#careersErrorMsg').waitFor({ state: 'visible' });
   assert.match(await page.locator('#careersErrorMsg').textContent(), /Something went wrong/);
-  assert.equal(await page.locator('#careersSubmitBtn .apply__ar').count(), 1);
+  assert.equal((await page.locator('#careersSubmitBtn').textContent()).trim(), 'Send application');
   assert.equal(await page.locator('#careersSubmitBtn').isEnabled(), true);
   const payload = requests[0];
   assert.match(payload, /name="job_slug"\r?\n\r?\nbackend-engineer/);

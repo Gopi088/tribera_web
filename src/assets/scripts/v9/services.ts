@@ -126,18 +126,6 @@ if (root) {
       )
     );
   });
-  const stamp = root.querySelector('.sv-stamp');
-  once(stamp, () => {
-    if (stamp)
-      animate(
-        stamp,
-        [
-          { opacity: 0, transform: 'rotate(-13deg) scale(1.2)' },
-          { opacity: 0.88, transform: 'rotate(-9deg) scale(1)' },
-        ],
-        { duration: 220, delay: 900, fill: 'backwards', easing: 'cubic-bezier(.3,1.6,.5,1)' }
-      );
-  });
   const count = root.querySelector<HTMLElement>('.sv-91');
   once(count, () => {
     if (!count) return;

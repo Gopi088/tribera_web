@@ -55,7 +55,8 @@ try {
     await page.goto(base + '/__v9/home', { waitUntil: 'networkidle' });
     await page.getByRole('link', { name: 'See how each service works' }).click();
     await page.waitForURL((url) => url.pathname.replace(/\/$/, '') === '/__v9/services');
-    assert.equal(await page.locator('.sv-door').count(), 4);
+    assert.equal(await page.locator('.sv-doors > .sv-door').count(), 3);
+    assert.equal(await page.locator('.sv-support-grid > .sv-door').count(), 2);
     await page.close();
   }
   assert.equal(checks, 6);

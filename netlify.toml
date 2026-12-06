@@ -43,3 +43,14 @@
 
 [functions."sample-request-v9"]
   included_files = ["netlify/functions/_assets/sample-write-up.pdf"]
+
+# Shared font stylesheets use content fingerprints in their query strings.
+[[headers]]
+  for = "/fonts/tribera.css"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/fonts/tribera-italic.css"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"

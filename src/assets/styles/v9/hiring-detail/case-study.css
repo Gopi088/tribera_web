@@ -23,7 +23,7 @@
   --card-r: 14px;
   --shadow-h: 0 20px 44px -22px rgba(19, 19, 19, 0.22);
   --shadow-d: 0 40px 90px -40px rgba(0, 0, 0, 0.7);
-  --wrap: 1160px;
+  --wrap: var(--site-wrap);
   --pad: clamp(22px, 5vw, 72px);
 }
 :where(.v9-hiring-case) * {
@@ -121,7 +121,7 @@
 
 :where(.v9-hiring-case) .eyebrow {
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: max(12px, 0.7rem);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -388,18 +388,18 @@
   padding: clamp(48px, 7vw, 104px) 0 clamp(34px, 4vw, 56px);
 }
 :where(.v9-hiring-case) .hx--c .hx-h {
-  font-size: clamp(2.3rem, 5vw, 4rem);
+  font-size: clamp(2.3rem, 4.2vw, 3.4rem);
   line-height: 1.04;
   max-width: 20ch;
 }
 :where(.v9-hiring-case) .hx--c .lead {
-  max-width: 56ch;
+  max-width: 35.5rem;
   margin-top: 1.3rem;
 }
 :where(.v9-hiring-case) .hx--c .hx-c-g {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: clamp(20px, 4vw, 60px);
+  gap: clamp(32px, 5vw, 96px);
   align-items: end;
 }
 @media (max-width: 860px) {
@@ -515,7 +515,7 @@
   background: rgba(255, 255, 255, 0.62);
 }
 :where(.v9-hiring-case) .cs-seg--1 {
-  background: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.36);
   transition-delay: 0.15s;
 }
 :where(.v9-hiring-case) .cs-seg--2 {
@@ -543,6 +543,7 @@
   color: var(--charcoal);
   white-space: nowrap;
 }
+:where(.v9-hiring-case) .cs-seg--1 i,
 :where(.v9-hiring-case) .cs-seg--2 i,
 :where(.v9-hiring-case) .cs-seg--3 i {
   color: #fff;
@@ -641,7 +642,7 @@
 }
 :where(.v9-hiring-case) .cs-d {
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: max(12px, 0.7rem);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--pw2);
@@ -784,7 +785,7 @@
 }
 :where(.v9-hiring-case) .cs-qs span {
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: max(12px, 0.72rem);
   letter-spacing: 0.1em;
   color: var(--ink-3);
 }
@@ -1045,7 +1046,7 @@
 }
 @media (min-width: 861px) {
   :where(.v9-hiring-case) .hx--c .hx-c-g {
-    grid-template-columns: minmax(0, 1fr) 380px !important;
+    grid-template-columns: minmax(0, 1fr) clamp(356px, 30vw, 420px) !important;
     align-items: start !important;
   }
   :where(.v9-hiring-case) .hx--c .hx-c-g > aside {
@@ -1201,5 +1202,11 @@
 @media (prefers-reduced-motion: reduce) {
   .v9-hiring-case .cs-field {
     translate: none !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  :where(.v9-hiring-case) .hx--c > .wrap {
+    max-width: var(--site-hero-wrap);
   }
 }

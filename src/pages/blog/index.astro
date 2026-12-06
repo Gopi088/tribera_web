@@ -5,70 +5,30 @@ import Content from '~/components/v9/content/Content.astro';
 import { publicLinks } from '~/data/v9/preview-links';
 import FieldNotesList from '~/components/blog/FieldNotesList.astro';
 import { fetchPosts } from '../../utils/blog';
-import { hasBrandMention, markFirstBrandMention } from '~/utils/brand';
 
 const posts = await fetchPosts();
 const featuredPost = posts[0];
 ---
 
 <V9Layout
-  title="Field notes on hiring - tribera"
-  description="Practical notes on hiring, expert assessment and the candidate experience. Clearer evidence for better decisions."
+  title="Field notes on hiring | Tribera"
+  description="Notes on hiring and assessment, with published research and practical advice for candidates."
   headerLinkOverrides={publicLinks}
   footerLinkOverrides={publicLinks}
 >
   <Content kind="blog">
-    <header class="hero hero--bare">
+    <header class="hero blog-hero">
       <div class="wrap">
-        <div class="hero__top">
-          <div class="hero__copy">
-            <p class="eyebrow" data-v9-reveal>Field notes</p>
-            <h1 class="h1" data-v9-reveal style="--d:60ms">
-              Notes from the work.<br /><em>Not another hiring playbook.</em>
-            </h1>
-            <p class="hero__p" data-v9-reveal style="--d:110ms">
-              We score every interview we run and keep the record for a defined period. These are the patterns that
-              turned up often enough to be worth writing about: on hiring, on the people being hired, and on what a
-              machine can and can’t read.
-            </p>
-            <p class="hero__p" data-v9-reveal style="--d:150ms">
-              No thought leadership. Things we got wrong, numbers we can show, and the occasional argument.
-            </p>
-            <div class="btns" data-v9-reveal style="--d:190ms">
-              <a href="#all" class="btn btn--light">Read the latest</a>
-              <a href="#sub" class="btn btn--wire">Join the notification list</a>
-            </div>
-          </div>
-
-          <div class="hero__card" data-v9-reveal style="--d:150ms">
-            <p class="feat__k">Latest</p>
-            <a class="feat" href={`/${featuredPost.permalink}`}>
-              <span class="feat__glint"></span>
-              <span class="feat__hd"
-                ><time datetime={featuredPost.publishDate.toISOString()}
-                  >{
-                    featuredPost.publishDate.toLocaleDateString('en-GB', {
-                      timeZone: 'UTC',
-                      day: 'numeric',
-                      month: 'short',
-                      year: 'numeric',
-                    })
-                  }</time
-                ><span>{featuredPost.category?.title}</span></span
-              >
-              <span class="feat__t">{markFirstBrandMention(featuredPost.title)}</span>
-              <span class="feat__x"
-                >{
-                  hasBrandMention(featuredPost.title)
-                    ? featuredPost.excerpt
-                    : markFirstBrandMention(featuredPost.excerpt)
-                }</span
-              >
-              <span class="feat__ft"
-                ><span class="feat__min">{featuredPost.readingTime} read</span>
-                <span class="feat__go">Read it <i>→</i></span></span
-              >
-            </a>
+        <div class="hero__copy">
+          <p class="eyebrow" data-v9-reveal>Field notes</p>
+          <h1 class="h1" data-v9-reveal style="--d:60ms">Notes from the work.</h1>
+          <p class="hero__p" data-v9-reveal style="--d:110ms">
+            What we learn running searches and interviews, alongside hiring research and practical advice for
+            candidates.
+          </p>
+          <div class="btns" data-v9-reveal style="--d:190ms">
+            <a href={`/${featuredPost.permalink}`} class="btn btn--light" data-latest-note>Read the latest note</a>
+            <a href="#sub" class="blog-subscribe-link">Get the quarterly note <span aria-hidden="true">›</span></a>
           </div>
         </div>
       </div>
@@ -76,61 +36,51 @@ const featuredPost = posts[0];
 
     <section class="band band--w" id="all">
       <div class="wrap">
-        <div class="shead" style="grid-template-columns:1fr;text-align:center;justify-items:center;gap:8px">
-          <div>
-            <p class="eyebrow eyebrow--red" data-v9-reveal>Everything we’ve published</p>
-            <h2 class="h2" data-v9-reveal style="--d:60ms;max-width:none">We publish when we have something to say.</h2>
-          </div>
-          <p class="dek" data-v9-reveal style="--d:100ms;max-width:none">
-            Not a content calendar.<br /><b
-              >Most of these came out of a mandate that taught us something we didn’t already know.</b
-            >
-          </p>
+        <div class="shead">
+          <h2 class="h2" data-v9-reveal>All field notes.</h2>
         </div>
-
-        <FieldNotesList
-          posts={posts}
-          brandMentionMarked={hasBrandMention(featuredPost.title) || hasBrandMention(featuredPost.excerpt)}
-        />
+        <FieldNotesList posts={posts} showLatest />
       </div>
     </section>
 
-    <section class="trust band" id="sub"><div class="wrap"><NotificationForm id="blog-note" /></div></section>
+    <section class="sub band" id="sub">
+      <div class="wrap">
+        <div class="sub__in">
+          <h2 class="h2" id="blog-note-title" data-v9-reveal>The quarterly note.</h2>
+          <p class="lead" data-v9-reveal style="--d:60ms">
+            Hiring research and new field notes, with links to the sources.
+          </p>
+          <NotificationForm id="blog-note" showHeader={false} labelledBy="blog-note-title" />
+        </div>
+      </div>
+    </section>
 
     <section class="band band--w close" id="contact">
       <div class="wrap">
-        <div class="shead" style="grid-template-columns:1fr;text-align:center;justify-items:center;gap:8px">
-          <div>
-            <p class="eyebrow eyebrow--red" data-v9-reveal>Two doors</p>
-            <h2 class="h2" data-v9-reveal style="max-width:none">Two doors. Same room.</h2>
-          </div>
-          <p class="dek" data-v9-reveal style="--d:60ms;max-width:none">
-            Reading is one thing.<br />If you have a role you’re stuck on, or you’re the one being interviewed, both of
-            those start the same way.
-          </p>
+        <div class="shead">
+          <h2 class="h2" data-v9-reveal>Hiring, or looking for your next role?</h2>
         </div>
-        <div class="doors" data-v9-reveal style="--d:110ms">
+        <div class="doors" data-v9-reveal style="--d:60ms">
           <div class="door">
             <p class="door__k">If you’re hiring</p>
-            <p class="door__t">Three names you’d take any of.</p>
+            <h3 class="door__t">Start with one role.</h3>
             <p class="door__d">
-              A hundred signals, a senior expert on each shortlisted person, and the reasoning behind every rank.
+              Tell us what the role needs. We’ll agree the assessment criteria with your hiring manager.
             </p>
-            <p class="door__next"><span>Next</span> A 45-minute intake call. Three names back inside 36 hours.</p>
-            <a href="/" class="btn btn--dark">See how one role ran</a>
+            <p class="door__next">A 30-minute intake call.</p>
+            <a href="/contact#write" class="btn btn--dark">Brief a role</a>
           </div>
           <div class="door">
             <p class="door__k">If you’re looking</p>
-            <p class="door__t">One conversation, then teams come to you.</p>
+            <h3 class="door__t">One interview, then teams come to you.</h3>
             <p class="door__d">
-              Half an hour with someone who has done your job. Anonymous until you decide otherwise.
+              An interview lasting 30 to 45 minutes, with an interviewer matched to your field. Anonymous until you
+              choose to share your profile.
             </p>
-            <p class="door__next"><span>Next</span> Fifteen minutes to set up, and you keep the score.</p>
-            <a href="/candidates" class="btn btn--ghost">Create your profile</a>
+            <p class="door__next">About 15 minutes to set up. You keep the score.</p>
+            <a href="/candidates#apply" class="btn btn--ghost">Create your profile</a>
           </div>
         </div>
-        <p class="bbb2" data-v9-reveal><span>Belong</span><i></i><span>Build</span><i></i><span>Become</span></p>
-        <p class="bbb2__s" data-v9-reveal>Tribe + Era. A hire only works if both sides were right about each other.</p>
       </div>
     </section>
   </Content>

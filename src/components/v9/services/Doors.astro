@@ -1,52 +1,29 @@
+---
+import { v9Href } from '~/data/v9/routes';
+---
+
 <section class="g-paper" id="doors">
   <div class="wrap">
-    <div class="eyebrow" data-v9-reveal><span class="tick">\</span> 02 · Where most teams start</div>
-    <h2 data-v9-reveal style="--d:60ms">Four front doors.</h2>
+    <div class="eyebrow" data-v9-reveal><span class="tick">\</span> 02 · Core services</div>
+    <h2 data-v9-reveal style="--d:60ms">Where most teams start.</h2>
     <p class="lead" data-v9-reveal style="--d:120ms">
-      Two decide who you hire. Two put the person on a payroll. Most stuck roles start with the first one.
+      We find permanent hires, find and employ contractors, or interview candidates you already have.
     </p>
     <div class="sv-doors">
-      <article class="sv-door" id="sv-scorecard" data-v9-reveal style="--d:0ms">
-        <span class="sv-top"><span class="sv-kind">Advisory</span><span class="sv-no">No. 01</span></span>
-        <h3>Role scorecard</h3>
-        <dl>
-          <dt>You give us</dt><dd>45 minutes with the hiring manager.</dd><dt>You get</dt><dd>
-            A scorecard everyone agrees on, and the interview guide that goes with it.
-          </dd>
-        </dl>
-        <p class="sv-note">Most stuck searches are stuck here. Two days is enough to find out.</p>
-        <i class="sv-perf" aria-hidden="true"></i>
-        <p class="sv-meta"><span>2 days</span><span>Fixed fee</span></p>
-      </article>
-      <article class="sv-door" id="sv-review" data-v9-reveal style="--d:80ms">
-        <span class="sv-top"><span class="sv-kind">Assessment</span><span class="sv-no">No. 02</span></span>
-        <h3>Pipeline review</h3>
-        <dl>
-          <dt>You give us</dt><dd>The CVs you already turned down.</dd><dt>You get</dt><dd>
-            A ranked shortlist, and whether you missed someone.
-          </dd>
-        </dl>
-        <p class="sv-note">Sometimes the hire is already sitting in the pile you rejected.</p>
-        <i class="sv-perf" aria-hidden="true"></i>
-        <p class="sv-meta"><span>5 days</span><span>Fixed fee</span></p>
-      </article>
-      <article class="sv-door" id="sv-perm" data-v9-reveal style="--d:160ms">
-        <span class="sv-top"><span class="sv-kind">Recruitment</span><span class="sv-no">No. 03</span></span>
+      <article class="sv-door" id="sv-perm" data-v9-reveal style="--d:0ms">
+        <span class="sv-top"><span class="sv-kind">Recruitment</span><span class="sv-no">No. 01</span></span>
         <h3>Permanent hire</h3>
         <dl>
           <dt>You give us</dt><dd>A role.</dd><dt>You get</dt><dd>
             Three scored candidates to interview. They join your payroll.
           </dd>
         </dl>
-        <p class="sv-note">
-          The right engagement for a role or two. Past a handful a year, managed hiring does the same job for less, and
-          we’ll tell you on the first call.
-        </p>
+        <p class="sv-note">For individual roles. For ongoing hiring, ask about managed hiring.</p>
         <i class="sv-perf" aria-hidden="true"></i>
-        <p class="sv-meta"><span>About 36 hours to three</span><span>% of annual CTC, on hire</span></p>
+        <p class="sv-meta"><span>Three candidates in about 36 hours</span><span>% of annual CTC, on hire</span></p>
       </article>
-      <article class="sv-door" id="sv-contract" data-v9-reveal style="--d:240ms">
-        <span class="sv-top"><span class="sv-kind">Contract to hire</span><span class="sv-no">No. 04</span></span>
+      <article class="sv-door" id="sv-contract" data-v9-reveal style="--d:80ms">
+        <span class="sv-top"><span class="sv-kind">Contract hire</span><span class="sv-no">No. 02</span></span>
         <h3>Contract hire</h3>
         <dl>
           <dt>You give us</dt><dd>A skill gap and a duration.</dd><dt>You get</dt><dd>
@@ -57,6 +34,57 @@
         <i class="sv-perf" aria-hidden="true"></i>
         <p class="sv-meta"><span>Month by month</span><span>Monthly rate</span></p>
       </article>
+      <article class="sv-door" id="sv-iaas" data-v9-reveal style="--d:160ms">
+        <span class="sv-top"><span class="sv-kind">Assessment</span><span class="sv-no">No. 03</span></span>
+        <h3>Interview as a service</h3>
+        <dl>
+          <dt>You give us</dt><dd>Candidates you already have.</dd>
+          <dt>You get</dt><dd>A scored write-up on each, all against the same bar.</dd>
+        </dl>
+        <p class="sv-note">Works for three candidates or thirty. Who you progress stays your call.</p>
+        <details class="sv-door-details">
+          <summary>30 to 45 minutes per interview <span aria-hidden="true">+</span></summary>
+          <div>
+            <ul>
+              <li>
+                30 to 45 minutes each, on questions built from the job description, the role, the hiring manager’s
+                expectations and your company culture
+              </li><li>Scored against your criteria, with the open questions named</li><li>
+                Vendor and referral candidates ranked side by side
+              </li><li>The recording and transcript of every interview</li>
+            </ul><a class="link" href={v9Href('/__v9/contact?service=iaas', Astro.url.pathname)}>Ask about this ›</a>
+          </div>
+        </details>
+        <i class="sv-perf" aria-hidden="true"></i>
+        <p class="sv-meta"><span>48 hours a batch</span><span>Per interview, plus a success fee</span></p>
+      </article>
+    </div>
+    <div class="sv-support">
+      <h3 class="sv-support-title" data-v9-reveal>Scorecard and pipeline support</h3>
+      <div class="sv-support-grid">
+        <article class="sv-door sv-door--support" id="sv-scorecard" data-v9-reveal style="--d:0ms">
+          <span class="sv-top"><span class="sv-kind">Advisory</span></span>
+          <h4>Role scorecard</h4>
+          <dl>
+            <dt>You give us</dt><dd>30 minutes with the hiring manager.</dd><dt>You get</dt><dd>
+              A scorecard everyone agrees on, and the interview guide that goes with it.
+            </dd>
+          </dl>
+          <i class="sv-perf" aria-hidden="true"></i>
+          <p class="sv-meta"><span>2 days</span><span>Fixed fee</span></p>
+        </article>
+        <article class="sv-door sv-door--support" id="sv-review" data-v9-reveal style="--d:80ms">
+          <span class="sv-top"><span class="sv-kind">Assessment</span></span>
+          <h4>Pipeline review</h4>
+          <dl>
+            <dt>You give us</dt><dd>The CVs you already turned down.</dd><dt>You get</dt><dd>
+              A ranked shortlist, and whether you missed someone.
+            </dd>
+          </dl>
+          <i class="sv-perf" aria-hidden="true"></i>
+          <p class="sv-meta"><span>5 days</span><span>Fixed fee</span></p>
+        </article>
+      </div>
     </div>
   </div>
 </section>

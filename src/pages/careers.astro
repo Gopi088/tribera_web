@@ -1,63 +1,105 @@
 ---
+import HiringSteps from '~/components/careers/HiringSteps.astro';
 import V9Layout from '~/layouts/V9Layout.astro';
 import Content from '~/components/v9/content/Content.astro';
 import { publicLinks } from '~/data/v9/preview-links';
 import { CAREER_ROLES, CAREER_DIMENSIONS } from '~/data/careers';
+
+const roleCount = CAREER_ROLES.length;
+const departments = [...new Set(CAREER_ROLES.map((role) => role.dept))];
+const entryCount = CAREER_ROLES.filter((role) => role.type === 'Internship' || role.exp === 'Entry level').length;
 ---
 
 <V9Layout
-  title="Careers — we publish the bar we hire you against — tribera"
-  description="Roles in Bengaluru. The scorecard for each is published on this page before you apply, and you get your scores whether or not we make an offer."
+  warmItalic
+  title="Careers | Tribera"
+  description="Open roles at Tribera, onsite in Bengaluru. See the responsibilities, requirements and assessment criteria before you apply."
   headerLinkOverrides={publicLinks}
   footerLinkOverrides={publicLinks}
 >
   <Content kind="careers">
-    <header class="hero hero--bare">
+    <header class="hero careers-hero">
       <div class="wrap">
         <div class="hero__top">
           <div class="hero__copy">
-            <p class="eyebrow" data-v9-reveal style="color:var(--red)">Careers</p>
-            <h1 class="h1" data-v9-reveal style="--d:60ms;max-width:none;margin-bottom:clamp(16px,2vw,24px)">
-              We publish the bar<br />we hire <em>you</em> against.
-            </h1>
+            <p class="eyebrow" data-v9-reveal>Careers</p>
+            <h1 class="h1" data-v9-reveal style="--d:60ms">See the scorecard before you apply.</h1>
             <p class="hero__p" data-v9-reveal style="--d:110ms">
-              We spend our days telling other companies that a hiring bar should be written down before anyone is
-              interviewed.
-              <b>It would be strange not to do it to ourselves.</b>
-            </p>
-            <p class="hero__p" data-v9-reveal style="--d:150ms">
-              <span data-role-count>7</span> roles, all onsite in Bengaluru. The scorecard for each one is on this page, before
-              you apply.
+              <span data-role-count>{roleCount}</span> open roles across {departments.length} teams, all onsite in Bengaluru.
+              Each role includes the criteria and weights we use in interviews.
             </p>
             <div class="btns" data-v9-reveal style="--d:190ms">
-              <a href="#roles" class="btn btn--light">See the roles</a>
-              <a href="#how" class="btn btn--wire">How we hire</a>
+              <a href="#roles" class="btn btn--light">See open roles</a>
+              <a href="#how" class="careers-link">How we hire <span aria-hidden="true">›</span></a>
             </div>
           </div>
           <div class="hero__card" data-v9-reveal style="--d:150ms">
-            <p class="feat__k">The scorecard for this role</p>
             <div class="cmpw">
-              <span class="feat__glint"></span>
+              <p class="feat__k">Explore a role’s scorecard</p>
               <div class="cmpw__sel cmpw__sel--one">
-                <label class="sel"
-                  ><span>Role</span><select id="roleSel" disabled
-                    >{CAREER_ROLES.map((role) => <option value={role.slug}>{role.title}</option>)}</select
-                  ></label
-                >
+                <div class="sel role-picker" data-role-picker>
+                  <label id="roleLabel" for="roleSel">Role</label>
+                  <select id="roleSel" disabled>
+                    {CAREER_ROLES.map((role) => <option value={role.slug}>{role.title}</option>)}
+                  </select>
+                  <button
+                    id="roleTrigger"
+                    class="role-picker__trigger"
+                    type="button"
+                    role="combobox"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    aria-controls="roleOptions"
+                    aria-labelledby="roleLabel roleValue"
+                    hidden
+                  >
+                    <span id="roleValue">{CAREER_ROLES[0].title}</span>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path
+                        d="m4 6 4 4 4-4"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"></path>
+                    </svg>
+                  </button>
+                  <div id="roleOptions" class="role-picker__options" role="listbox" aria-labelledby="roleLabel" hidden>
+                    {
+                      CAREER_ROLES.map((role, index) => (
+                        <div
+                          id={`role-option-${index}`}
+                          class="role-picker__option"
+                          role="option"
+                          aria-selected={index === 0}
+                          data-value={role.slug}
+                        >
+                          <span>{role.title}</span>
+                          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                            <path
+                              d="m3 8 3 3 7-7"
+                              stroke="currentColor"
+                              stroke-width="1.5"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </svg>
+                        </div>
+                      ))
+                    }
+                  </div>
+                </div>
               </div>
               <div class="cmpw__g">
                 {
                   CAREER_DIMENSIONS.map((name, index) => (
                     <div class="bw">
-                      <>
-                        <span class="bw__n">{name}</span>
-                        <span class="bw__b">
-                          <span class="bw__f" id={`cf${index}`} style={`width:${CAREER_ROLES[0].w[index]}%`} />
-                        </span>
-                        <span class="bw__v" id={`cv${index}`}>
-                          {CAREER_ROLES[0].w[index]}%
-                        </span>
-                      </>
+                      <span class="bw__n">{name}</span>
+                      <span class="bw__b">
+                        <span class="bw__f" id={`cf${index}`} style={`width:${CAREER_ROLES[0].w[index]}%`} />
+                      </span>
+                      <span class="bw__v" id={`cv${index}`}>
+                        {CAREER_ROLES[0].w[index]}%
+                      </span>
                     </div>
                   ))
                 }
@@ -71,23 +113,19 @@ import { CAREER_ROLES, CAREER_DIMENSIONS } from '~/data/careers';
 
     <section class="band band--w" id="roles">
       <div class="wrap">
-        <div class="shead" style="grid-template-columns:1fr;text-align:center;justify-items:center;gap:8px">
+        <div class="shead">
           <div>
-            <p class="eyebrow eyebrow--red" data-v9-reveal>Open roles</p>
-            <h2 class="h2" data-v9-reveal style="--d:60ms;max-width:none;margin-bottom:clamp(16px,2vw,24px)">
-              <span data-role-count>7</span>, across
-              <span data-dept-count>3</span>
+            <p class="eyebrow" data-v9-reveal>Open roles</p>
+            <h2 class="h2" data-v9-reveal style="--d:60ms">
+              <span data-role-count>{roleCount}</span> roles across <span data-dept-count>{departments.length}</span>
               <span data-team-word>teams</span>.
             </h2>
           </div>
-          <p class="dek" data-v9-reveal style="--d:100ms;max-width:none;text-align:center">
-            Pune and Bengaluru, with people in both. The roles open right now are in the Bengaluru office, in
-            Indiranagar, where somebody makes filter coffee at about four.
-          </p>
+          <p class="dek" data-v9-reveal style="--d:100ms">All current roles are onsite at our Bengaluru office.</p>
         </div>
         <div class="rfilt" id="rfilt" role="group" aria-label="Department">
           {
-            ['All', ...new Set(CAREER_ROLES.map((role) => role.dept))].map((dept) => (
+            ['All', ...departments].map((dept) => (
               <button
                 type="button"
                 disabled
@@ -108,17 +146,15 @@ import { CAREER_ROLES, CAREER_DIMENSIONS } from '~/data/careers';
                   <>
                     <h3 class="rc__t">{role.title}</h3>
                     <span class="rc__ar" aria-hidden="true">
-                      &#8594;
+                      →
                     </span>
                   </>
                 </div>
-                <>
-                  <p class="rc__d">{role.dept}</p>
-                  <p class="rc__b">{role.blurb}</p>
-                  <p class="rc__m">
-                    {role.loc} · {role.type} · {role.exp}
-                  </p>
-                </>
+                <p class="rc__d">{role.dept}</p>
+                <p class="rc__b">{role.blurb}</p>
+                <p class="rc__m">
+                  {role.loc} · {role.type} · {role.exp}
+                </p>
               </a>
             ))
           }
@@ -129,50 +165,35 @@ import { CAREER_ROLES, CAREER_DIMENSIONS } from '~/data/careers';
 
     <section class="cand band" id="what">
       <div class="wrap">
-        <div class="shead" style="grid-template-columns:1fr;text-align:center;justify-items:center;gap:8px">
+        <div class="shead">
           <div>
-            <p class="eyebrow eyebrow--red" data-v9-reveal>What it is actually like</p>
-            <h2 class="h2" data-v9-reveal style="--d:60ms;max-width:none;margin-bottom:clamp(16px,2vw,24px)">
-              You will know everyone here by Friday.
+            <p class="eyebrow" data-v9-reveal>Working here</p><h2 class="h2" data-v9-reveal style="--d:60ms">
+              Work closely with the team.
             </h2>
           </div>
-          <p class="dek" data-v9-reveal style="--d:100ms;max-width:none">
-            Small enough that there is no layer between you and the people who decide things. <b
-              >That is the best part of the job and occasionally the hardest.</b
-            >
+          <p class="dek" data-v9-reveal style="--d:100ms">
+            You work directly with the people making product, hiring and client decisions.
           </p>
         </div>
         <div class="whats" data-v9-reveal style="--d:140ms">
           <div class="wt">
-            <span class="wt__n">01</span>
-            <p class="wt__t">You will be in a client conversation early</p>
-            <p class="wt__x">
-              Not observing one. Whether you are an intern or a delivery partner, you will be in the room while it
-              matters and someone senior will be beside you.
+            <span class="wt__n">01</span><h3 class="wt__t">Client work starts early.</h3><p class="wt__x">
+              Join client conversations with a senior colleague and learn how a hiring brief becomes a search.
             </p>
           </div>
           <div class="wt">
-            <span class="wt__n">02</span>
-            <p class="wt__t">We argue about hiring decisions in the open</p>
-            <p class="wt__x">
-              At least one a week, usually with the whole company in earshot. If you dislike being disagreed with in
-              front of people, this will be uncomfortable.
+            <span class="wt__n">02</span><h3 class="wt__t">Discuss the evidence.</h3><p class="wt__x">
+              Talk through hiring decisions with colleagues, compare views and explain your reasoning.
             </p>
           </div>
           <div class="wt">
-            <span class="wt__n">03</span>
-            <p class="wt__t">The work is apprenticeship-shaped</p>
-            <p class="wt__x">
-              Reading people is learned by sitting next to someone who is good at it. That is why the roles are onsite,
-              and why we say so up front rather than at offer stage.
+            <span class="wt__n">03</span><h3 class="wt__t">Learn through the work.</h3><p class="wt__x">
+              Work alongside experienced colleagues, with feedback on the decisions and work you produce.
             </p>
           </div>
           <div class="wt">
-            <span class="wt__n">04</span>
-            <p class="wt__t">Nobody here scores well on everything</p>
-            <p class="wt__x">
-              Including the founders, who are scored on the same six dimensions and know their own weak ones. It is the
-              whole argument for writing a bar down before you interview.
+            <span class="wt__n">04</span><h3 class="wt__t">Know what to develop.</h3><p class="wt__x">
+              Use your role’s scorecard to understand your strengths and where to focus your learning.
             </p>
           </div>
         </div>
@@ -180,102 +201,47 @@ import { CAREER_ROLES, CAREER_DIMENSIONS } from '~/data/careers';
     </section>
 
     <section class="wrap band" id="how">
-      <div class="shead" style="grid-template-columns:1fr;text-align:center;justify-items:center;gap:8px">
+      <div class="shead">
         <div>
-          <p class="eyebrow eyebrow--red" data-v9-reveal>How we hire</p>
-          <h2 class="h2" data-v9-reveal style="--d:60ms;max-width:none;margin-bottom:clamp(16px,2vw,24px)">
-            The same process we sell.
+          <p class="eyebrow" data-v9-reveal>How we hire</p><h2 class="h2" data-v9-reveal style="--d:60ms">
+            What happens after you apply.
           </h2>
         </div>
-        <p class="dek" data-v9-reveal style="--d:100ms;max-width:none">
-          If we ran a worse process for ourselves than the one we ask clients to pay for, <b
-            >you would be right to notice.</b
-          >
-        </p>
+        <p class="dek" data-v9-reveal style="--d:100ms">Four steps, with feedback along the way.</p>
       </div>
-      <div class="hsteps" data-v9-reveal style="--d:140ms">
-        <div class="hs">
-          <span class="hs__d">Within 3 days</span><p class="hs__t">A reply either way</p>
-          <p class="hs__x">
-            Including a no, with a reason. Silence is the thing we complain about publicly; we do not get to do it here.
-          </p>
-        </div>
-        <div class="hs">
-          <span class="hs__d">45 minutes</span><p class="hs__t">One conversation</p>
-          <p class="hs__x">
-            With someone who has done the job you are applying for. Questions shaped by the role and your experience.
-          </p>
-        </div>
-        <div class="hs">
-          <span class="hs__d">Same week</span><p class="hs__t">Your scores, shared</p>
-          <p class="hs__x">
-            Against the scorecard above, with the dimension you came out weakest on named.
-            <b>You get it whether or not we make an offer.</b>
-          </p>
-        </div>
-        <div class="hs hs--end">
-          <span class="hs__d">Two weeks, typically</span><p class="hs__t">A decision</p>
-          <p class="hs__x">
-            One panel round, then an answer. No take-home that eats your weekend, no fifth interview to break a tie we
-            should have broken earlier.
-          </p>
-        </div>
-      </div>
-      <p class="cases__ft" style="color:var(--grey);max-width:74ch">
-        Three of the seven roles are entry level or internships. <span style="color:var(--ink)"
-          >Those get the same process and the same written feedback</span
-        >. The people with the least leverage in a hiring process are the ones it usually treats worst.
+      <HiringSteps />
+      <p class="cases__ft">
+        {entryCount} of the {roleCount} roles are internships or entry level. They follow the same process and receive written
+        feedback.
       </p>
     </section>
 
     <section class="trust band" id="fit">
       <div class="wrap">
-        <div class="shead" style="grid-template-columns:1fr;text-align:center;justify-items:center;gap:8px">
+        <div class="shead">
           <div>
-            <p class="eyebrow" data-v9-reveal>Not seeing your fit</p>
-            <h2 class="h2" data-v9-reveal style="--d:60ms;max-width:none;margin-bottom:clamp(16px,2vw,24px)">
-              Write anyway, but write specifically.
+            <p class="eyebrow" data-v9-reveal>Other opportunities</p><h2 class="h2" data-v9-reveal style="--d:60ms">
+              Tell us where you could contribute.
             </h2>
           </div>
-          <p class="trust__dek" data-v9-reveal style="--d:100ms;max-width:none">
-            A note that says you are interested in opportunities is hard to act on. <b
-              >Tell us what you would want to own here and why you think you would be good at it.</b
-            > Four sentences is plenty.
+          <p class="trust__dek" data-v9-reveal style="--d:100ms">
+            If there isn’t a suitable opening, send a short note about the work you’d like to do and the experience
+            you’d bring.
           </p>
         </div>
-        <div class="btns" data-v9-reveal style="--d:140ms;justify-content:center;display:flex">
-          <a href="mailto:careers@tribera.ai" class="btn btn--light">careers@tribera.ai</a>
-          <a href="/about" class="btn btn--wire">Read about us first</a>
+        <div class="btns" data-v9-reveal style="--d:140ms">
+          <a href="mailto:careers@tribera.ai" class="btn btn--light">Write to careers</a><a
+            href="#roles"
+            class="careers-link">See open roles <span aria-hidden="true">›</span></a
+          >
         </div>
-        <p class="trust__ft" data-v9-reveal style="text-align:center">
-          Every message is read by one of the three founders. If we cannot help, we will tell you that rather than
-          leaving it open.
-        </p>
-      </div>
-    </section>
-
-    <section class="band band--w" id="contact">
-      <div class="wrap">
-        <div class="shead" style="grid-template-columns:1fr;text-align:center;justify-items:center;gap:8px">
-          <div>
-            <p class="eyebrow eyebrow--red" data-v9-reveal>Either way</p>
-            <h2 class="h2" data-v9-reveal style="--d:60ms;max-width:none;margin-bottom:clamp(16px,2vw,24px)">
-              Someone will write back.
-            </h2>
-          </div>
-          <p class="dek" data-v9-reveal style="--d:100ms;max-width:none">
-            That is the whole promise of this page, and it is the one thing we would be most embarrassed to get wrong. <b
-              >Silence isn’t a process.</b
-            >
-          </p>
-        </div>
-        <p class="bbb2" data-v9-reveal><span>Belong</span><i></i><span>Build</span><i></i><span>Become</span></p>
-        <p class="bbb2__s" data-v9-reveal>Tribe + Era. A hire only works if both sides were right about each other.</p>
       </div>
     </section>
 
     <script>
       import { CAREER_ROLES } from '~/data/careers';
+      import { initializeRolePicker } from '~/scripts/v9/careers-role-picker';
+      initializeRolePicker();
       const roleSelect = document.querySelector<HTMLSelectElement>('#roleSel');
       if (roleSelect) roleSelect.disabled = false;
       document.querySelectorAll<HTMLButtonElement>('#rfilt button').forEach((button) => {

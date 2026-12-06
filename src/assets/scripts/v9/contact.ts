@@ -6,17 +6,11 @@ const root = document.querySelector<HTMLElement>('.v9-contact');
 const form = root?.querySelector<HTMLFormElement>('#ctForm');
 if (root && form) {
   const hero = root.querySelector<HTMLElement>('#contact-top')!;
-  const field = hero.querySelector<HTMLElement>('.hero-field')!;
-  const card = hero.querySelector<HTMLElement>('aside')!;
-  const grid = hero.querySelector<HTMLElement>('.hx-c-g')!;
-  const place = () => {
-    grid.style.setProperty('--ftx', `${card.offsetLeft + card.offsetWidth / 2}px`);
-    grid.style.setProperty('--fty', `${card.offsetTop + card.offsetHeight / 2}px`);
-  };
-  place();
-  addEventListener('resize', place);
-  void document.fonts.ready.then(place);
-  initializeFieldMotion(field, hero, card, matchMedia('(prefers-reduced-motion: reduce)'));
+  const field = hero.querySelector<HTMLElement>('.contact-field')!;
+  initializeFieldMotion(field, hero, null, matchMedia('(prefers-reduced-motion: reduce)'), () => {}, {
+    highlightStrength: 0.5,
+    highlightRedCells: true,
+  });
 
   type Side = 'hiring' | 'looking';
   const modes = [...form.querySelectorAll<HTMLInputElement>('input[name="side"]')];
@@ -108,8 +102,8 @@ if (root && form) {
     file.setCustomValidity('');
     if (selected && !/\.(pdf|docx?)$/i.test(selected.name))
       file.setCustomValidity('Please choose a PDF or Word document.');
-    if (selected && selected.size > 10 * 1024 * 1024) file.setCustomValidity('Please choose a CV smaller than 10 MB.');
-    fileLabel.textContent = selected?.name || 'attached here';
+    if (selected && selected.size > 10 * 1024 * 1024) file.setCustomValidity('Please choose a CV of 10 MB or less.');
+    fileLabel.textContent = selected?.name || 'Choose a file';
     file.closest('.ct-file')?.classList.toggle('has', !!selected);
     return file.validity.valid;
   }
@@ -151,6 +145,7 @@ if (root && form) {
     if (!busy && !pendingPayload)
       void ensureToken().catch((error: Error) => {
         status.textContent = error.message;
+        native.closest<HTMLElement>('.contact-native')!.hidden = false;
       });
   });
   choose(query.get('side') === 'looking' ? 'looking' : 'hiring');
@@ -219,7 +214,7 @@ if (root && form) {
       validateFile();
       token.value = '';
       loaded.value = '';
-      status.textContent = 'Message received. We’ll reply within 4 hours.';
+      status.textContent = 'Message received. We’ll reply within four hours.';
     } catch (error) {
       status.classList.add('tf-alert');
       const explanation =
@@ -227,12 +222,13 @@ if (root && form) {
           ? error.message
           : 'We could not confirm whether your message was sent.';
       status.textContent = pendingPayload
-        ? `${explanation} ${mayRetry ? 'Your original message is kept unchanged. Retry the same message to check or finish this request without creating a new one.' : 'The original message may already have been sent. Please contact hello@tribera.ai before starting another request.'}`
+        ? `${explanation} ${mayRetry ? 'Use “Retry same message” to check delivery. Your details are kept in this form.' : 'Your message may have been sent. Email hello@tribera.ai to check.'}`
         : explanation;
     } finally {
       busy = false;
       form.removeAttribute('aria-busy');
-      native.closest<HTMLElement>('.contact-native')!.hidden = !!pendingPayload;
+      native.closest<HTMLElement>('.contact-native')!.hidden =
+        !!pendingPayload || !status.classList.contains('tf-alert');
       if (pendingPayload) {
         controls.forEach((control) => {
           control.disabled = true;

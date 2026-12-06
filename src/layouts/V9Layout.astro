@@ -6,8 +6,11 @@ import Header from '../components/v9/Header.astro';
 import Footer from '../components/v9/Footer.astro';
 import QuestionDialog from '../components/v9/QuestionDialog.astro';
 import InquiryDialog from '../components/v9/InquiryDialog.astro';
+import SampleDialog from '../components/v9/SampleDialog.astro';
 import { findImage } from '../utils/images';
+import { shouldNoIndex } from '../utils/indexing-policy';
 interface Props {
+  warmItalic?: boolean;
   hiringDialog?: boolean;
   title: string;
   description: string;
@@ -23,6 +26,7 @@ interface Props {
   image?: string;
 }
 const {
+  warmItalic = false,
   hiringDialog = false,
   title,
   description,
@@ -37,6 +41,13 @@ const {
   openGraphType = 'website',
   image,
 } = Astro.props;
+const deploymentNoindex = shouldNoIndex({
+  dev: import.meta.env.DEV,
+  context: typeof process !== 'undefined' ? process.env.CONTEXT : undefined,
+  url: typeof process !== 'undefined' ? process.env.URL : undefined,
+});
+const effectiveNoindex = deploymentNoindex || noindex;
+const effectiveFollow = !deploymentNoindex && robotsFollow;
 const canonical = new URL(canonicalPath, 'https://www.tribera.ai');
 const resolvedImage = image ? await findImage(image) : undefined;
 const imageSrc = typeof resolvedImage === 'string' ? resolvedImage : resolvedImage?.src;
@@ -50,16 +61,19 @@ const socialImage = new URL(imageSrc || '/og-image.png', canonical.origin).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content={`${noindex ? 'noindex' : 'index'}, ${robotsFollow ? 'follow' : 'nofollow'}`} />
-    {!noindex && <link rel="canonical" href={canonical} />}
+    <meta
+      name="robots"
+      content={`${effectiveNoindex ? 'noindex' : 'index'}, ${effectiveFollow ? 'follow' : 'nofollow'}`}
+    />
+    {!effectiveNoindex && <link rel="canonical" href={canonical} />}
     <meta property="og:type" content={openGraphType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    {!noindex && <meta property="og:url" content={canonical} />}
+    {!effectiveNoindex && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={socialImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#ffffff" />
-    <HeadAssets />
+    <HeadAssets {warmItalic} />
     <script is:inline>
       // Preserve popup clicks made before the enhanced form module finishes loading.
       // With JavaScript disabled, the links still provide their native form fallback.
@@ -85,7 +99,9 @@ const socialImage = new URL(imageSrc || '/og-image.png', canonical.origin).href;
             return;
           const link =
             event.target instanceof Element
-              ? event.target.closest('a[data-question-open], a[data-hiring-open], a[data-demo-open]')
+              ? event.target.closest(
+                  'a[data-question-open], a[data-hiring-open], a[data-demo-open], a[data-sample-open]'
+                )
               : null;
           if (!link) return;
           event.preventDefault();
@@ -115,6 +131,7 @@ const socialImage = new URL(imageSrc || '/og-image.png', canonical.origin).href;
     <QuestionDialog />
     {hiringDialog && <InquiryDialog kind="hiring" />}
     {hiringDialog && <InquiryDialog kind="demo" />}
+    {hiringDialog && <SampleDialog />}
     <script>
       import '../scripts/v9/foundation';
     </script>

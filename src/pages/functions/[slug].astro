@@ -13,6 +13,7 @@ const { fw } = Astro.props as { fw: FunctionPageData };
 ---
 
 <V9Layout
+  warmItalic
   title={fw.title}
   description={fw.description}
   headerLinkOverrides={publicLinks}
@@ -179,42 +180,27 @@ const { fw } = Astro.props as { fw: FunctionPageData };
       <div class="wrap">
         <div class="shead" style="grid-template-columns:1fr;text-align:center;justify-items:center;gap:8px">
           <div>
-            <p class="eyebrow" data-v9-reveal>Who does the interviewing</p>
-            <h2 class="h2" data-v9-reveal style="--d:60ms;max-width:none;">Operators, not recruiters.</h2>
+            <p class="eyebrow" data-v9-reveal>How the interviews are scored</p>
+            <h2 class="h2" data-v9-reveal style="--d:60ms;max-width:none;">Questions built for the role.</h2>
           </div>
           <p class="trust__dek" data-v9-reveal style="--d:100ms">
-            The distinction this whole page rests on.
-            <b>Every interview here is run by someone who has held the job</b>, and they only interview on ground they
-            have actually worked.
+            Questions come from the job description, the role, your hiring manager’s expectations and your company
+            culture.
           </p>
         </div>
         <div class="tr2" data-v9-reveal style="--d:140ms">
-          {
-            fw.benchT ? (
-              <div class="tr2__c">
-                <>
-                  <p class="tr2__k">{fw.benchT}</p>
-                  <ul class="tr2__l">
-                    {fw.bench.map((b) => (
-                      <li>{b}</li>
-                    ))}
-                  </ul>
-                </>
-              </div>
-            ) : (
-              <ul class="tr2__l">
-                {fw.bench.map((b) => (
-                  <li>{b}</li>
-                ))}
-              </ul>
-            )
-          }
+          <div class="tr2__c">
+            <p class="tr2__k">Examples of skills assessed</p>
+            <ul class="tr2__l">
+              {fw.bars.slice(0, 4).map((skill) => <li>{skill.n}</li>)}
+            </ul>
+          </div>
           <div class="tr2__c">
             <p class="tr2__k">What that changes</p><ul class="tr2__l">
-              <li>The follow-up lands, because they know where the answer usually thins</li>
-              <li>Titles get read against scope, not against a salary band</li>
-              <li><b>A weak answer gets a second chance</b> before it gets a low score</li>
-              <li>The write-up is in the language your hiring manager already uses</li>
+              <li>The same bar applied to every candidate for the role</li>
+              <li>Each answer scored by the interviewer and our model</li>
+              <li>Evidence linked to the recording</li>
+              <li>Areas to clarify included in the write-up</li>
             </ul>
           </div>
         </div>

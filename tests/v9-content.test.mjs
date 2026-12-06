@@ -71,7 +71,7 @@ test(`v9 editorial content (${browserName})`, { timeout: 120000 }, async () => {
           await page.locator('.v9-article-header').screenshot({ path: `${output}/${width}-article.png` });
           await page.locator('.v9-content-quotes').screenshot({ path: `${output}/${width}-testimonials.png` });
         }
-        assert.match(await page.locator('h1').textContent(), /Seventeen interviews/);
+        assert.match(await page.locator('h1').textContent(), /Nearly eighteen candidates/);
         assert.equal(await page.locator('.v9-testimonial').count(), 5);
         assert.equal(await page.locator('.v9-testimonial blockquote').count(), 5);
         assert.equal(await page.locator('.v9-author time').getAttribute('datetime'), '2026-10-19');

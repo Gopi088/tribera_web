@@ -25,7 +25,7 @@
   --card-r: 14px;
   --shadow-h: 0 20px 44px -22px rgba(19, 19, 19, 0.22);
   --shadow-d: 0 40px 90px -40px rgba(0, 0, 0, 0.7);
-  --wrap: 1160px;
+  --wrap: var(--site-wrap);
   --pad: clamp(22px, 5vw, 72px);
 }
 :where(.v9-editorial-article) * {
@@ -123,7 +123,7 @@
 
 :where(.v9-editorial-article) .eyebrow {
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: max(12px, 0.7rem);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -349,7 +349,7 @@
 }
 :where(.v9-editorial-article) .cv-no {
   font-family: var(--mono);
-  font-size: 0.6rem;
+  font-size: max(12px, 0.6rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   opacity: 0.6;
@@ -431,7 +431,7 @@
   color: var(--ink-3);
 }
 :where(.v9-editorial-article) .bl-by .bl-meta span {
-  font-size: 0.62rem;
+  font-size: max(12px, 0.62rem);
   color: var(--ink-3);
 }
 :where(.v9-editorial-article) .bl-meta {
@@ -439,7 +439,7 @@
   gap: 0.9rem;
   margin-top: 0.4rem;
   font-family: var(--mono);
-  font-size: 0.62rem;
+  font-size: max(12px, 0.62rem);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -526,6 +526,37 @@
   height: auto;
   max-width: 440px;
   margin: 0 auto;
+}
+/* HTML labels keep their screen size while the SVG cells scale. */
+:where(.v9-editorial-article) .bl-art .fig-plot {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  margin-inline: auto;
+}
+:where(.v9-editorial-article) .bl-art :is(.fig-year, .fig-value) {
+  position: absolute;
+  z-index: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateY(-50%);
+  line-height: 1;
+}
+:where(.v9-editorial-article) .bl-art .fig-year {
+  right: 91.2%;
+  font: 400 12px/1 var(--mono);
+  color: var(--ink-3);
+}
+:where(.v9-editorial-article) .bl-art .fig-value {
+  left: 90.4%;
+  font: 400 clamp(12px, 2.6vw, 17.6px)/1 var(--display);
+  color: var(--ink);
+}
+:where(.v9-editorial-article) .bl-art .fig-label--first {
+  top: 21.153846%;
+}
+:where(.v9-editorial-article) .bl-art .fig-label--second {
+  top: 71.153846%;
 }
 :where(.v9-editorial-article) .bl-art .fig figcaption {
   font-size: 0.88rem;
@@ -678,7 +709,7 @@
   margin-top: 0.7rem;
   font-style: normal;
   font-family: var(--mono);
-  font-size: 0.6rem;
+  font-size: max(12px, 0.6rem);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -964,7 +995,7 @@
 }
 :where(.v9-editorial-article) sup.fn {
   position: relative;
-  font-size: 0.62em;
+  font-size: max(12px, 0.62em);
   line-height: 0;
   vertical-align: 0.62em;
   margin-left: 0.08em;

@@ -15,9 +15,12 @@ try {
     await form.locator('[name=email]').fill('test@example.com');
     await form.locator('[type=submit]').click();
     await page.waitForFunction(() =>
-      /Thanks|thank|ready/i.test(document.querySelector('#subscribeStatus,[data-newsletter-status]')?.textContent || '')
+      /Request received|Thanks|thank|ready/i.test(
+        document.querySelector('#subscribeStatus,[data-newsletter-status]')?.textContent || ''
+      )
     );
-    assert.equal(await form.locator('[name=email]').inputValue(), '');
+    assert.equal(await form.isVisible(), false, 'Successful request replaces the form with confirmation');
+    assert.equal(await page.locator('[data-newsletter-status]').evaluate((el) => el === document.activeElement), true);
     console.log(`${route}: mocked newsletter waitlist submission passed`);
   }
 } finally {

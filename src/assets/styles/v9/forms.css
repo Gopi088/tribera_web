@@ -578,16 +578,16 @@
 .vq-dialog.tf.tf.tf .tf-half {
   max-width: calc((100% - 16px) / 2);
 }
-.vq-dialog.tf.tf.tf .tf-footer-inline {
+:is(.vq-dialog, .sample-dialog).tf.tf.tf .tf-footer-inline {
   flex-direction: row;
   align-items: center;
   gap: 24px;
 }
-.vq-dialog.tf.tf.tf .tf-footer-inline .tf-privacy {
+:is(.vq-dialog, .sample-dialog).tf.tf.tf .tf-footer-inline .tf-privacy {
   flex: 1;
   max-width: 340px;
 }
-.vq-dialog.tf.tf.tf .tf-footer-inline .tf-actions {
+:is(.vq-dialog, .sample-dialog).tf.tf.tf .tf-footer-inline .tf-actions {
   margin-left: auto;
 }
 .tf.tf.tf.tf-dark .tf-close,
@@ -614,21 +614,21 @@
   .vq-dialog.tf.tf.tf :is(.tf-stack, .tf-row) {
     gap: 20px;
   }
-  .vq-dialog.tf.tf.tf .tf-footer {
+  :is(.vq-dialog, .sample-dialog).tf.tf.tf .tf-footer {
     gap: 16px;
     padding-top: 16px;
   }
   .vq-dialog.tf.tf.tf .tf-half {
     max-width: none;
   }
-  .vq-dialog.tf.tf.tf .tf-footer-inline {
+  :is(.vq-dialog, .sample-dialog).tf.tf.tf .tf-footer-inline {
     flex-direction: column-reverse;
     align-items: stretch;
   }
-  .vq-dialog.tf.tf.tf .tf-footer-inline .tf-privacy {
+  :is(.vq-dialog, .sample-dialog).tf.tf.tf .tf-footer-inline .tf-privacy {
     max-width: none;
   }
-  .vq-dialog.tf.tf.tf .tf-footer-inline .tf-actions {
+  :is(.vq-dialog, .sample-dialog).tf.tf.tf .tf-footer-inline .tf-actions {
     margin-left: 0;
   }
   .vq-dialog.tf.tf.tf .tf-button {

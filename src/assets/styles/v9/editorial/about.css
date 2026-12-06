@@ -25,7 +25,7 @@
   --card-r: 14px;
   --shadow-h: 0 20px 44px -22px rgba(19, 19, 19, 0.22);
   --shadow-d: 0 40px 90px -40px rgba(0, 0, 0, 0.7);
-  --wrap: 1160px;
+  --wrap: var(--site-wrap);
   --pad: clamp(22px, 5vw, 72px);
 }
 :where(.v9-editorial-about) * {
@@ -123,7 +123,7 @@
 
 :where(.v9-editorial-about) .eyebrow {
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: max(12px, 0.7rem);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -366,7 +366,7 @@
   display: block;
   font-family: var(--mono);
   font-weight: 600;
-  font-size: 0.74rem;
+  font-size: max(12px, 0.74rem);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--red);
@@ -500,7 +500,7 @@
 }
 :where(.v9-editorial-about) .pf-k {
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: max(12px, 0.66rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -523,7 +523,7 @@
 }
 :where(.v9-editorial-about) .hx {
   position: relative;
-  padding: clamp(64px, 10vw, 150px) 0 clamp(44px, 5.4vw, 80px);
+  padding: clamp(64px, 7vw, 96px) 0 clamp(44px, 5.4vw, 80px);
 }
 :where(.v9-editorial-about) .hx .eyebrow {
   margin-bottom: clamp(1.4rem, 2.4vw, 2.2rem);
@@ -536,8 +536,9 @@
   color: var(--ink);
 }
 :where(.v9-editorial-about) .hx--ed .hx-h {
-  font-size: clamp(2.9rem, 8.2vw, 7rem);
-  max-width: 13ch;
+  font-size: clamp(2.3rem, 4.2vw, 3.4rem);
+  line-height: 1.06;
+  max-width: 20ch;
 }
 :where(.v9-editorial-about) .hx--ed .hx-h em {
   font-style: italic;
@@ -546,8 +547,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(220px, 0.65fr);
   gap: clamp(24px, 5vw, 90px);
-  margin-top: clamp(30px, 4.4vw, 60px);
-  padding-top: clamp(20px, 2.4vw, 30px);
+  margin-top: 32px;
+  padding-top: 24px;
   border-top: 1px solid var(--ink);
   align-items: start;
 }
@@ -559,7 +560,7 @@
 :where(.v9-editorial-about) .hx-row .lead {
   margin-top: 0;
   max-width: 44ch;
-  font-size: clamp(1.12rem, 1.7vw, 1.38rem);
+  font-size: clamp(1.08rem, 1.55vw, 1.28rem);
 }
 :where(.v9-editorial-about) .hx-side {
   font-size: 0.9rem;
@@ -604,7 +605,7 @@
 :where(.v9-editorial-about) .ab-hs-ft {
   margin-top: 1rem;
   font-family: var(--mono);
-  font-size: 0.62rem;
+  font-size: max(12px, 0.62rem);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -692,7 +693,7 @@
 :where(.v9-editorial-about) .ab-ink-n em {
   font-style: normal;
   font-family: var(--mono);
-  font-size: 0.62rem;
+  font-size: max(12px, 0.62rem);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--pw2);
@@ -726,7 +727,7 @@
   bottom: -22px;
   transform: translateX(-50%);
   font-family: var(--mono);
-  font-size: 0.6rem;
+  font-size: max(12px, 0.6rem);
   letter-spacing: 0.12em;
   color: var(--pw2);
 }
@@ -766,14 +767,14 @@
 :where(.v9-editorial-about) .ab-src {
   margin-top: 14px;
   font-family: var(--mono);
-  font-size: 0.64rem;
+  font-size: max(12px, 0.64rem);
   letter-spacing: 0.08em;
   color: var(--pw2);
 }
 :where(.v9-editorial-about) .ab-k {
   display: block;
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: max(12px, 0.68rem);
   letter-spacing: 0.14em;
   color: var(--ink-3);
   margin-bottom: 0.7rem;
@@ -816,7 +817,7 @@
   display: block;
   margin-top: 1rem;
   font-family: var(--mono);
-  font-size: 0.64rem;
+  font-size: max(12px, 0.64rem);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -902,7 +903,7 @@
 }
 :where(.v9-editorial-about) .ab-sign span {
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: max(12px, 0.66rem);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -1119,162 +1120,13 @@
   margin-top: clamp(30px, 4vw, 48px);
   border-top-color: var(--line-2);
 }
-:where(.v9-editorial-about) .ab-db {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: clamp(44px, 5.6vw, 76px);
-}
-@media (max-width: 760px) {
-  :where(.v9-editorial-about) .ab-db {
-    grid-template-columns: 1fr;
-  }
-}
-:where(.v9-editorial-about) .ab-db-q {
-  grid-column: 1/-1;
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: clamp(1.5rem, 2.4vw, 2rem);
-  line-height: 1.2;
-  color: var(--ink);
-  letter-spacing: -0.01em;
-}
-:where(.v9-editorial-about) .ab-db-q .pf-k {
-  display: block;
-  margin-bottom: 0.7rem;
-}
-:where(.v9-editorial-about) .ab-db-c {
-  position: relative;
-  margin: 0;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: var(--card-r);
-  padding: 1.35rem 1.45rem 1.4rem;
-  display: flex;
-  flex-direction: column;
-  transition:
-    border-color 0.3s ease,
-    opacity 0.4s ease;
-}
-:where(.v9-editorial-about) .ab-db-t {
-  margin: 0.8rem 0 1.3rem;
+:where(.v9-editorial-about) .ab-retention {
+  margin: clamp(28px, 4vw, 44px) 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
   font-size: 1rem;
   line-height: 1.6;
   color: var(--ink-2);
-  flex: 1;
-}
-:where(.v9-editorial-about) .ab-db-ask {
-  grid-column: 1/-1;
-  font-size: 0.95rem;
-  color: var(--ink-3);
-  margin-top: -0.4rem;
-}
-:where(.v9-editorial-about) .ab-db-b {
-  align-self: flex-start;
-  font: 500 0.92rem var(--body);
-  color: var(--ink);
-  background: none;
-  border: 1px solid var(--line-2);
-  border-radius: 100px;
-  padding: 0.6em 1.15em;
-  cursor: pointer;
-  transition:
-    background 0.2s ease,
-    color 0.2s ease,
-    border-color 0.2s ease;
-}
-:where(.v9-editorial-about) .ab-db-b:hover {
-  border-color: var(--ink);
-}
-:where(.v9-editorial-about) .ab-db-yours {
-  pointer-events: none;
-  position: absolute;
-  left: 1.45rem;
-  bottom: 1.55rem;
-  font-family: var(--mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-:where(.v9-editorial-about) .ab-db.done .ab-db-b {
-  visibility: hidden;
-}
-:where(.v9-editorial-about) .ab-db-c.picked {
-  border-color: var(--ink);
-}
-:where(.v9-editorial-about) .ab-db-c.picked .ab-db-yours {
-  opacity: 1;
-}
-:where(.v9-editorial-about) .ab-db.done .ab-db-c:not(.picked) {
-  opacity: 0.62;
-}
-:where(.v9-editorial-about) .ab-db.done.skipped .ab-db-c {
-  opacity: 1;
-}
-:where(.v9-editorial-about) .ab-db.js .ab-db-ft {
-  opacity: 0;
-  transform: translateY(8px);
-  transition:
-    opacity 0.5s ease 0.5s,
-    transform 0.6s var(--ease) 0.5s;
-}
-:where(.v9-editorial-about) .ab-db.js.done .ab-db-ft {
-  opacity: 1;
-  transform: none;
-}
-:where(.v9-editorial-about) .ab-db-r {
-  display: block;
-  font-family: var(--display);
-  font-size: 1.25rem;
-  line-height: 1.3;
-  color: var(--ink);
-  margin-bottom: 0.4rem;
-}
-:where(.v9-editorial-about) .ab-db-skip {
-  grid-column: 1/-1;
-  justify-self: start;
-  display: none;
-  background: none;
-  border: 0;
-  padding: 0 0 2px;
-  border-bottom: 1px solid rgba(19, 19, 19, 0.25);
-  font: 500 0.9rem var(--body);
-  color: var(--ink-2);
-  cursor: pointer;
-}
-:where(.v9-editorial-about) .ab-db.js .ab-db-skip {
-  display: inline-block;
-}
-:where(.v9-editorial-about) .ab-db.done .ab-db-skip {
-  display: none;
-}
-:where(.v9-editorial-about) .ab-db-c blockquote {
-  margin: 0.8rem 0 0;
-  font-size: 1rem;
-  line-height: 1.6;
-  color: var(--ink-2);
-}
-:where(.v9-editorial-about) .ab-db-c .ab-stamp {
-  top: 14px;
-  right: 14px;
-  transform: rotate(-6deg) scale(1.35);
-}
-:where(.v9-editorial-about) .ab-db-c .ab-stamp.on {
-  opacity: 0.9;
-  transform: rotate(-6deg) scale(1);
-  transition:
-    opacity 0.12s ease,
-    transform 0.26s cubic-bezier(0.3, 1.6, 0.5, 1);
-}
-:where(.v9-editorial-about) .ab-db-ft {
-  grid-column: 1/-1;
-  max-width: 62ch;
-  font-size: 0.95rem;
-  line-height: 1.6;
-  color: var(--ink-3);
 }
 :where(.v9-editorial-about) .ab-cl {
   list-style: none;
@@ -1530,9 +1382,6 @@
     transform: translateY(-2px) !important;
     box-shadow: none !important;
   }
-  :where(.v9-editorial-about) .ab-db-b:hover {
-    border-color: var(--ink-3);
-  }
 }
 :where(.v9-editorial-about) :focus-visible {
   outline: 2px solid var(--ink);
@@ -1591,8 +1440,7 @@
   :where(.v9-editorial-about) .link {
     min-height: 40px;
   }
-  :where(.v9-editorial-about) .ab-more,
-  :where(.v9-editorial-about) .ab-db-skip {
+  :where(.v9-editorial-about) .ab-more {
     min-height: 40px;
   }
 }
@@ -1661,4 +1509,10 @@
 .v9-editorial-about .hx-side .ab-word-pair {
   display: inline-block;
   white-space: nowrap;
+}
+
+@media (min-width: 1024px) {
+  :where(.v9-editorial-about) .hx > .wrap {
+    max-width: var(--site-hero-wrap);
+  }
 }

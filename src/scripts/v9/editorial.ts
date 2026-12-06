@@ -24,44 +24,6 @@ if (scope) {
     more.hidden = false;
     setOpen(false);
   }
-  const debate = scope.querySelector<HTMLElement>('#abDb');
-  if (debate) {
-    const choices = debate.querySelectorAll<HTMLButtonElement>('.ab-db-b');
-    const settle = (side?: string) => {
-      debate.classList.add('done');
-      debate.classList.toggle('skipped', !side);
-      debate.querySelectorAll<HTMLElement>('.ab-db-c').forEach((card) => {
-        const picked = card.dataset.side === side;
-        card.classList.toggle('picked', picked);
-        card.querySelector('button')!.setAttribute('aria-pressed', String(picked));
-      });
-      debate.querySelector('.ab-db-r')!.textContent =
-        side === 'keep'
-          ? 'You’d keep them. So would Abhishek. We went the other way. '
-          : side === 'let'
-            ? 'You’d let them go. So did we, and Abhishek still disagrees. '
-            : 'Where we landed, for now. ';
-      const stamp = debate.querySelector<HTMLElement>('.ab-stamp');
-      stamp?.classList.add('on');
-      if (stamp && !matchMedia('(prefers-reduced-motion: reduce)').matches)
-        stamp.animate(
-          [
-            { opacity: 0, transform: 'rotate(-6deg) scale(1.35)' },
-            { opacity: 0.9, transform: 'rotate(-6deg) scale(1)' },
-          ],
-          { delay: 550, duration: 260, fill: 'backwards', easing: 'cubic-bezier(.3,1.6,.5,1)' }
-        );
-    };
-    choices.forEach((button) => {
-      button.hidden = false;
-      button.addEventListener('click', () => settle(button.closest<HTMLElement>('[data-side]')!.dataset.side));
-    });
-    const skip = debate.querySelector<HTMLButtonElement>('.ab-db-skip')!;
-    skip.hidden = false;
-    skip.addEventListener('click', () => settle());
-    // The actual retention policy stays visible before a choice; this is a demonstration, not a preference setting.
-    skip.style.display = 'inline-block';
-  }
   const weights: Record<string, { name: string; values: number[] }> = JSON.parse(
     scope.querySelector('[data-sector-weights]')?.textContent || '{}'
   );

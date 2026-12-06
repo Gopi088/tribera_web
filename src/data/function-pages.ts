@@ -143,8 +143,7 @@ export const functionPages: FunctionPageData[] = [
       'Raghav — SRE who has carried a pager for eight years across three continents',
       'Archana — platform lead currently arguing with three vendors on behalf of their developers. They do it, is the point',
     ],
-    trustFt:
-      'Every engineering interview is run by someone who has held the job — a senior engineer, a platform lead, an architect — <b>not a recruiter reading a script.</b> They only interview on ground they have actually worked.',
+    trustFt: 'When the interviewer and our model disagree on a score, a second interviewer settles it.',
     faqs: [
       {
         q: 'Do you evaluate candidates on our specific tech stack?',
@@ -256,8 +255,7 @@ export const functionPages: FunctionPageData[] = [
       'A data architect who once rebuilt a warehouse in a weekend and lived',
       'Platform engineers who own a pipeline the way a pilot owns a stack',
     ],
-    trustFt:
-      'Every data interview is run by someone who has held the job — a data engineer, a head of analytics, a CDO — <b>not by a recruiter with a vocabulary list</b>. They only ask on ground they have actually worked.',
+    trustFt: 'When the interviewer and our model disagree on a score, a second interviewer settles it.',
     faqs: [
       {
         q: 'Do you distinguish data engineering from analytics engineering?',
@@ -369,8 +367,7 @@ export const functionPages: FunctionPageData[] = [
       'Network engineers who have diagnosed to the packet, not to the vendor ticket',
       'Capacity people who happen to know how much power the new box is going to use',
     ],
-    trustFt:
-      'Every reliability interview is run by someone who has been the on-call — <b>not a recruiter who has read the runbook</b>. They will ask the question your ping wall would ask.',
+    trustFt: 'When the interviewer and our model disagree on a score, a second interviewer settles it.',
     faqs: [
       {
         q: 'Do you hire SREs who never write code?',
@@ -482,8 +479,7 @@ export const functionPages: FunctionPageData[] = [
       'Architects who have designed zero-trust in production, not in a deck',
       'CISO candidates who have presented a breach to a board — and survived it',
     ],
-    trustFt:
-      'Every security interview is run by someone who has held the role — SOC lead, AppSec architect, CISO — <b>not by a recruiter with a CISSP</b>. They will ask you the questions your own on-call would ask.',
+    trustFt: 'When the interviewer and our model disagree on a score, a second interviewer settles it.',
     faqs: [
       {
         q: 'How do you handle candidates with strong certificates but no incidents?',
@@ -595,8 +591,7 @@ export const functionPages: FunctionPageData[] = [
       'Risk officers who have elevated a risk to a board and lived to describe it',
       'A CFO advisor who has sat on the other side of a term sheet negotiation',
     ],
-    trustFt:
-      'Every finance and risk interview is run by someone who has held the role — <b>a controller, a CFO, a CRO</b> — not someone with a framed certificate and a glossary. They speak the language your number is written in.',
+    trustFt: 'When the interviewer and our model disagree on a score, a second interviewer settles it.',
     faqs: [
       {
         q: 'Do you assess finance candidates on their certification depth?',
@@ -708,8 +703,7 @@ export const functionPages: FunctionPageData[] = [
       'Design system leads building without their team collapsing on Monday',
       'Researchers whose recommendations changed a decision more than once',
     ],
-    trustFt:
-      'Every product and design interview is run by someone who has shipped the thing — a principal designer, a CPO, a PM who has carried a launch — <b>not a recruiter with a portfolio checklist</b>.',
+    trustFt: 'When the interviewer and our model disagree on a score, a second interviewer settles it.',
     faqs: [
       {
         q: 'How do you test for taste without biases sneaking in?',
@@ -821,8 +815,7 @@ export const functionPages: FunctionPageData[] = [
       'Process excellence people who made a process faster without breaking it',
       'Operations heads who have walked a plant floor not a board room',
     ],
-    trustFt:
-      'Every operations interview is run by someone who has covered a weekend and taken the escalation — <b>not someone who has drawn the process on a board</b>. They only judge what they have run.',
+    trustFt: 'When the interviewer and our model disagree on a score, a second interviewer settles it.',
     faqs: [
       {
         q: 'How do you assess judgment under incomplete information?',
@@ -911,8 +904,7 @@ export const functionPages: FunctionPageData[] = [
       'Board members who have chaired a difficult AGM and stayed on',
       'CXOs who have built their own succession without being asked',
     ],
-    trustFt:
-      'Every leadership interview is run by someone who has sat in the seat — a CEO, a COO, a chair — <b>not someone who has studied them from the outside</b>. The room knows the room.',
+    trustFt: 'When the interviewer and our model disagree on a score, a second interviewer settles it.',
     qqs: [
       {
         q: 'Tell me about the decision nobody else would take.',

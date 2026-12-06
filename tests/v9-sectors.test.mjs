@@ -132,7 +132,7 @@ try {
           await page.locator('#inBars b').allTextContents(),
           sample.functions[i].v.map((v) => `${v}%`)
         );
-        assert.match(await page.locator('.in-tag').textContent(), /Illustrative.*sample data/);
+        assert.match(await page.locator('.in-tag').textContent(), /Sample data/);
       }
       assert.equal(await page.locator('.in-sub input, .in-sub button').count(), 0);
       assert.equal(await page.locator('.in-sub a.btn').getAttribute('href'), '/blog#sub');

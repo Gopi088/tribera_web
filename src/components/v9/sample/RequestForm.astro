@@ -1,8 +1,15 @@
+---
+const { inDialog = false } = Astro.props;
+---
+
 <div class="tf-head" data-sample-header>
   <div>
-    <p class="tf-eyebrow">Sample write-up</p><h2 class="tf-title">Get the full sample</h2><p class="tf-intro">
-      We’ll email you the PDF. No follow-up unless you ask.
-    </p>
+    <p class="tf-eyebrow">{inDialog ? 'Sample' : 'Sample write-up'}</p><h2
+      class="tf-title"
+      id={inDialog ? 'sample-dialog-title' : undefined}
+    >
+      {inDialog ? 'Get a sample write-up' : 'Get the full sample'}
+    </h2><p class="tf-intro">Scores, interview evidence and assessment notes in a two-page report.</p>
   </div>
 </div>
 <form
@@ -44,11 +51,14 @@
       autocomplete="email"
       required
       maxlength="254"
-      aria-describedby="sample-email-help sample-email-error"
-    /><span class="tf-help" id="sample-email-help">We’ll send the PDF to this address.</span><span
-      class="tf-error"
-      id="sample-email-error"
-      hidden></span></label
+      aria-describedby={inDialog ? 'sample-email-error' : 'sample-email-help sample-email-error'}
+    />{
+      !inDialog && (
+        <span class="tf-help" id="sample-email-help">
+          We’ll send the PDF to this address.
+        </span>
+      )
+    }<span class="tf-error" id="sample-email-error" hidden></span></label
   >
   <input
     type="text"
@@ -64,15 +74,26 @@
     name="request_token"
     value=""
   />
-  <div class="tf-footer">
+  <div class:list={['tf-footer', { 'tf-footer-inline': inDialog }]}>
+    {
+      inDialog && (
+        <p class="tf-privacy">
+          We’ll use these details only to send the sample. <a href="/privacy">Privacy policy</a>
+        </p>
+      )
+    }
     <div class="tf-actions tf-actions-end">
       <button class="tf-button" type="submit" disabled>Email me the sample</button>
-    </div><p class="tf-privacy">
-      We’ll use these details only to send the sample. <a href="/privacy">Privacy policy</a>
-    </p>
+    </div>{
+      !inDialog && (
+        <p class="tf-privacy">
+          We’ll use these details only to send the sample. <a href="/privacy">Privacy policy</a>
+        </p>
+      )
+    }
   </div>
   <p class="tf-help sw-ready" data-sample-ready data-sample-status role="status">
-    Use the alternative form below to request your sample.
+    Use the link below to request the sample.
   </p>
   <p class="tf-alert" id="swErr" role="alert" hidden></p>
 </form>
@@ -83,4 +104,4 @@
     </p>
   </div>
 </div>
-<p class="sw-native tf-help"><a href="/.netlify/functions/sample-form-v9">Request the sample another way</a></p>
+<p class="sw-native tf-help"><a href="/.netlify/functions/sample-form-v9">Open the sample request form</a></p>

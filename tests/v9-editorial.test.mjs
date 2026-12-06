@@ -90,16 +90,12 @@ try {
         .evaluateAll((cells) => cells.every((cell) => getComputedStyle(cell).opacity === '1')),
       true
     );
-    for (const side of ['keep', 'let', 'skip']) {
-      if (side !== 'keep') await goto('about');
-      await page.locator(side === 'skip' ? '.ab-db-skip' : `[data-side="${side}"] .ab-db-b`).click();
-      assert.ok(await page.locator('.ab-db-ft').isVisible());
-      assert.match(
-        await page.locator('.ab-db-r').textContent(),
-        side === 'keep' ? /You’d keep them/ : side === 'let' ? /You’d let them go/ : /Where we landed/
-      );
-      assert.equal(await page.locator('.ab-db-b[aria-pressed="true"]').count(), side === 'skip' ? 0 : 1);
-    }
+    assert.equal(await page.locator('#abDb').count(), 0);
+    assert.match(
+      await page.locator('.ab-retention').textContent(),
+      /You can request deletion of your transcript at any time/
+    );
+    assert.equal(await page.locator('.ab-retention a').getAttribute('href'), '/privacy');
     records.push({
       page: 'about',
       width,
@@ -110,7 +106,7 @@ try {
         'portraits decoded',
         'four history steps',
         '36 visible closing cells',
-        'both debate choices and skip',
+        'deletion request and privacy policy link',
       ],
     });
     await goto('bfsi');
@@ -223,7 +219,7 @@ try {
   await nojs.goto(`${base}/__v9/about`);
   assert.equal(await nojs.locator('#abFold').evaluate((el) => el.getBoundingClientRect().height > 500), true);
   assert.equal(await nojs.locator('#abMore').isVisible(), false);
-  assert.ok(await nojs.locator('.ab-db-ft').isVisible());
+  assert.ok(await nojs.locator('.ab-retention').isVisible());
   await nojs.goto(`${base}/__v9/bfsi`);
   assert.deepEqual(await nojs.locator('#ixC .ix-b').allTextContents(), ['22', '18', '6', '20', '8', '26']);
   const faq = nojs.locator('.faq-item').nth(2);

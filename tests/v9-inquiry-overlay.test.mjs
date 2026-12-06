@@ -19,7 +19,7 @@ const runtimePaths = new Set([
     : []),
 ]);
 
-test('all three inquiry popups retain the original page with a translucent backdrop', async () => {
+test('inquiry and sample popups retain the original page with a translucent backdrop', async () => {
   const browser = await chromium.launch();
   try {
     for (const width of [390, 1440]) {
@@ -28,7 +28,7 @@ test('all three inquiry popups retain the original page with a translucent backd
       page.on('pageerror', (error) => errors.push(error.message));
       await page.goto(base);
       const url = page.url();
-      for (const kind of ['question', 'hiring', 'demo']) {
+      for (const kind of ['question', 'hiring', 'demo', 'sample']) {
         await page
           .locator(kind === 'hiring' ? '.hero-c [data-hiring-open]' : `[data-${kind}-open]`)
           .first()
@@ -56,7 +56,7 @@ test('all three inquiry popups retain the original page with a translucent backd
 test('clicks during delayed popup initialization stay on the existing page and open when ready', async () => {
   const browser = await chromium.launch();
   try {
-    for (const kind of ['question', 'hiring', 'demo']) {
+    for (const kind of ['question', 'hiring', 'demo', 'sample']) {
       const page = await browser.newPage({ reducedMotion: 'reduce' });
       let release;
       const ready = new Promise((resolve) => {

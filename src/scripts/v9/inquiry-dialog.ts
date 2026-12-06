@@ -1,4 +1,6 @@
 import { validateFields } from './form-validation';
+// Bind the sample popup before announcing readiness to replay queued CTA clicks.
+import './sample-dialog';
 
 for (const dialog of document.querySelectorAll<HTMLDialogElement>('[data-inquiry-dialog]')) {
   const hiring = dialog.dataset.inquiryDialog === 'hiring';

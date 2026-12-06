@@ -1,16 +1,37 @@
 ---
-import '../../assets/styles/v9/fonts.css';
-import manifest from '../../../public/fonts/v9/manifest.json';
-const preloads = ['Inter Tight', 'Fraunces'].map(
-  (family) =>
-    manifest.faces.find(
-      (face) => face.family === family && face.style === 'normal' && face.weight === 400 && face.subset === 'latin'
-    )!
-);
+import { baseFontVersion, italicFontVersion, onDemandItalicFontCss } from '../../utils/site-font-styles';
+interface Props {
+  warmItalic?: boolean;
+}
+const { warmItalic = false } = Astro.props;
 ---
 
 <link rel="icon" href="/brand/v9/favicon.ico" sizes="48x48" />
 <link rel="icon" href="/brand/v9/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/brand/v9/apple-touch-icon.png" />
 <link rel="manifest" href="/brand/v9/site.webmanifest" />
-{preloads.map((face) => <link rel="preload" href={`/fonts/v9/${face.file}`} as="font" type="font/woff2" crossorigin />)}
+
+<link rel="stylesheet" href={`/fonts/tribera.css?v=${baseFontVersion}`} />
+{
+  warmItalic ? (
+    <link rel="stylesheet" href={`/fonts/tribera-italic.css?v=${italicFontVersion}`} />
+  ) : (
+    <style is:inline set:html={onDemandItalicFontCss} />
+  )
+}
+
+<script is:inline define:vars={{ warmItalic }}>
+  // Start decoding before the body is parsed. Waiting for text to request these
+  // faces can paint a taller fallback layout even when font bytes are bundled.
+  if (document.fonts?.load) {
+    const faces = [
+      '400 16px "V9 Inter Tight"',
+      '400 16px "V9 Fraunces"',
+      '500 16px "V9 Fraunces"',
+      '400 12px "V9 JetBrains Mono"',
+      '500 12px "V9 JetBrains Mono"',
+    ];
+    if (warmItalic) faces.push('italic 400 16px "V9 Fraunces"', 'italic 500 16px "V9 Fraunces"');
+    void Promise.allSettled(faces.map((face) => document.fonts.load(face, 'BESbswy0123456789')));
+  }
+</script>

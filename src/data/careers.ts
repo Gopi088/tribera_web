@@ -37,7 +37,7 @@ export const CAREER_ROLES: CareerRole[] = [
     mode: 'Onsite',
     exp: '3–6 years',
     feat: true,
-    blurb: 'Great hiring products feel simple on the surface. That simplicity is earned in the backend.',
+    blurb: 'Build and run the APIs and services behind our hiring workflows.',
     w: [26, 30, 16, 10, 14, 4],
     own: [
       'Build the APIs and services behind the hiring workflows',
@@ -45,14 +45,14 @@ export const CAREER_ROLES: CareerRole[] = [
       'Work with product and the AI team on evaluation logic, scoring and data flow',
       'Own what you ship, including the parts that break',
     ],
-    why: 'Simple products only stay simple when the systems underneath are rigorous. Everything a hiring manager sees on our platform is a decision somebody made in the backend first.',
+    why: 'The services you build support the information and decisions hiring managers see in the product.',
     scored: [
-      'A tradeoff you made and can still defend. Not the framework choice — the one that cost you something.',
-      'Whether what you built is still easy to reason about a year later. We will ask about something you would build differently now.',
-      'What you did the night it broke and it was yours. The interval before anyone knew is the interesting part.',
-      'Explaining a technical constraint to somebody who is not technical, without making them feel stupid.',
-      'Shipping without leaving a mess for the next person. Both halves count.',
-      'Knowing which of two correct solutions costs less to run, and saying so unprompted.',
+      'API and data-design choices explained through alternatives, constraints and the consequences of the decision.',
+      'Correct, maintainable backend code, tests for failure cases and a clear account of how you debugged a difficult issue.',
+      'Your contribution to resolving a production issue, how you worked with others and how you checked the fix.',
+      'A clear explanation of a technical constraint, adapted to the person making the decision.',
+      'How you planned and delivered work against a deadline, prioritised changes and allowed time for testing.',
+      'Operating-cost trade-offs tied to expected load and the product need.',
     ],
     bring: [
       'Backend experience in production systems people actually depend on',
@@ -68,8 +68,7 @@ export const CAREER_ROLES: CareerRole[] = [
       'Anything AI-adjacent in production',
       'Distributed systems, async workflows, event-driven services',
     ],
-    prompt:
-      'The paragraph matters more. Tell us about something you built that you would build differently now — that is the first question anyway, so you may as well start there.',
+    prompt: 'Tell us about something you built and what you would change about it now.',
   },
   {
     slug: 'ai-ml-engineer',
@@ -80,7 +79,7 @@ export const CAREER_ROLES: CareerRole[] = [
     mode: 'Onsite',
     exp: '2–5 years',
     feat: true,
-    blurb: 'Practical AI systems that make hiring decisions clearer, more structured, and easier to trust.',
+    blurb: 'Build the AI and ML workflows behind candidate evaluation and decision support.',
     w: [30, 26, 14, 10, 16, 4],
     own: [
       'Build AI and ML workflows that improve candidate evaluation and decision support',
@@ -88,14 +87,14 @@ export const CAREER_ROLES: CareerRole[] = [
       'Partner with backend and product teams to keep the system explainable, reliable, and useful in practice',
       'Track quality, failure modes, and assessment quality over time',
     ],
-    why: 'Tribera\u2019s value comes from better judgment, not more automation for its own sake. This role makes that real in the product.',
+    why: 'This role helps turn interview evidence into clear, consistent candidate assessments.',
     scored: [
-      'A modelling choice you made and can still defend — especially the one that did not work.',
-      'Whether your system is still legible a year later: what it does, why, and what it would take to change it.',
-      'What you did when the model misbehaved in production and it was yours. The interval before anyone knew is the interesting part.',
-      'Explaining a statistical result to somebody who is not technical — including why it might be wrong.',
-      'Shipping an experiment to production without leaving a mess for the next person. Both halves count.',
-      'Knowing when a simpler model is the right answer, and saying so unprompted.',
+      'A modelling choice justified against evaluation results, including failure cases and the limits of the evidence.',
+      'Reproducible code and evaluation that others can inspect, including error analysis and checks for uneven results across user or candidate groups.',
+      'Your contribution to tracing a model issue in production, resolving it with the team and checking the result.',
+      'An accurate explanation of a model result, its uncertainty and its limitations to someone making a product decision.',
+      'How you moved an experiment towards a working feature against a deadline, adjusted priorities and checked readiness.',
+      'A choice between models justified by the expected benefit, latency and running cost.',
     ],
     bring: [
       'Applied ML experience in real products',
@@ -111,8 +110,7 @@ export const CAREER_ROLES: CareerRole[] = [
       'Familiarity with LLM tooling and prompt evaluation',
       'Background in search, ranking, or classification systems',
     ],
-    prompt:
-      'The paragraph matters more. Tell us about something you built that you would build differently now — that is the first question anyway, so you may as well start there.',
+    prompt: 'Tell us about an evaluation or model result that changed a decision you made.',
   },
   {
     slug: 'software-intern',
@@ -123,7 +121,7 @@ export const CAREER_ROLES: CareerRole[] = [
     mode: 'Onsite',
     exp: 'Student or recent graduate',
     feat: false,
-    blurb: 'This is not a shadowing internship. You will do real work, ship real output, and learn in context.',
+    blurb: 'Work on features, fixes and internal tools, with code review and feedback.',
     w: [20, 22, 22, 16, 16, 4],
     own: [
       'Contribute to feature work, fixes, and internal tooling',
@@ -131,14 +129,14 @@ export const CAREER_ROLES: CareerRole[] = [
       'Write clean code, take feedback well, and ship with review',
       'Build confidence through real production exposure',
     ],
-    why: 'Interns at Tribera leave with real context, real skills, and work that actually mattered.',
+    why: 'You’ll contribute to the product while learning how the team builds, reviews and ships software.',
     scored: [
-      'A choice you made in a project and can still defend — including the one that went wrong.',
-      'Whether the code you wrote is easy for someone else to pick up. We will ask about something you would build differently now.',
-      'What you did when something you shipped was yours. The interval before anyone knew is the interesting part.',
-      'Explaining what you built to somebody who did not build it with you, without losing them.',
-      'Finishing something properly rather than finishing something early. Both halves count.',
-      'Knowing the difference between solving a problem and solving the problem in front of you.',
+      'A project decision explained through the alternatives, constraints and what you learned.',
+      'Code that solves the task, tests for likely failures and an explanation of how you debugged it.',
+      'A problem you identified in your own work, the action you took and how you checked it was resolved.',
+      'A clear walkthrough of a project, including your contribution and how it works.',
+      'How you planned a task against a deadline, adjusted priorities and checked the result.',
+      'How you identified who needed the project, what a useful result would be and where to spend limited time.',
     ],
     bring: [
       'Strong interest in software engineering and product building',
@@ -152,8 +150,7 @@ export const CAREER_ROLES: CareerRole[] = [
       'Exposure to Git, debugging workflows, and shipping code with review',
       'Interest in AI-assisted products',
     ],
-    prompt:
-      'The paragraph matters more. Tell us about something you built — a project, a script, anything — that you would build differently now. That is the first question anyway, so you may as well start there.',
+    prompt: 'Tell us about a project or script you built and what you would improve.',
   },
   {
     slug: 'talent-advisor',
@@ -165,8 +162,7 @@ export const CAREER_ROLES: CareerRole[] = [
     mode: 'Onsite',
     exp: '4+ years',
     feat: true,
-    blurb:
-      'The resume tells you what someone did. It rarely tells you what they can do. We are building the team that knows the difference.',
+    blurb: 'Own client searches from brief to signed offer.',
     w: [28, 16, 16, 26, 8, 6],
     own: [
       'Read capability, not credentials — and act on it',
@@ -174,14 +170,14 @@ export const CAREER_ROLES: CareerRole[] = [
       'Build quality-first pipelines, not volume-driven ones',
       'Own every role from brief to signed offer',
     ],
-    why: 'Evidence over impressions. Outcomes over activity. This role is where that difference gets made, one search at a time.',
+    why: 'Your assessments help clients decide which candidates to meet and hire.',
     scored: [
-      'A candidate call you made against the obvious read — and how it held up. We will ask about the one you got wrong.',
-      'Whether your assessment still holds a year later. We will ask about a candidate you were wrong about and what you missed.',
-      'What you did when a search you owned stalled, and it was yours. The interval before anyone knew is the interesting part.',
-      'Telling a client something they do not want to hear about their own process, and staying useful.',
-      'Moving a search forward without lowering the bar. Both halves count.',
-      'Knowing when a role should not be filled at all — and saying so before the search starts.',
+      'A candidate assessment supported by evidence against the role requirements, including what changed your view.',
+      'A repeatable search and assessment approach, with clear sourcing choices, structured notes and consistent use of the scorecard.',
+      'Your contribution to moving a stalled search forward and working with the client and candidate through an offer decision.',
+      'A difficult client or candidate conversation, with the concern explained clearly and next steps agreed.',
+      'How you prioritised work and followed up against a hiring deadline while maintaining assessment standards.',
+      'A search approach tied to why the client needs the role, the budget and constraints that could affect a hire.',
     ],
     bring: [
       'Deep experience in agency or high-growth startup hiring',
@@ -195,8 +191,7 @@ export const CAREER_ROLES: CareerRole[] = [
       'Familiarity with structured interviewing and scorecards',
       'A network of senior talent you can actually pick up the phone to',
     ],
-    prompt:
-      'The paragraph matters more. Tell us about a candidate you were wrong about, and what changed your read — that is the first question anyway, so you may as well start there.',
+    prompt: 'Tell us about a candidate assessment you reconsidered and what changed your view.',
   },
   {
     slug: 'senior-delivery-partner',
@@ -208,8 +203,7 @@ export const CAREER_ROLES: CareerRole[] = [
     mode: 'Onsite',
     exp: '7+ years',
     feat: false,
-    blurb:
-      'Activity is easy to measure. Outcomes are harder. We are accountable for who joins, not for how many profiles were shared.',
+    blurb: 'Own delivery across multiple clients, from the brief to the candidate’s first day.',
     w: [24, 12, 24, 20, 10, 10],
     own: [
       'Full delivery accountability across multiple clients',
@@ -217,14 +211,14 @@ export const CAREER_ROLES: CareerRole[] = [
       'The scorecard discipline on every role, even when clients push back',
       'Build the process that makes closure repeatable, not accidental',
     ],
-    why: 'We do not count profiles shared. We count people who joined. This role owns that number.',
+    why: 'This role coordinates the work needed to move client searches from the brief through to joining.',
     scored: [
-      'A delivery decision where the pressure said one thing and the data said another — and which one you followed.',
-      'Whether your delivery process would survive a new client with the same team. We will ask about the last one that did not.',
-      'What you did when a client programme started sliding, and it was yours. The interval before anyone knew is the interesting part.',
-      'Explaining a miss to a client before they found it themselves.',
-      'Keeping multiple roles moving without letting any one of them degrade. Both halves count.',
-      'Knowing when a fee, a scope, or a client is wrong for us — and acting on it.',
+      'A delivery decision under pressure, with the evidence, competing priorities and consequences explained.',
+      'A delivery process you improved using conversion, drop-off or time-to-hire data, and evidence of what changed.',
+      'How you coordinated people and client commitments to recover delivery at risk, including your own actions.',
+      'A delivery shortfall communicated to a client, with a clear recovery plan and updates.',
+      'How you prioritised competing searches against deadlines, allocated work and tracked progress.',
+      'A decision involving fees, scope or client fit, with the effect on delivery and business value explained.',
     ],
     bring: [
       'Proven leadership in recruitment delivery or program management',
@@ -238,8 +232,7 @@ export const CAREER_ROLES: CareerRole[] = [
       'Background in technical or engineering hiring',
       'Familiarity with MSP, RPO, or large account environments',
     ],
-    prompt:
-      'The paragraph matters more. Tell us about an outcome you owned that nearly did not happen, and what you did about it — that is the first question anyway, so you may as well start there.',
+    prompt: 'Tell us about a delivery outcome that was at risk and how you handled it.',
   },
   {
     slug: 'talent-associate',
@@ -251,8 +244,7 @@ export const CAREER_ROLES: CareerRole[] = [
     mode: 'Onsite',
     exp: 'Entry level',
     feat: false,
-    blurb:
-      'Every expert was once a beginner who refused to stay one. You will not file resumes. You will learn to read people.',
+    blurb: 'Assess candidates, speak with them directly and take responsibility for searches.',
     w: [18, 14, 20, 30, 12, 6],
     own: [
       'Identify real capability — not just keyword matching',
@@ -260,14 +252,14 @@ export const CAREER_ROLES: CareerRole[] = [
       'Understand what structured, quality hiring looks like',
       'Own roles end to end with real accountability',
     ],
-    why: 'This is not a role where you file resumes. It is where you learn to see potential.',
+    why: 'You’ll learn candidate assessment while taking responsibility for searches and candidate communication.',
     scored: [
-      'A first impression you later revised — and what changed your read.',
-      'Whether the notes and shortlists you produce are useful to someone else without explanation.',
-      'What you did when something you owned went wrong, and it was yours.',
-      'Having a direct conversation with a candidate or client without softening it into mush.',
-      'Learning fast and acting on feedback the same week. Both halves count.',
-      'Understanding that a livelihood sits behind every resume you read, and behaving like it.',
+      'A first impression you revised after checking the evidence and considering another explanation.',
+      'Accurate, organised research or notes that let someone else check your sources and reasoning.',
+      'A mistake in work you owned, the steps you took to correct it and how you followed through.',
+      'A clear written message or conversation that helped someone understand information or agree a next step.',
+      'How you prioritised tasks, applied feedback and worked towards a deadline.',
+      'How a candidate’s experience relates to an employer’s need, using a role brief or a practice example.',
     ],
     bring: [
       'Curiosity that drives understanding, not assumption',
@@ -281,8 +273,7 @@ export const CAREER_ROLES: CareerRole[] = [
       'Strong writing — emails, notes, summaries',
       'Interest in how AI is changing the way people get hired',
     ],
-    prompt:
-      'The paragraph matters more. Tell us about a time you were wrong about someone, and what changed your read — that is the first question anyway, so you may as well start there.',
+    prompt: 'Tell us about a time you changed your first impression of someone.',
   },
   {
     slug: 'growth-intern',
@@ -293,7 +284,7 @@ export const CAREER_ROLES: CareerRole[] = [
     mode: 'Onsite',
     exp: 'Entry level',
     feat: false,
-    blurb: 'Not every conversation closes a deal. The best ones open a door. That is the whole job, and it matters.',
+    blurb: 'Research prospective clients, write personalised outreach and book introductions for the founders.',
     w: [16, 10, 18, 28, 12, 16],
     own: [
       'Identify the right person and find your way to them — the approach is yours',
@@ -302,14 +293,14 @@ export const CAREER_ROLES: CareerRole[] = [
       'Follow up with intent — most responses come after the third touch',
       'Maintain a clean, structured outreach tracker at all times',
     ],
-    why: 'Evidence over impressions. Outcomes over activity. Every door you open is a conversation that was not happening before.',
+    why: 'Your research and outreach help the founding team start conversations with prospective clients.',
     scored: [
-      'A prospect you chose to pursue against the obvious logic — and what happened.',
-      'Whether your outreach would still read well to a stranger a month later. We will ask about one you would write differently now.',
-      'What you did when a thread went quiet and it was yours. The follow-up nobody sent is the interesting part.',
-      'Getting a busy person to reply to two sentences. That is the craft.',
-      'Iterating on what you send without breaking the standard. Both halves count.',
-      'Knowing the difference between a meeting booked and a meeting worth having.',
+      'A reasoned choice of a prospective client or contact, supported by research into their situation.',
+      'Accurate prospect research and an outreach tracker with useful context and follow-up records.',
+      'How you followed up on a conversation or commitment, kept records and decided when to change your approach.',
+      'A short, relevant message that gives the recipient a clear reason to respond.',
+      'A realistic plan for preparing outreach and following up to a deadline, adjusted using feedback.',
+      'How you would qualify a meeting against the company’s hiring need, the contact’s responsibility and a useful next step.',
     ],
     bring: [
       'Clear writing — clarity over vocabulary',
@@ -323,7 +314,6 @@ export const CAREER_ROLES: CareerRole[] = [
       'Comfort with spreadsheets and clean process',
       'Writing samples — emails, posts, essays',
     ],
-    prompt:
-      'The paragraph matters more. Tell us about a door you opened that had no right to open — that is the first question anyway, so you may as well start there.',
+    prompt: 'Tell us about a person or organisation you wanted to reach, and how you approached them.',
   },
 ];

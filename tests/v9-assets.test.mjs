@@ -14,7 +14,7 @@ test('official handoff font faces retain all required weights, subsets and optic
   assert.ok(handoff.includes(fonts.request));
   assert.equal(fonts.files.length, 19);
   assert.equal(fonts.faces.length, 48);
-  assert.equal((css.match(/@font-face/g) || []).length, fonts.faces.length);
+  const faceRules = [...css.matchAll(/@font-face\s*\{([^}]+)\}/g)].map((match) => match[1]);
   assert.ok(!css.includes('https://'), 'Runtime font CSS must be completely self-hosted');
   const required = {
     Fraunces: { normal: [400, 500, 600], italic: [400, 500] },
@@ -37,6 +37,20 @@ test('official handoff font faces retain all required weights, subsets and optic
     const file = fonts.files.find((record) => record.file === face.file);
     assert.ok(file);
     assert.ok(css.includes(`/fonts/v9/${face.file}`));
+    assert.ok(
+      faceRules.some((rule) => {
+        const weights = rule.match(/font-weight:\s*(\d+)(?:\s+(\d+))?/);
+        return (
+          rule.includes(`'V9 ${face.family}'`) &&
+          rule.includes(`font-style: ${face.style};`) &&
+          rule.includes(face.file) &&
+          weights &&
+          face.weight >= Number(weights[1]) &&
+          face.weight <= Number(weights[2] || weights[1])
+        );
+      }),
+      `${face.family} ${face.style} ${face.weight} ${face.subset} must have a matching CSS face`
+    );
     assert.ok(css.includes(`V9 ${face.family}`));
     assert.ok(file.axes.wght.min <= face.weight && file.axes.wght.max >= face.weight);
     if (face.family === 'Fraunces') assert.deepEqual([file.axes.opsz.min, file.axes.opsz.max], [9, 144]);

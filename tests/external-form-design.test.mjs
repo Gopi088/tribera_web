@@ -192,11 +192,16 @@ test('sample design retains credential preparation, field errors, confirmation a
     await b.close();
   }
 });
-test('newsletter reuses the notification handler and promises launch notification, with light/dark designs', async () => {
+test('newsletter accepts note requests through the existing handler, with shared and inline forms', async () => {
   const b = await chromium.launch();
   try {
-    for (const route of ['/blog', '/blog/why-tech-hiring-really-takes-so-long']) {
-      const p = await safePage(b, 390);
+    for (const [route, width] of [
+      ['/blog', 390],
+      ['/blog/why-tech-hiring-really-takes-so-long', 390],
+      ['/intelligence', 1920],
+      ['/intelligence', 390],
+    ]) {
+      const p = await safePage(b, width);
       let sends = 0;
       await p.route('**/site-inquiry', (r) => {
         sends++;
@@ -206,18 +211,26 @@ test('newsletter reuses the notification handler and promises launch notificatio
       const response = await p.goto(`${base}${route}`);
       assert.equal(response.status(), 200);
       const f = p.locator('[data-newsletter-form]');
+      if (route === '/intelligence') {
+        const labelLines = await f.locator('[type=submit]').evaluate((button) => {
+          const range = document.createRange();
+          range.selectNodeContents(button);
+          return range.getClientRects().length;
+        });
+        assert.equal(labelLines, 1, 'The newsletter action must stay on one line.');
+      }
       await f.locator('[type=submit]').click();
       assert.equal(await f.locator('[name=email]').getAttribute('aria-invalid'), 'true');
       assert.equal(sends, 0);
       await f.locator('[name=email]').fill('asha@example.com');
       await f.locator('[type=submit]').click();
       await p.waitForFunction(() =>
-        document.querySelector('[data-newsletter-status]').textContent.includes('when the quarterly note is ready')
+        document.querySelector('[data-newsletter-status]').textContent.includes('Request received.')
       );
       assert.equal(sends, 1);
       assert.doesNotMatch(
         await p.locator('.tf-notification').textContent(),
-        /Unsubscribe any time|One email a quarter/
+        /Unsubscribe any time|One email a quarter|In preparation|when it’s ready/
       );
       await p.close();
     }

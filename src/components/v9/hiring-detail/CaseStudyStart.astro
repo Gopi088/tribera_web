@@ -1,4 +1,5 @@
 ---
+import ClosingMark from '~/components/v9/ClosingMark.astro';
 import { v9Href } from '~/data/v9/routes';
 ---
 
@@ -15,8 +16,7 @@ import { v9Href } from '~/data/v9/routes';
       </h2>
     </div>
     <p data-v9-reveal class="lead" style="--d:120ms">
-      One forty-five-minute call sets the bar. Then everyone, including the people you’ve already seen, is read against
-      it.
+      One thirty-minute call sets the bar. Then everyone, including the people you’ve already seen, is read against it.
     </p>
     <div data-v9-reveal class="cta-row" style="--d:180ms">
       <a class="btn btn-primary" href={v9Href('/__v9/services#sv-scorecard', Astro.url.pathname)}
@@ -24,4 +24,5 @@ import { v9Href } from '~/data/v9/routes';
       ><a class="link" href={v9Href('/__v9/home#start', Astro.url.pathname)}>Or start a full search ›</a>
     </div>
   </div>
+  <ClosingMark />
 </section>

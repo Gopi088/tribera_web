@@ -24,11 +24,30 @@
   --t2: 0.32s;
   --t3: 0.7s;
   --pad: clamp(22px, 5vw, 72px);
+  --site-wrap: 1160px;
+  --site-hero-wrap: 1160px;
   margin: 0;
   background: var(--white);
   color: var(--ink);
   font: 400 1rem/1.5 var(--body);
   -webkit-font-smoothing: antialiased;
+}
+@media (min-width: 1024px) {
+  .v9 {
+    --site-hero-wrap: 1440px;
+  }
+}
+@media (min-width: 1600px) {
+  .v9 {
+    --site-wrap: 1440px;
+  }
+}
+/* Inset the visual column while retaining the hero's outer width and copy edge.
+   Reducing column-gap alone would give the space back to the flexible copy track. */
+@media (min-width: 1280px) {
+  :is(.v9-home, .v9-candidates, .v9-intelligence, .v9-services) .hero-c .hero-two {
+    padding-inline-end: calc(var(--pad) + clamp(0px, (100vw - 1280px) * 0.15, 24px));
+  }
 }
 .v9 * {
   box-sizing: border-box;
@@ -67,7 +86,7 @@
   scroll-margin-top: 80px;
 }
 .v9-wrap {
-  max-width: 1160px;
+  max-width: var(--site-wrap);
   margin-inline: auto;
   padding-inline: var(--pad);
 }
@@ -94,7 +113,7 @@
   transform: none;
 }
 .v9-eyebrow {
-  font: 400 0.7rem var(--mono);
+  font: 400 max(12px, 0.7rem) var(--mono);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -326,7 +345,7 @@
   gap: clamp(22px, 2.8vw, 48px);
 }
 .v9-hero-product > .v9-wrap {
-  max-width: 1080px;
+  max-width: var(--site-hero-wrap);
   width: 100%;
 }
 .v9-hero-product h1 {
@@ -351,7 +370,7 @@
   }
   .v9-hero-product h1 {
     max-width: none;
-    font-size: min(2.9rem, 8.1cqi);
+    font-size: min(3.4rem, 8.1cqi);
   }
   .v9-hero-product .v9-hero-aside {
     min-height: 496px;
@@ -450,7 +469,7 @@
 .v9-client-strip .v9-eyebrow {
   margin: 0 !important;
   flex-shrink: 0;
-  font-size: 0.6rem;
+  font-size: max(12px, 0.6rem);
 }
 .v9-client-window {
   min-width: 0;
@@ -550,6 +569,7 @@
   padding-block: clamp(56px, 6vw, 84px) 30px;
   font-size: 0.9rem;
 }
+
 .v9-ft-top {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -589,7 +609,7 @@
 }
 .v9-ft-tribe {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--pw2);
@@ -645,7 +665,7 @@
 }
 .v9-ft-ttl {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--pw2);
@@ -677,7 +697,7 @@
 }
 .v9-ft-made {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
@@ -689,7 +709,7 @@
 }
 .v9-ft-up {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: max(12px, 0.6875rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--pw2);
