@@ -8,9 +8,10 @@ import demo from '../../../data/v9/candidate-demo.json';
       data-v9-reveal
       style="--d:60ms"
     >
-      Questions about the work on your CV.
+      Questions built around the role.
     </h2><p class="lead" style="--d:120ms" data-v9-reveal>
-      Your CV and the role shape the questions. We ask about the choices you made and the results. Here is Meera’s.
+      The role’s agreed bar sets the questions. You answer using examples from your work. Here’s how Meera’s experience
+      relates to a data engineering interview.
     </p>
     <div class="cvx" data-candidate-questions style="--d:150ms" data-v9-reveal>
       <div class="cvx-doc">
@@ -19,7 +20,7 @@ import demo from '../../../data/v9/candidate-demo.json';
             >Senior Data Engineer</span
           >
         </div><p class="cvx-sec">Experience</p>
-        <div data-question-tabs aria-label="Lines from Meera's CV">
+        <div data-question-tabs aria-label="Examples from Meera's work">
           {
             demo.questions.map((q, i) => (
               <button
@@ -38,7 +39,7 @@ import demo from '../../../data/v9/candidate-demo.json';
               </button>
             ))
           }
-        </div><p class="cvx-hint">Tap a line</p><button
+        </div><p class="cvx-hint">Choose a work example</p><button
           type="button"
           class="candidate-play"
           data-question-play
@@ -51,7 +52,7 @@ import demo from '../../../data/v9/candidate-demo.json';
           demo.questions.map((q, i) => (
             <div class="cvx-q" id={`candidate-answer-${i}`} data-question-panel={i}>
               <>
-                <span class="pf-k">What the interviewer asks</span>
+                <span class="pf-k">Role-based question</span>
                 <p class="cvx-ask">{q.a}</p>
                 <div class="cvx-fu">
                   <>
@@ -73,8 +74,8 @@ import demo from '../../../data/v9/candidate-demo.json';
       </div>
     </div>
     <p class="decide" data-v9-reveal>
-      <b>Once, 30 to 45 minutes.</b> The conversation is recorded and transcribed. It goes to every team that asks for you,
-      so you never answer the same question twice.
+      <b>One interview, 30 to 45 minutes.</b> Recorded and transcribed, with an assessment teams can review against their
+      role criteria.
     </p>
   </div>
 </section>

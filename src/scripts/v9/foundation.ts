@@ -36,9 +36,9 @@ const revealObserver = new IntersectionObserver((entries) => {
     const element = entry.target as HTMLElement;
     revealObserver.unobserve(element);
     element.classList.add('in', 'rv-done');
-    // This hero is visible in the initial HTML. Replaying its entrance after
+    // These heroes are visible in the initial HTML. Replaying their entrances after
     // modules load makes refresh look like a second layout, especially on slow JS.
-    if (element.closest('.v9-intelligence .hero-c')) continue;
+    if (element.closest('.v9-intelligence .hero-c, .v9-services .hero-c')) continue;
     if (reducedMotion.matches || document.hidden) continue;
     const hero = Boolean(element.closest('.hero-c, .hx, .bl-head'));
     const delay = parseFloat(getComputedStyle(element).getPropertyValue('--d')) || 0;

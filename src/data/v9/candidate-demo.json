@@ -82,7 +82,7 @@
       "line": "Built the batch and streaming pipelines for a payments ledger."
     },
     {
-      "a": "What was taking the four hours, and how did you find out?",
+      "a": "Describe a slow data job you improved. How did you find the bottleneck?",
       "f": "What did you try first that didn’t work?",
       "s": "SQL",
       "n": "She scored 5 of 5. She could explain every step from four hours to forty minutes.",
@@ -96,8 +96,8 @@
       "line": "Owned data-quality checks across the finance warehouse."
     },
     {
-      "a": "What did you leave behind in the old warehouse, and why?",
-      "f": "What did the move cost that nobody planned for?",
+      "a": "When moving to a new warehouse, how would you decide what to migrate and what to leave behind?",
+      "f": "Which costs would you check before committing to the move?",
       "s": "Warehouse",
       "n": "She scored 4 of 5. Confident on Snowflake, lighter on cost controls.",
       "line": "Led the move from an on-premise warehouse to Snowflake."

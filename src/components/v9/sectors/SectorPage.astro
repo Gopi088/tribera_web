@@ -879,8 +879,8 @@ const contact = v9Href(`/__v9/contact?sector=${sector.slug}`, Astro.url.pathname
         <div>
           <h1 class="hx-h" data-v9-reveal="" style="--d:60ms">{sector.h1}</h1>
           <p class="lead" data-v9-reveal="" style="--d:120ms">
-            {sector.tagline} Three scored candidates in about 36 hours, each interviewed on a question set built for the role
-            and scored twice.
+            {sector.tagline} The shortlist arrives within 36 hours after the brief is agreed, for roles we cover. Each candidate
+            is interviewed on questions built for the role and scored twice.
           </p>
           <div class="cta-row" data-v9-reveal="" style="--d:180ms">
             <a class="btn btn-primary" href={contact}>Brief a role</a><a class="link" href="#ask">See what we ask ›</a>
@@ -1027,8 +1027,8 @@ const contact = v9Href(`/__v9/contact?sector=${sector.slug}`, Astro.url.pathname
       <div class="eyebrow" data-v9-reveal=""><span class="tick">\</span> 03 · What we actually ask</div>
       <h2 data-v9-reveal="" style="--d:60ms">Three questions. Three thin answers.</h2>
       <p class="lead" data-v9-reveal="" style="--d:120ms">
-        Every question comes off the candidate’s own CV, so these show the shape. The right-hand column is the part a
-        generic interviewer can’t supply.
+        These are examples from role-based question sets. The right-hand column shows the evidence each question is
+        designed to draw out.
       </p>
       <div class="ix-qs">
         {
@@ -1150,7 +1150,7 @@ const contact = v9Href(`/__v9/contact?sector=${sector.slug}`, Astro.url.pathname
           <span class="tick">\</span> Start here
         </div>
         <h2 data-v9-reveal="" style="--d:60ms">
-          Tell us the role. Three names in <span class="hd-word"
+          Tell us the role. Three names within <span class="hd-word"
             >36 hours.<svg
               aria-hidden="true"
               class="hd-underline hd-ink"
@@ -1161,7 +1161,9 @@ const contact = v9Href(`/__v9/contact?sector=${sector.slug}`, Astro.url.pathname
           >
         </h2>
       </div>
-      <p class="lead" data-v9-reveal="" style="--d:120ms">{sector.copy.closingLead}</p>
+      <p class="lead" data-v9-reveal="" style="--d:120ms">
+        For roles we cover, the clock starts when the brief is agreed. {sector.copy.closingLead}
+      </p>
       <div class="cta-row" data-v9-reveal="" style="--d:180ms">
         <a class="btn btn-primary" href={contact}>Brief a role</a>
         <a class="link" href={v9Href('/__v9/industries', Astro.url.pathname)}>Other sectors ›</a>

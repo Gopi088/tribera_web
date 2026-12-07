@@ -980,11 +980,6 @@
     transition: none;
   }
 }
-@media (max-width: 860px) {
-  :where(.v9-editorial-about) .ab-ph-img {
-    max-width: 300px;
-  }
-}
 :where(.v9-editorial-about) .ab-p h3 {
   font-family: var(--display);
   font-weight: 400;
@@ -1499,11 +1494,9 @@
   }
 }
 
-/* about.html final rendered portraits: the 560px HTML height survives the
-   source cascade, and the completed reveal removes grayscale. Keep that crop
-   when the shared image reset uses height:auto and this page is static. */
+/* Preserve the square portrait proportions at every column width. */
 :where(.v9-editorial-about) .ab-ph-img {
-  height: 560px;
+  height: auto;
   filter: grayscale(0) contrast(1);
 }
 .v9-editorial-about .hx-side .ab-word-pair {

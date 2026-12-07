@@ -837,7 +837,7 @@ export const functionPages: FunctionPageData[] = [
     slug: 'leadership',
     title: 'Leadership hiring — tribera',
     description:
-      'Leaders who carried the decision, not the title. Three people, all of them hireable, inside 36 hours.',
+      'Leaders who carried the decision, not the title. For roles we cover, three scored candidates within 36 hours after the brief is agreed.',
     heroEyebrow: 'Leadership',
     heroH1: 'We hire on <em>the decision with no cover</em>.',
     heroPs: [

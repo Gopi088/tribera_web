@@ -30,9 +30,9 @@ export const timeline = {
   hiring: [
     ['30 minutes', 'The brief call', 'We agree the role and assessment criteria with your hiring manager.'],
     [
-      '36 hours after the brief is agreed',
+      'Within 36 hours after the brief is agreed',
       'Three interviewed candidates',
-      'For recruitment searches: three who clear your bar, with written reasons.',
+      'For recruitment searches in the domains we cover: three who clear your bar, with written reasons.',
     ],
   ],
   looking: [

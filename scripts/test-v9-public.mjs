@@ -26,6 +26,7 @@ try {
     assert.ok(ready, 'Production preview must start');
   }
   const suites = [
+    'tests/built-copy.test.mjs',
     'tests/v9-public-routes.test.mjs',
     'tests/v9-content-pages.test.mjs',
     'tests/blog-listing.test.mjs',
@@ -33,6 +34,7 @@ try {
     'tests/careers-role-picker.test.mjs',
     'tests/contact-page.test.mjs',
     'tests/candidates-presentation.test.mjs',
+    'tests/services-hero-loading.test.mjs',
     'tests/policy-pages.test.mjs',
     'tests/shared-chrome.test.mjs',
     'tests/v9-release-regressions.test.mjs',

@@ -270,3 +270,14 @@
 .v9-home .hc-pill.hc-rej {
   color: var(--ink-3);
 }
+.v9-home .verd-key {
+  margin: 6px 0 0;
+  color: var(--pw2);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+.v9-home .hc-scale {
+  display: block;
+  margin-top: 2px;
+  white-space: nowrap;
+}

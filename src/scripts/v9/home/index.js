@@ -277,15 +277,7 @@ function initializeHome(root) {
     );
     $('.clk-hr').textContent = `Hour ${Math.floor(hour + 0.0001)}`;
     $('.clk-ph').textContent =
-      hour < 1
-        ? 'Setting the bar'
-        : hour < 12
-          ? 'Searching'
-          : hour < 30
-            ? 'Interviewing'
-            : hour < 36
-              ? 'Scoring'
-              : 'Your three are ready';
+      hour < 12 ? 'Searching' : hour < 30 ? 'Interviewing' : hour < 36 ? 'Scoring' : 'Your three are ready';
     clock.classList.toggle('done', progress >= 0.999);
   };
   const queueClock = () => {

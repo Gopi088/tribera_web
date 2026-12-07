@@ -65,7 +65,7 @@ test('Candidates profile stamp stays clear of the transcript and inside the card
       assert.ok(r.stamp.x >= r.card.x + 3 && r.stamp.right <= r.card.right - 3 && r.stamp.bottom <= r.card.bottom - 3);
       assert.match(
         await p.locator('.hero-two .lead').textContent(),
-        /30 to 45-minute interview built around your CV and the role/
+        /30 to 45-minute interview against the role’s agreed bar/
       );
       assert.doesNotMatch(
         await p.locator('main').textContent(),

@@ -245,9 +245,11 @@ const { fw } = Astro.props as { fw: FunctionPageData };
         <div class="shead" style="grid-template-columns:1fr;text-align:center;justify-items:center;gap:8px">
           <div>
             <p class="eyebrow" data-v9-reveal style="color:var(--red)">Start here</p>
-            <h2 class="h2" data-v9-reveal style="max-width:none">Tell us the role. Three names in 36 hours.</h2>
+            <h2 class="h2" data-v9-reveal style="max-width:none">Tell us the role. Three names within 36 hours.</h2>
           </div>
-          <p class="fn__dek" data-v9-reveal style="--d:60ms;max-width:none" set:html={fw.closeDek} />
+          <p class="fn__dek" data-v9-reveal style="--d:60ms;max-width:none">
+            For roles we cover, the clock starts when the brief is agreed. <span set:html={fw.closeDek} />
+          </p>
         </div>
         <div class="btns" data-v9-reveal style="--d:110ms;justify-content:center;display:flex;margin-top:16px">
           <a href="/contact" class="btn btn--light">Brief a role</a>

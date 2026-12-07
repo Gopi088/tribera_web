@@ -43,7 +43,7 @@
           "title": "Speed, because they have offers",
           "label": "Slow pipelines lose the good ones",
           "body": "Strong BFSI candidates hold two or three offers at once. A four-week process loses them.",
-          "tell": "Where it shows up: three scored names in about 36 hours, so the clock is yours."
+          "tell": "Where it shows up: a scored shortlist with the evidence behind each answer."
         }
       ],
       "questions": [
@@ -118,7 +118,7 @@
         },
         {
           "q": "How fast is the first shortlist?",
-          "a": "Three scored candidates in about 36 hours from a confirmed brief. Sourcing, interviews and scoring all happen inside that window."
+          "a": "Within 36 hours after the brief is agreed, for roles we cover. That covers sourcing, interviews and scoring."
         },
         {
           "q": "What does it cost?",
@@ -233,7 +233,7 @@
         },
         {
           "q": "How fast is the first shortlist?",
-          "a": "Three scored candidates in about 36 hours from a confirmed brief. Sourcing, interviews and scoring all happen inside that window."
+          "a": "Within 36 hours after the brief is agreed, for roles we cover. That covers sourcing, interviews and scoring."
         },
         {
           "q": "What does it cost?",
@@ -348,7 +348,7 @@
         },
         {
           "q": "How fast is the first shortlist?",
-          "a": "Three scored candidates in about 36 hours from a confirmed brief. Sourcing, interviews and scoring all happen inside that window."
+          "a": "Within 36 hours after the brief is agreed, for roles we cover. That covers sourcing, interviews and scoring."
         },
         {
           "q": "What does it cost?",
@@ -463,7 +463,7 @@
         },
         {
           "q": "How fast is the first shortlist?",
-          "a": "Three scored candidates in about 36 hours from a confirmed brief. Sourcing, interviews and scoring all happen inside that window."
+          "a": "Within 36 hours after the brief is agreed, for roles we cover. That covers sourcing, interviews and scoring."
         },
         {
           "q": "What does it cost?",
@@ -578,7 +578,7 @@
         },
         {
           "q": "How fast is the first shortlist?",
-          "a": "Three scored candidates in about 36 hours from a confirmed brief. Sourcing, interviews and scoring all happen inside that window."
+          "a": "Within 36 hours after the brief is agreed, for roles we cover. That covers sourcing, interviews and scoring."
         },
         {
           "q": "What does it cost?",
@@ -693,7 +693,7 @@
         },
         {
           "q": "How fast is the first shortlist?",
-          "a": "Three scored candidates in about 36 hours from a confirmed brief. Sourcing, interviews and scoring all happen inside that window."
+          "a": "Within 36 hours after the brief is agreed, for roles we cover. That covers sourcing, interviews and scoring."
         },
         {
           "q": "What does it cost?",
@@ -807,7 +807,7 @@
         },
         {
           "q": "How fast is the first shortlist?",
-          "a": "Three scored candidates in about 36 hours from a confirmed brief. Sourcing, interviews and scoring all happen inside that window."
+          "a": "Within 36 hours after the brief is agreed, for roles we cover. That covers sourcing, interviews and scoring."
         },
         {
           "q": "What does it cost?",
@@ -921,7 +921,7 @@
         },
         {
           "q": "How fast is the first shortlist?",
-          "a": "Three scored candidates in about 36 hours from a confirmed brief. Sourcing, interviews and scoring all happen inside that window."
+          "a": "Within 36 hours after the brief is agreed, for roles we cover. That covers sourcing, interviews and scoring."
         },
         {
           "q": "What does it cost?",
@@ -1035,7 +1035,7 @@
         },
         {
           "q": "How fast is the first shortlist?",
-          "a": "Three scored candidates in about 36 hours from a confirmed brief. Sourcing, interviews and scoring all happen inside that window."
+          "a": "Within 36 hours after the brief is agreed, for roles we cover. That covers sourcing, interviews and scoring."
         },
         {
           "q": "What does it cost?",
@@ -1149,7 +1149,7 @@
         },
         {
           "q": "How fast is the first shortlist?",
-          "a": "Three scored candidates in about 36 hours from a confirmed brief. Sourcing, interviews and scoring all happen inside that window."
+          "a": "Within 36 hours after the brief is agreed, for roles we cover. That covers sourcing, interviews and scoring."
         },
         {
           "q": "What does it cost?",
@@ -1264,7 +1264,7 @@
         },
         {
           "q": "How fast is the first shortlist?",
-          "a": "Three scored candidates in about 36 hours from a confirmed brief. Sourcing, interviews and scoring all happen inside that window."
+          "a": "Within 36 hours after the brief is agreed, for roles we cover. That covers sourcing, interviews and scoring."
         },
         {
           "q": "What does it cost?",
@@ -1374,11 +1374,11 @@
       "faq": [
         {
           "q": "How fast can you actually move on a portfolio mandate?",
-          "a": "First three names inside 36 hours of a confirmed brief, and we hold that in this sector specifically because the hold period does not pause while a search runs. What we will not do is send three people faster by lowering the bar — that is the failure mode this whole model exists to avoid."
+          "a": "For roles we cover, the first three names arrive within 36 hours after the brief is agreed, and we hold that in this sector specifically because the hold period does not pause while a search runs. What we will not do is send three people faster by lowering the bar — that is the failure mode this whole model exists to avoid."
         },
         {
           "q": "How fast is the first shortlist?",
-          "a": "Three scored candidates in about 36 hours from a confirmed brief. Sourcing, interviews and scoring all happen inside that window."
+          "a": "Within 36 hours after the brief is agreed, for roles we cover. That covers sourcing, interviews and scoring."
         },
         {
           "q": "What does it cost?",
@@ -1408,7 +1408,7 @@
   "common_faq": [
     {
       "q": "How fast is the first shortlist?",
-      "a": "Three scored candidates in about 36 hours from a confirmed brief. Sourcing, interviews and scoring all happen inside that window."
+      "a": "Within 36 hours after the brief is agreed, for roles we cover. That covers sourcing, interviews and scoring."
     },
     {
       "q": "What does it cost?",

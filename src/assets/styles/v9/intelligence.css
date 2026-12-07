@@ -364,7 +364,7 @@
 :where(.v9-intelligence) .hero-c .lead {
   max-width: 56ch;
   margin: 1.6rem auto 0;
-  color: var(--ink-2);
+  color: #2b2b2b;
 }
 :where(.v9-intelligence) .hero-c .eyebrow {
   justify-content: center;
@@ -376,7 +376,7 @@
   align-items: center;
 }
 :where(.v9-intelligence) .hero-c .cta-row .link {
-  color: var(--ink-2);
+  color: #2b2b2b;
   font-weight: 500;
   text-decoration: underline;
   text-decoration-color: rgba(19, 19, 19, 0.22);
@@ -385,11 +385,11 @@
     color 0.2s var(--ease),
     text-decoration-color 0.2s var(--ease);
 }
-:where(.v9-intelligence) .hero-c .cta-row .link:hover {
-  text-decoration-color: var(--red);
+:where(.v9-intelligence) .hero-c .cta-row .link:is(:hover, :focus-visible) {
+  text-decoration-color: var(--red) !important;
 }
 :where(.v9-intelligence) .hero-c .cta-row .link:hover {
-  color: var(--red);
+  color: #2b2b2b;
 }
 @keyframes drawbox {
   to {
