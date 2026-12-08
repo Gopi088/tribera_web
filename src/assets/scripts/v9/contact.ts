@@ -134,13 +134,11 @@ if (root && form) {
     await tokenPromise;
   };
   form.addEventListener('focusin', (event) => {
-    if (
-      !(
-        event.target instanceof HTMLInputElement ||
-        event.target instanceof HTMLTextAreaElement ||
-        event.target instanceof HTMLButtonElement
-      )
-    )
+    if (!(
+      event.target instanceof HTMLInputElement ||
+      event.target instanceof HTMLTextAreaElement ||
+      event.target instanceof HTMLButtonElement
+    ))
       return;
     if (!busy && !pendingPayload)
       void ensureToken().catch((error: Error) => {
@@ -214,7 +212,7 @@ if (root && form) {
       validateFile();
       token.value = '';
       loaded.value = '';
-      status.textContent = 'Message received. We’ll reply within four hours.';
+      status.textContent = 'Message received. We’ll reply within 4 hours.';
     } catch (error) {
       status.classList.add('tf-alert');
       const explanation =

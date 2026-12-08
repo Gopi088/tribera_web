@@ -53,6 +53,6 @@ export const footerNotes = {
   looking: 'It’s free for candidates.',
 };
 export const readerNotes = {
-  hiring: 'We’ll reply within four hours to discuss your enquiry and agree the next step.',
-  looking: 'We’ll reply within four hours. We share your profile with a company only after you say yes.',
+  hiring: 'We’ll reply within 4 hours to discuss your enquiry and agree the next step.',
+  looking: 'We’ll reply within 4 hours. We share your profile with a company only after you say yes.',
 };

@@ -90,7 +90,14 @@ export function checkReference(root, pages, from, href, extraOrigin) {
   const page = pages.get(normalize(pathname));
   // These exact native forms are generated per request, not part of dist.
   // Require their implementation files; unknown endpoints/fragments still fail.
-  const nativeForms = ['candidate-form-v9', 'contact-form-v9', 'sample-form-v9'];
+  const nativeForms = [
+    'candidate-form-v9',
+    'contact-form-v9',
+    'sample-form-v9',
+    'hiring-form',
+    'question-form',
+    'demo-form',
+  ];
   const nativeName = nativeForms.find((name) => pathname === `/.netlify/functions/${name}`);
   if (nativeName && !fragment && fs.existsSync(new URL(`../netlify/functions/${nativeName}.mjs`, import.meta.url)))
     return null;

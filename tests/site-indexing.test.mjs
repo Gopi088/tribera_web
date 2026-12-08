@@ -27,7 +27,7 @@ const cases = [
   { name: 'unknown' },
 ];
 
-test('Site metadata respects deployment context and explicit page restrictions', { timeout: 300000 }, async () => {
+test('Site metadata respects deployment context and explicit page restrictions', { timeout: 660000 }, async (t) => {
   fs.mkdirSync(out, { recursive: true });
   const records = [];
   for (const entry of cases) {
@@ -44,10 +44,13 @@ test('Site metadata respects deployment context and explicit page restrictions',
         const child = spawn(process.execPath, ['node_modules/astro/bin/astro.mjs', 'build', '--outDir', dir], {
           env,
           stdio: ['ignore', log, log],
+          signal: t.signal,
+          timeout: 120000,
+          killSignal: 'SIGKILL',
         });
         child.once('error', reject);
-        child.once('exit', (code) =>
-          code === 0 ? resolve() : reject(new Error(`${entry.name}: build exited ${code}`))
+        child.once('exit', (code, signal) =>
+          code === 0 ? resolve() : reject(new Error(`${entry.name}: build exited ${code ?? signal}`))
         );
       });
     } finally {

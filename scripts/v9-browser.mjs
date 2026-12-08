@@ -39,6 +39,7 @@ export async function browserAudit(root, evidence) {
         [
           'node_modules/astro/bin/astro.mjs',
           'preview',
+          '--ignore-lock',
           '--host',
           '127.0.0.1',
           '--port',

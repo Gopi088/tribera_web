@@ -4,8 +4,8 @@ import assert from 'node:assert/strict';
 import { handler as siteInquiryHandler } from '../netlify/functions/site-inquiry.mjs';
 import { handler as candidateProfileHandler } from '../netlify/functions/candidate-profile.mjs';
 import { handler as careersApplyHandler } from '../netlify/functions/careers-apply.mjs';
-import { resetRateLimitStore } from '../netlify/functions/_lib/request-guards.mjs';
-import { parseMultipartForm } from '../netlify/functions/_lib/form-utils.mjs';
+import { enforceRateLimit, resetRateLimitStore } from '../netlify/functions/_lib/request-guards.mjs';
+import { inspectUploadedFile, parseMultipartForm } from '../netlify/functions/_lib/form-utils.mjs';
 
 import { createMultipartEvent, parseJsonResponse, withEnv, withMockedFetch } from './netlify-function-test-utils.mjs';
 
@@ -955,37 +955,17 @@ test('candidate profile rejects uploads when required scanning is unavailable', 
   }
 });
 
-test('candidate profile rejects uploads in production when scanning is not configured', async () => {
-  const event = await createMultipartEvent({
-    fields: {
-      name: 'Neha Singh',
-      email: 'neha@example.com',
-    },
-    files: [
-      {
-        name: 'resume',
-        filename: 'resume.pdf',
-        type: 'application/pdf',
-        content: validPdfContent,
-      },
-    ],
-    headers: defaultHeaders,
-  });
-
-  await withEnv(
-    {
-      CONTEXT: 'production',
-    },
-    async () => {
-      const response = parseJsonResponse(await candidateProfileHandler(event));
-
-      assert.equal(response.statusCode, 400);
-      assert.deepEqual(response.body, {
-        success: false,
-        message: 'Resume scanning is not configured. Please try again shortly.',
+test('production scanning cannot be disabled or bypassed by missing configuration', async () => {
+  for (const mode of ['', 'off', 'optional']) {
+    await withEnv({ CONTEXT: 'production', FORM_UPLOAD_SCAN_MODE: mode, FORM_UPLOAD_SCAN_URL: '' }, async () => {
+      await withMockedFetch(async (calls) => {
+        const result = await inspectUploadedFile({ content: Buffer.from(validPdfContent) });
+        assert.equal(result.ok, false);
+        assert.match(result.message, /scanning is not configured/);
+        assert.equal(calls.length, 0);
       });
-    }
-  );
+    });
+  }
 });
 
 test('candidate profile passes an abort signal to the upload scanner fetch', async () => {
@@ -1577,10 +1557,10 @@ test('site inquiry fails closed in production when the shared rate limiter backe
       async () => {
         const response = parseJsonResponse(await siteInquiryHandler(event));
 
-        assert.equal(response.statusCode, 429);
+        assert.equal(response.statusCode, 503);
         assert.deepEqual(response.body, {
           success: false,
-          message: 'Too many requests. Please try again shortly.',
+          message: 'Form submissions are temporarily unavailable. Please try again shortly.',
         });
       }
     );
@@ -1709,39 +1689,32 @@ test('parseMultipartForm returns a 413 when a multipart file part exceeds the co
   );
 });
 
-test('site inquiry does not trust x-forwarded-for in production when authoritative IP headers are absent', async () => {
-  const createEvent = (forwardedFor) =>
-    createMultipartEvent({
-      fields: {
-        form_type: 'demo',
-        name: 'Asha',
-        email: 'asha@example.com',
-      },
-      headers: {
-        origin: 'http://localhost:3000',
-        host: 'localhost:3000',
-        'x-forwarded-for': forwardedFor,
-      },
-    });
-
-  await withEnv(
-    {
-      CONTEXT: 'production',
-      RESEND_API_KEY: 'test_resend_key',
-      RESEND_FROM: 'Tribera <no-reply@example.com>',
-      FORM_RATE_LIMIT_MAX: '1',
-      FORM_RATE_LIMIT_WINDOW_MS: '60000',
-    },
-    async () => {
-      await withMockedFetch(async () => {
-        const first = parseJsonResponse(await siteInquiryHandler(await createEvent('198.51.100.1')));
-        const second = parseJsonResponse(await siteInquiryHandler(await createEvent('203.0.113.99')));
-
-        assert.equal(first.statusCode, 200);
-        assert.equal(second.statusCode, 429);
-      });
-    }
+test('production limiter requires shared configuration and ignores spoofed forwarded IPs', async () => {
+  await withEnv({ CONTEXT: 'production', FORM_RATE_LIMIT_SHARED_URL: '' }, () =>
+    withMockedFetch(async (calls) => {
+      assert.equal((await enforceRateLimit({ headers: defaultHeaders }, 'test')).ok, false);
+      assert.equal(calls.length, 0);
+    })
   );
+  const original = global.fetch;
+  const keys = [];
+  global.fetch = async (_url, options) => {
+    keys.push(JSON.parse(options.body).key);
+    return { ok: true, json: async () => ({ ok: true }) };
+  };
+  try {
+    await withEnv(
+      { CONTEXT: 'production', FORM_RATE_LIMIT_SHARED_URL: 'https://rate-limit.example/check' },
+      async () => {
+        for (const ip of ['198.51.100.1', '203.0.113.99']) {
+          assert.equal((await enforceRateLimit({ headers: { 'x-forwarded-for': ip } }, 'test')).ok, true);
+        }
+        assert.deepEqual(keys, ['test:unknown', 'test:unknown']);
+      }
+    );
+  } finally {
+    global.fetch = original;
+  }
 });
 
 test('careers apply ignores spoofed role metadata and uses trusted slug metadata', async () => {
@@ -1815,3 +1788,61 @@ for (const slug of ['unknown-role', 'constructor', 'toString', '__proto__']) {
     });
   });
 }
+
+test('production CV handler blocks delivery when scanner configuration is missing', async () => {
+  const original = global.fetch;
+  const calls = [];
+  global.fetch = async (url) => {
+    calls.push(url);
+    return { ok: true, json: async () => ({ ok: true }) };
+  };
+  try {
+    await withEnv(
+      {
+        CONTEXT: 'production',
+        FORM_RATE_LIMIT_SHARED_URL: 'https://rate-limit.example/check',
+        FORM_UPLOAD_SCAN_URL: '',
+        FORM_UPLOAD_SCAN_MODE: 'off',
+      },
+      async () => {
+        const event = await createMultipartEvent({
+          fields: { name: 'Review', email: 'review@example.com' },
+          headers: defaultHeaders,
+          files: [{ name: 'resume', filename: 'resume.pdf', type: 'application/pdf', content: validPdfContent }],
+        });
+        const response = parseJsonResponse(await candidateProfileHandler(event));
+        assert.equal(response.statusCode, 400);
+        assert.match(response.body.message, /scanning is not configured/);
+        assert.deepEqual(calls, ['https://rate-limit.example/check']);
+      }
+    );
+  } finally {
+    global.fetch = original;
+  }
+});
+
+test('production inquiry handler blocks before email when limiter is unconfigured', async () => {
+  await withEnv({ CONTEXT: 'production', FORM_RATE_LIMIT_SHARED_URL: '' }, () =>
+    withMockedFetch(async (calls) => {
+      const event = await createMultipartEvent({
+        fields: { form_type: 'demo', name: 'Review', email: 'review@example.com' },
+        headers: defaultHeaders,
+      });
+      const response = parseJsonResponse(await siteInquiryHandler(event));
+      assert.equal(response.statusCode, 503);
+      assert.equal(response.body.success, false);
+      assert.equal(calls.length, 0);
+    })
+  );
+});
+
+test('unknown runtime defaults to production guard requirements', async () => {
+  await withEnv(
+    { CONTEXT: '', NETLIFY_CONTEXT: '', NODE_ENV: '', FORM_RUNTIME: '', FORM_RATE_LIMIT_SHARED_URL: '' },
+    async () => {
+      assert.equal((await enforceRateLimit({ headers: defaultHeaders }, 'unknown-runtime')).statusCode, 503);
+      const result = await inspectUploadedFile({ content: Buffer.from(validPdfContent) });
+      assert.equal(result.ok, false);
+    }
+  );
+});

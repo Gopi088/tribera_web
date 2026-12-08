@@ -107,7 +107,7 @@ async function main() {
   console.log(`Found ${routes.length} routes in dist/`);
   console.log(`Saving screenshots to ${OUT_DIR}`);
 
-  const preview = spawn('npm', ['run', 'preview', '--', '--host', HOST, '--port', String(port)], {
+  const preview = spawn('npm', ['run', 'preview', '--', '--ignore-lock', '--host', HOST, '--port', String(port)], {
     cwd: ROOT,
     stdio: ['ignore', 'pipe', 'pipe'],
   });

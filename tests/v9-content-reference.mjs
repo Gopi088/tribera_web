@@ -66,7 +66,7 @@ try {
   if (!process.env.TEST_BASE_URL) {
     server = spawn(
       process.execPath,
-      ['node_modules/astro/bin/astro.mjs', 'preview', '--host', '127.0.0.1', '--port', port],
+      ['node_modules/astro/bin/astro.mjs', 'preview', '--ignore-lock', '--host', '127.0.0.1', '--port', port],
       { stdio: 'ignore' }
     );
     let ready = false;

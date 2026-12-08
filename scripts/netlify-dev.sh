@@ -23,7 +23,7 @@ if lsof -iTCP:"${TARGET_PORT}" -sTCP:LISTEN -nP >/dev/null 2>&1; then
   exit 1
 fi
 
-npx astro dev --host "${ASTRO_HOST}" --port "${TARGET_PORT}" --strictPort &
+npx astro dev --ignore-lock --host "${ASTRO_HOST}" --port "${TARGET_PORT}" --strictPort &
 ASTRO_PID=$!
 
 for _ in $(seq 1 30); do

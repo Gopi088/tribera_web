@@ -18,6 +18,21 @@ import { readingTimeRemarkPlugin, responsiveTablesRehypePlugin, lazyImagesRehype
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
+// Keep these older routes accessible while their content is held back from search.
+const heldBackSearchPaths = new Set([
+  '/functions',
+  '/functions/data-analytics',
+  '/functions/engineering-platform',
+  '/functions/finance-risk',
+  '/functions/infrastructure-sre',
+  '/functions/leadership',
+  '/functions/operations',
+  '/functions/product-design',
+  '/functions/security',
+  '/candidates/start',
+  '/interview-as-a-service',
+]);
+
 const hasExternalScripts = false;
 const whenExternalScripts = (items: (() => AstroIntegration) | (() => AstroIntegration)[] = []) =>
   hasExternalScripts ? (Array.isArray(items) ? items.map((item) => item()) : [items()]) : [];
@@ -45,6 +60,7 @@ export default defineConfig({
         const pathname = new URL(page).pathname;
 
         if (
+          heldBackSearchPaths.has(pathname.replace(/\/$/, '')) ||
           pathname.startsWith('/__v9/') ||
           pathname.replace(/\/$/, '') === '/industries/global-capability-centres' ||
           pathname.startsWith('/category/') ||

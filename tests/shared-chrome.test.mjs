@@ -83,7 +83,7 @@ try {
       }
       if (['/privacy', '/security', '/terms', '/dpa'].includes(route)) {
         assert.equal(await p.locator('time[datetime="2026-12-06"]').count(), 1);
-        assert.equal(await p.locator('meta[name=robots]').getAttribute('content'), 'noindex, follow');
+        assert.equal(await p.locator('meta[name=robots]').getAttribute('content'), 'noindex, nofollow');
       }
       await p.evaluate(() => document.activeElement?.blur());
       await p.locator('header.v9-nav').screenshot({ path: `${out}/${route.replaceAll('/', '_')}-${width}-header.png` });

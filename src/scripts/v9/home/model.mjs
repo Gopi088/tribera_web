@@ -110,6 +110,48 @@ export function normalizedShares(weights) {
   }
   return shares;
 }
+// Keep the selected percentage exact; share the remainder proportionally, with a
+// 40% ceiling. If all uncapped weights are zero, share their remainder equally.
+export function redistributePercentages(weights, index, value) {
+  if (
+    weights.length !== skills.length ||
+    weights.some((weight) => !Number.isInteger(weight) || weight < 0 || weight > 40) ||
+    weights.reduce((sum, weight) => sum + weight, 0) !== 100 ||
+    !Number.isInteger(index) ||
+    index < 0 ||
+    index >= weights.length ||
+    !Number.isFinite(value)
+  )
+    throw new Error('Invalid percentage allocation');
+  const selected = Math.max(0, Math.min(40, Math.round(value)));
+  if (weights[index] === selected) return [...weights];
+  const allocation = weights.map(() => 0);
+  allocation[index] = selected;
+  let remaining = 100 - selected;
+  let available = weights.map((_, i) => i).filter((i) => i !== index);
+  while (available.length) {
+    const total = available.reduce((sum, i) => sum + weights[i], 0);
+    const share = (i) => (total ? (remaining * weights[i]) / total : remaining / available.length);
+    const capped = available.filter((i) => share(i) > 40);
+    if (!capped.length) {
+      available.forEach((i) => (allocation[i] = share(i)));
+      break;
+    }
+    capped.forEach((i) => {
+      allocation[i] = 40;
+      remaining -= 40;
+    });
+    available = available.filter((i) => !capped.includes(i));
+  }
+  const percentages = allocation.map(Math.floor);
+  const order = allocation
+    .map((weight, i) => ({ i, fraction: weight - percentages[i] }))
+    .filter(({ i }) => i !== index && percentages[i] < 40)
+    .sort((a, b) => b.fraction - a.fraction || a.i - b.i);
+  const remainder = 100 - percentages.reduce((sum, weight) => sum + weight, 0);
+  order.slice(0, remainder).forEach(({ i }) => percentages[i]++);
+  return percentages;
+}
 export const candidateScores = [29, 24, 40, 31, 43, 22, 37, 27];
 export function clearCount(bar) {
   return candidateScores.filter((score) => score >= bar).length;

@@ -9,5 +9,5 @@
     }
   },
   "include": [".astro/types.d.ts", "**/*", ".astro/astro.config.mjs"],
-  "exclude": ["dist/"]
+  "exclude": ["node_modules/", "dist/", "artifacts/", "tmp/", ".netlify/", "sample_data/"]
 }

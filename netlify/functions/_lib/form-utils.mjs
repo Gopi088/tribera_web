@@ -1,7 +1,7 @@
 import Busboy from 'busboy';
 import crypto from 'node:crypto';
 import path from 'node:path';
-import { enforceRateLimit, validateRequestOrigin } from './request-guards.mjs';
+import { enforceRateLimit, isProductionRuntime, validateRequestOrigin } from './request-guards.mjs';
 
 export const MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024;
 export const MAX_MULTIPART_BODY_BYTES = MAX_FILE_SIZE_BYTES + 256 * 1024;
@@ -78,17 +78,9 @@ export const validateFieldLengths = (fields, specs = []) => {
   return { ok: true };
 };
 
-const isProductionRuntime = () => {
-  const context = String(process.env.CONTEXT || process.env.NETLIFY_CONTEXT || '')
-    .trim()
-    .toLowerCase();
-  const nodeEnv = String(process.env.NODE_ENV || '')
-    .trim()
-    .toLowerCase();
-  return context === 'production' || nodeEnv === 'production';
-};
-
 const getUploadScanMode = () => {
+  // Production uploads must never bypass scanning through an environment override.
+  if (isProductionRuntime()) return 'required';
   const configuredMode = String(process.env.FORM_UPLOAD_SCAN_MODE || '')
     .trim()
     .toLowerCase();
@@ -97,7 +89,7 @@ const getUploadScanMode = () => {
     return configuredMode;
   }
 
-  return isProductionRuntime() ? 'required' : 'off';
+  return 'off';
 };
 
 const getUploadScanTimeoutMs = () => Number(process.env.FORM_UPLOAD_SCAN_TIMEOUT_MS || 5000);

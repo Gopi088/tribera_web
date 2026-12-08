@@ -1,6 +1,7 @@
 ---
-import { skills, scoreBrief } from '../../../scripts/v9/home/model.mjs';
-const initial = scoreBrief(skills.map((d) => d.w));
+import { skills, presets, scoreBrief, normalizedShares } from '../../../scripts/v9/home/model.mjs';
+const initialWeights = normalizedShares(presets.brief);
+const initial = scoreBrief(initialWeights);
 ---
 
 <section class="proof g-dark" id="proof">
@@ -88,13 +89,14 @@ const initial = scoreBrief(skills.map((d) => d.w));
                     min="0"
                     max="40"
                     step="1"
-                    value={d.w}
+                    value={initialWeights[i]}
                     data-i={i}
                     aria-label={`Weight for ${d.n}`}
+                    aria-valuetext={`${initialWeights[i]}%`}
                     disabled
                   />
                   <span class="rp" id={`pts${i}`}>
-                    {d.w}%
+                    {initialWeights[i]}%
                   </span>
                 </>
               </div>

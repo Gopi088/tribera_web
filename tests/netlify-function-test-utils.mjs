@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
 
+// Handler fixtures have an explicit test runtime even when invoked directly.
+process.env.NODE_ENV ??= 'test';
+
 export const createMultipartEvent = async ({ fields = {}, files = [], method = 'POST', headers = {} } = {}) => {
   const formData = new FormData();
   const normalizedFields = {
@@ -73,6 +76,8 @@ export const withMockedFetch = async (fn) => {
 };
 
 export const withEnv = async (env, fn) => {
+  // Fixtures opt into a test runtime; production tests must request it explicitly.
+  env = { NODE_ENV: 'test', ...env };
   const previous = new Map();
 
   for (const [key, value] of Object.entries(env)) {

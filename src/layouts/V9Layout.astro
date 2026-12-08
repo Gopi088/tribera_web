@@ -7,6 +7,7 @@ import Footer from '../components/v9/Footer.astro';
 import QuestionDialog from '../components/v9/QuestionDialog.astro';
 import InquiryDialog from '../components/v9/InquiryDialog.astro';
 import SampleDialog from '../components/v9/SampleDialog.astro';
+import Analytics from '../components/common/Analytics.astro';
 import { findImage } from '../utils/images';
 import { shouldNoIndex } from '../utils/indexing-policy';
 interface Props {
@@ -72,8 +73,10 @@ const socialImage = new URL(imageSrc || '/og-image.png', canonical.origin).href;
     {!effectiveNoindex && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={socialImage} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={socialImage} />
     <meta name="theme-color" content="#ffffff" />
     <HeadAssets {warmItalic} />
+    <Analytics />
     <script is:inline>
       // Preserve popup clicks made before the enhanced form module finishes loading.
       // With JavaScript disabled, the links still provide their native form fallback.

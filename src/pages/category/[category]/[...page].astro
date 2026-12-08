@@ -20,7 +20,7 @@ const { page, category } = Astro.props as Props;
 const currentPage = page.currentPage ?? 1;
 
 const metadata = {
-  title: `Posts in category '${category.title}'${currentPage > 1 ? ` — Page ${currentPage}` : ''}`,
+  title: `Posts in category '${category.title}'${currentPage > 1 ? ` — Page ${currentPage}` : ''} | Tribera`,
   robots: {
     index: blogCategoryRobots?.index,
     follow: blogCategoryRobots?.follow,

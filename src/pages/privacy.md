@@ -77,7 +77,7 @@ Where we process information on a client’s instructions, we may need to coordi
 
 ## Website storage and external links
 
-The public website can be read without an account. Its current pages do not load advertising or analytics tracking scripts. Hosting and security services still process technical request information to operate and protect the site.
+The public website can be read without an account. We use Google Analytics to understand how visitors use the site. It can use cookies and process technical information about your device and visits. Hosting and security services also process technical request information to operate and protect the site.
 
 Links may take you to the signed-in product or third-party sites. Those services may have additional privacy notices and their own storage or tracking practices. Review the notice for the service you use.
 

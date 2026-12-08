@@ -62,12 +62,12 @@ const configs = {
   },
   demo: {
     recipient: process.env.SALES_TO || 'sales@tribera.ai',
-    subject: (fields) => `Demo request: ${sanitizeSubjectPart(fields.name)}`,
+    subject: (fields) => `Walkthrough request: ${sanitizeSubjectPart(fields.name)}`,
     failureMessage: 'Something went wrong while submitting your request. Please try again or email sales@tribera.ai.',
     validate: (fields) => fields.name && fields.email,
     build: (fields) => ({
       text: [
-        'New demo request',
+        'New walkthrough request',
         '',
         `Name: ${fields.name}`,
         `Email: ${fields.email}`,
@@ -79,7 +79,7 @@ const configs = {
       ].join('\n'),
       html: `
         <div style="font-family: Inter, Arial, sans-serif; color: #111;">
-          <h2 style="margin-bottom: 16px;">New demo request</h2>
+          <h2 style="margin-bottom: 16px;">New walkthrough request</h2>
           <p><strong>Name:</strong> ${escapeHtml(fields.name)}</p>
           <p><strong>Email:</strong> ${escapeHtml(fields.email)}</p>
           <p><strong>Phone:</strong> ${escapeHtml(fields.phone || 'Not provided')}</p>

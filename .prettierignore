@@ -11,3 +11,6 @@ tmp
 sample_data
 functions-preview.html
 industries-preview.html
+
+# Preserve archived reviewer evidence verbatim.
+docs/reviews

@@ -58,7 +58,7 @@ test(`independent private preview navigation (${name})`, async () => {
     if (!process.env.TEST_BASE_URL) {
       server = spawn(
         process.execPath,
-        ['node_modules/astro/bin/astro.mjs', 'preview', '--host', '127.0.0.1', '--port', String(port)],
+        ['node_modules/astro/bin/astro.mjs', 'preview', '--ignore-lock', '--host', '127.0.0.1', '--port', String(port)],
         { stdio: ['ignore', 'pipe', 'pipe'] }
       );
       server.stdout.on('data', (chunk) => {

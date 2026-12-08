@@ -22,7 +22,7 @@ export const handler = async (event) => {
     statusCode: 200,
     headers,
     body: `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex, nofollow"><title>Send your CV · Tribera</title></head><body><main>
-<h1>Send your CV</h1><p>Private migration preview. Submitting this form sends your CV to the candidate team.</p>
+<h1>Send your CV</h1><p>Submitting this form sends your CV to the candidate team.</p>
 <p>Include your contact details in your CV so the team can reach you. JavaScript is not required.</p>
 <form action="/.netlify/functions/candidate-profile-v9" method="post" enctype="multipart/form-data">
 <input type="hidden" name="form_loaded_at" value="${Date.now()}">

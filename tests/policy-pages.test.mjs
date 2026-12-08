@@ -14,7 +14,12 @@ try {
     if (/google-analytics|googletagmanager|clarity\.ms|static\.hotjar|plausible\.io/.test(request.url()))
       trackers.push(request.url());
   });
-  await page.route('**/*', (r) => (r.request().method() === 'POST' ? r.abort() : r.continue()));
+  await page.route('**/*', (r) => {
+    const url = r.request().url();
+    if (/google-analytics|googletagmanager/.test(url))
+      return r.fulfill({ status: 200, contentType: 'application/javascript', body: '' });
+    return r.request().method() === 'POST' ? r.abort() : r.continue();
+  });
   for (const width of [1920, 1440, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 1000 });
     for (const route of routes) {
@@ -70,6 +75,9 @@ try {
   }
   await page.goto(base + '/privacy', { waitUntil: 'networkidle' });
   const privacy = await page.locator('.legal-document__body').textContent();
+  assert.match(privacy, /Google Analytics/);
+  assert.match(privacy, /cookies/);
+  assert.doesNotMatch(privacy, /do not load advertising or analytics tracking scripts/);
   assert.match(privacy, /LLM/);
   assert.match(privacy, /outside India/);
   assert.match(privacy, /CV attachments/);
@@ -82,9 +90,13 @@ try {
     assert.match(text, /outside India/);
   }
   assert.deepEqual(errors, []);
-  assert.deepEqual(trackers, [], 'policy and corrected marketing pages load no analytics tracker');
+  assert.ok(trackers.length > 0, 'approved Google Analytics loader is present');
+  assert.ok(
+    trackers.every((url) => url === 'https://www.googletagmanager.com/gtag/js?id=G-53PX4YFSBF'),
+    'only the configured analytics loader is requested; its network calls are mocked'
+  );
   console.log(
-    'Policy pages: four routes at five widths, section navigation, current links/date, keyboard focus, disclosure consistency and no tracking-script requests passed.'
+    'Policy pages: four routes at five widths, section navigation, current links/date, keyboard focus, disclosure consistency and disclosed analytics loading (network mocked) passed.'
   );
   await context.close();
   const nojs = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 1000 } });

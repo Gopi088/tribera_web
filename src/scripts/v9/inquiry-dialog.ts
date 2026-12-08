@@ -122,7 +122,7 @@ for (const dialog of document.querySelectorAll<HTMLDialogElement>('[data-inquiry
       status.textContent = hiring
         ? 'Sending your role…'
         : demo
-          ? 'Sending your demo request…'
+          ? 'Sending your walkthrough request…'
           : 'Sending your question…';
       const response = await fetch(form.action, {
         method: 'POST',
@@ -142,10 +142,10 @@ for (const dialog of document.querySelectorAll<HTMLDialogElement>('[data-inquiry
       dialog.querySelector<HTMLElement>('[data-inquiry-receipt]')!.textContent = hiring
         ? `Thanks, ${payload.get('name')}. We’ve received ${payload.get('role')} at ${payload.get('company')}.`
         : demo
-          ? `Thanks, ${payload.get('name')}. We’ve received your demo request.`
+          ? `Thanks, ${payload.get('name')}. We’ve received your walkthrough request.`
           : `Thanks, ${payload.get('name')}. We’ve received your question.`;
       dialog.querySelector<HTMLElement>('[data-inquiry-next]')!.textContent =
-        `We’ll email ${payload.get('email')} within 4 hours${hiring ? ' to set up a 30‑minute call.' : demo ? ' to arrange your demo.' : '.'}`;
+        `We’ll email ${payload.get('email')} within 4 hours${hiring ? ' to set up a 30‑minute call.' : demo ? ' to arrange your walkthrough.' : '.'}`;
       form.reset();
       fields.hidden = true;
       header.hidden = true;
@@ -154,7 +154,7 @@ for (const dialog of document.querySelectorAll<HTMLDialogElement>('[data-inquiry
       status.textContent = hiring
         ? 'Your role has been sent. We’ll reply by email.'
         : demo
-          ? 'Your demo request has been sent. We’ll reply by email.'
+          ? 'Your walkthrough request has been sent. We’ll reply by email.'
           : 'Your question has been sent. We’ll reply by email.';
       if (dialog.open) success.focus();
     } catch (error) {

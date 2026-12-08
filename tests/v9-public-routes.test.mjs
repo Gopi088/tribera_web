@@ -4,11 +4,24 @@ import { chromium, firefox, webkit } from 'playwright';
 const engine = process.env.BROWSER || 'chromium';
 const base = process.env.TEST_BASE_URL || 'http://127.0.0.1:4392';
 const sectors = JSON.parse(fs.readFileSync('src/data/v9/sectors.json', 'utf8')).sectors;
+const heldBackRoutes = new Set([
+  '/functions',
+  '/functions/data-analytics',
+  '/functions/engineering-platform',
+  '/functions/finance-risk',
+  '/functions/infrastructure-sre',
+  '/functions/leadership',
+  '/functions/operations',
+  '/functions/product-design',
+  '/functions/security',
+  '/candidates/start',
+  '/interview-as-a-service',
+]);
 const routes = [
   '/',
   '/candidates',
   '/services',
-  '/interview-as-a-service',
+  ...heldBackRoutes,
   '/case-study',
   '/about',
   '/contact',
@@ -34,12 +47,17 @@ try {
       await page.evaluate(() => document.fonts.ready);
       assert.equal(await page.locator('html').getAttribute('class'), 'v9-document', route);
       assert.equal(await page.locator('h1').count(), 1, route);
-      assert.equal(await page.locator('meta[name=robots]').getAttribute('content'), 'index, follow', route);
-      assert.equal(
-        (await page.locator('link[rel=canonical]').getAttribute('href')).replace(/\/$/, ''),
-        `https://www.tribera.ai${route}`.replace(/\/$/, ''),
-        route
-      );
+      if (heldBackRoutes.has(route)) {
+        assert.equal(await page.locator('meta[name=robots]').getAttribute('content'), 'noindex, nofollow', route);
+        assert.equal(await page.locator('link[rel=canonical],meta[property="og:url"]').count(), 0, route);
+      } else {
+        assert.equal(await page.locator('meta[name=robots]').getAttribute('content'), 'index, follow', route);
+        assert.equal(
+          (await page.locator('link[rel=canonical]').getAttribute('href')).replace(/\/$/, ''),
+          `https://www.tribera.ai${route}`.replace(/\/$/, ''),
+          route
+        );
+      }
       assert.equal(await page.locator('a[href*="/__v9/"]').count(), 0, route);
       assert.ok(
         await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),

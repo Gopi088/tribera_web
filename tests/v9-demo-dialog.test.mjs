@@ -14,6 +14,9 @@ test('walkthrough opens a distinct demo form, validates and confirms only mocked
     for (const width of [390, 1440]) {
       const p = await b.newPage({ viewport: { width, height: 1000 }, reducedMotion: 'reduce' });
       let sends = 0;
+      await p.route(/https:\/\/(?:[^/]+\.)?(?:googletagmanager|google-analytics|analytics\.google)\.com\//, (r) =>
+        r.fulfill({ status: 200, body: '', contentType: 'application/javascript' })
+      );
       await p.route('**/site-inquiry', async (r) => {
         assert.equal(r.request().method(), 'POST');
         const data = r.request().postData();
@@ -42,8 +45,8 @@ test('walkthrough opens a distinct demo form, validates and confirms only mocked
       await d.locator('[type="submit"]').click();
       await d.locator('[data-inquiry-success]').waitFor({ state: 'visible' });
       assert.equal(sends, 1);
-      assert.match(await d.locator('[data-inquiry-receipt]').textContent(), /demo request/);
-      assert.match(await d.locator('[data-inquiry-next]').textContent(), /arrange your demo/);
+      assert.match(await d.locator('[data-inquiry-receipt]').textContent(), /walkthrough request/);
+      assert.match(await d.locator('[data-inquiry-next]').textContent(), /arrange your walkthrough/);
       await p.keyboard.press('Escape');
       assert.equal(await trigger.evaluate((e) => e === document.activeElement), true);
       assert.equal(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
@@ -69,9 +72,9 @@ test('native demo fallback uses the demo contract and sales recipient without ro
       });
       const result = await native(event);
       assert.equal(result.statusCode, 200);
-      assert.match(result.body, /Demo request sent/);
+      assert.match(result.body, /Walkthrough request received/);
       assert.equal(calls.length, 1);
-      assert.match(calls[0].json.subject, /Demo request/);
+      assert.match(calls[0].json.subject, /Walkthrough request/);
       assert.deepEqual(calls[0].json.to, [process.env.SALES_TO || 'sales@tribera.ai']);
     })
   );

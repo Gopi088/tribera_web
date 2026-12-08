@@ -28,7 +28,7 @@ const prefix = hiring ? 'vh' : demo ? 'vd' : 'vq';
           hiring
             ? 'We’ll reply within 4 hours to set up a 30‑minute call.'
             : demo
-              ? 'We’ll reply within 4 hours to arrange your demo.'
+              ? 'We’ll reply within 4 hours to arrange your walkthrough.'
               : 'We reply within 4 hours.'
         }
       </p>
@@ -38,7 +38,7 @@ const prefix = hiring ? 'vh' : demo ? 'vd' : 'vq';
       type="button"
       data-inquiry-close
       data-question-close={!business || undefined}
-      aria-label={hiring ? 'Close hiring form' : demo ? 'Close demo form' : 'Close question form'}
+      aria-label={hiring ? 'Close hiring form' : demo ? 'Close walkthrough form' : 'Close question form'}
       ><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"
         ><path d="m4 4 10 10M14 4 4 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg
       ></button
@@ -188,7 +188,7 @@ const prefix = hiring ? 'vh' : demo ? 'vd' : 'vq';
         <p class="tf-privacy">We’ll use these details only to reply to you. <a href="/privacy">Privacy policy</a></p>
         <div class="tf-actions tf-actions-end">
           <button class="tf-button vq-send" type="submit"
-            >{hiring ? 'Send role' : demo ? 'Request a demo' : 'Send question'}</button
+            >{hiring ? 'Send role' : demo ? 'Request a walkthrough' : 'Send question'}</button
           >
         </div>
       </div>
@@ -217,13 +217,13 @@ const prefix = hiring ? 'vh' : demo ? 'vd' : 'vq';
     </div>
     <div>
       <p class="tf-eyebrow">Sent</p><h2 class="tf-title">
-        {hiring ? 'Role received' : demo ? 'Demo request received' : 'Question received'}
+        {hiring ? 'Role received' : demo ? 'Walkthrough request received' : 'Question received'}
       </h2><p class="tf-intro" data-inquiry-receipt></p>
     </div>
     <div class="tf-next"><p class="tf-next-label">Next step</p><p class="tf-intro" data-inquiry-next></p></div>
     <div class="tf-actions tf-actions-end">
       <button class="tf-button tf-secondary" type="button" data-inquiry-another
-        >{hiring ? 'Send another role' : demo ? 'Request another demo' : 'Ask another question'}</button
+        >{hiring ? 'Send another role' : demo ? 'Request another walkthrough' : 'Ask another question'}</button
       >
     </div>
   </div>

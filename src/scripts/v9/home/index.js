@@ -1,6 +1,16 @@
 import { initializeHomeDetails } from './motion.js';
 import { initializeHero } from './hero.js';
-import { skills, presets, notes, scoreBrief, normalizedShares, candidateScores, clearCount, stages } from './model.mjs';
+import {
+  skills,
+  presets,
+  notes,
+  scoreBrief,
+  normalizedShares,
+  redistributePercentages,
+  candidateScores,
+  clearCount,
+  stages,
+} from './model.mjs';
 
 const root = document.querySelector('[data-v9-home]');
 if (root) initializeHome(root);
@@ -59,20 +69,21 @@ function initializeHome(root) {
     return stop;
   }
 
-  // Bharat's evidence never changes; the hiring brief changes the normalized weights.
-  let weights = [...presets.brief];
+  // Bharat's evidence never changes; every handle represents its actual percentage.
+  let weights = normalizedShares(presets.brief);
   const updateScore = (preset) => {
     const result = scoreBrief(weights);
     $('#labScore').textContent = String(result.score);
     $('#labBand').textContent = result.label;
     $('#labBand').className = `verd-band ${result.band}`;
     $('#labPin').style.left = `${Math.max(1, Math.min(99, result.score * 2))}%`;
-    $('#labTotal').textContent = result.total ? '100' : '0';
+    $('#labTotal').textContent = String(result.total);
     const maximum = Math.max(...weights);
-    const shares = normalizedShares(weights);
     skills.forEach((skill, i) => {
-      $(`#pts${i}`).textContent = `${shares[i]}%`;
-      $(`#row${i} input`).value = String(weights[i]);
+      $(`#pts${i}`).textContent = `${weights[i]}%`;
+      const input = $(`#row${i} input`);
+      input.value = String(weights[i]);
+      input.setAttribute('aria-valuetext', `${weights[i]}%`);
       const heavy = weights[i] >= Math.max(7, maximum * 0.92);
       $(`#row${i}`).classList.toggle('heavy', heavy);
       $(`#tile${i}`).classList.toggle('heavy', heavy);
@@ -84,19 +95,17 @@ function initializeHome(root) {
     });
     $('#labNote').textContent = preset
       ? notes[preset]
-      : result.total
-        ? 'Your custom brief changes what counts. His interview evidence stays the same.'
-        : 'All weights are zero. Add weight to at least one skill to score this brief.';
+      : 'Your custom brief changes what counts. His interview evidence stays the same.';
   };
   $$('.pre').forEach((button) =>
     button.addEventListener('click', () => {
-      weights = [...presets[button.dataset.pre]];
+      weights = normalizedShares(presets[button.dataset.pre]);
       updateScore(button.dataset.pre);
     })
   );
   $$('#labRows input').forEach((input, i) =>
     input.addEventListener('input', () => {
-      weights[i] = Number(input.value);
+      weights = redistributePercentages(weights, i, Number(input.value));
       updateScore();
     })
   );
@@ -136,7 +145,7 @@ function initializeHome(root) {
     $('.lab-grid'),
     (i) => {
       const preset = i === 0 ? 'detect' : 'brief';
-      weights = [...presets[preset]];
+      weights = normalizedShares(presets[preset]);
       updateScore(preset);
     },
     [4200, 3200],
@@ -192,7 +201,11 @@ function initializeHome(root) {
   const setBar = (value, instant = false) => {
     threshold = Math.min(42, Math.max(24, Math.round(value)));
     bar.setAttribute('aria-valuenow', String(threshold));
-    bar.setAttribute('aria-valuetext', `Bar at ${threshold}; ${clearCount(threshold)} candidates clear it`);
+    const count = clearCount(threshold);
+    bar.setAttribute(
+      'aria-valuetext',
+      `Bar at ${threshold}; ${count} ${count === 1 ? 'candidate clears' : 'candidates clear'} it`
+    );
     $('.bc-val b').textContent = String(threshold);
     describeBar();
     if (instant || motion.matches || document.hidden) settleBar();

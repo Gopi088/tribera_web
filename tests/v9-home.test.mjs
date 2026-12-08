@@ -45,7 +45,15 @@ test(`home full content, responsive layout and interactions (${engine})`, async 
       (await page.locator('.v9-home h1,.v9-home h2').evaluateAll((els) => els.map((el) => el.innerText))).map((s) =>
         s.replace(/\s+/g, ' ').trim()
       ),
-      headings
+      // Owner-approved copy changes supersede these three handoff headings.
+      headings.map(
+        (heading) =>
+          ({
+            'Three scored candidates in 36 hours.': 'Three scored candidates within 36 hours.',
+            'Every interviewer has done the job.': 'One question set. Every answer scored consistently.',
+            'Give us the role you’re stuck on.': 'Send us the role that’s been open longest.',
+          })[heading] || heading
+      )
     );
     for (const [preset, score, label] of [
       ['brief', '39', 'Select'],
@@ -78,14 +86,27 @@ test(`home full content, responsive layout and interactions (${engine})`, async 
         input.dispatchEvent(new Event('input', { bubbles: true }));
       })
     );
-    assert.equal(await page.locator('#labScore').textContent(), '0');
-    assert.equal(await page.locator('#labTotal').textContent(), '0');
+    // Percentage redistribution prevents a zero-total brief even after zeroing each slider in turn.
+    const percentages = await page
+      .locator('#labRows input')
+      .evaluateAll((inputs) => inputs.map((input) => +input.value));
+    assert.equal(
+      percentages.reduce((sum, value) => sum + value, 0),
+      100
+    );
+    assert.ok(percentages.every((value) => value >= 0 && value <= 40));
+    assert.deepEqual(
+      (await page.locator('#labRows .rp').allTextContents()).map((value) => value.trim()),
+      percentages.map((value) => `${value}%`)
+    );
+    assert.equal(await page.locator('#labTotal').textContent(), '100');
     await page.locator('[data-pre="brief"]').click();
     assert.equal(await page.locator('#labScore').textContent(), '39');
     const bar = page.getByRole('slider', { name: 'Your bar', exact: true });
     await bar.focus();
     await page.keyboard.press('End');
     assert.equal(await bar.getAttribute('aria-valuenow'), '42');
+    assert.equal(await bar.getAttribute('aria-valuetext'), 'Bar at 42; 1 candidate clears it');
     assert.match(await page.locator('#obCap').textContent(), /One clears/);
     await page.keyboard.press('Home');
     assert.equal(await bar.getAttribute('aria-valuenow'), '24');

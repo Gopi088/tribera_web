@@ -281,3 +281,8 @@
   margin-top: 2px;
   white-space: nowrap;
 }
+/* Clearing the bar and shortlist readiness are shown by the dark squares. */
+.v9-home .bc-tk,
+.v9-home .clk-three i {
+  display: none;
+}

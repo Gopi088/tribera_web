@@ -19,14 +19,22 @@ const getHeaderValue = (event, ...headerNames) => {
 };
 
 const isValidIpToken = (value) => /^[a-fA-F0-9:.]+$/.test(String(value || '').trim());
-const isProductionRuntime = () => {
+export const isProductionRuntime = () => {
   const context = String(process.env.CONTEXT || process.env.NETLIFY_CONTEXT || '')
     .trim()
     .toLowerCase();
   const nodeEnv = String(process.env.NODE_ENV || '')
     .trim()
     .toLowerCase();
-  return context === 'production' || nodeEnv === 'production';
+  const runtime = String(process.env.FORM_RUNTIME || '')
+    .trim()
+    .toLowerCase();
+  if (runtime === 'production' || context === 'production' || nodeEnv === 'production') return true;
+  return !(
+    ['development', 'test'].includes(runtime) ||
+    ['dev', 'development', 'deploy-preview', 'branch-deploy'].includes(context) ||
+    ['development', 'test'].includes(nodeEnv)
+  );
 };
 
 export const resetRateLimitStore = () => {
@@ -153,6 +161,7 @@ const getRateLimitTimeoutMs = () => Number(process.env.FORM_RATE_LIMIT_TIMEOUT_M
 const enforceSharedRateLimit = async ({ key, scope, maxRequests, windowMs }) => {
   const rateLimitUrl = String(process.env.FORM_RATE_LIMIT_SHARED_URL || '').trim();
   if (!rateLimitUrl) {
+    if (isProductionRuntime()) throw new Error('Production shared rate limiter is not configured.');
     return null;
   }
 
@@ -203,7 +212,11 @@ export const enforceRateLimit = async (event, scope) => {
     }
   } catch {
     if (isProductionRuntime()) {
-      return { ok: false, statusCode: 429, message: 'Too many requests. Please try again shortly.' };
+      return {
+        ok: false,
+        statusCode: 503,
+        message: 'Form submissions are temporarily unavailable. Please try again shortly.',
+      };
     }
   }
 
